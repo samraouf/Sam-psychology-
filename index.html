@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sam psychology | وجهتك للتوازن النفسي</title>
+  <meta name="description" content="Sam psychology - مختص في الصحة النفسية. وجهتك للتوازن النفسي، الأبحاث الأكاديمية، المقالات النفسية، الكتب، آخر الأخبار، والاستشارات." />
+
+  <!-- Google Fonts: Cairo & Tajawal (Arabic) + Plus Jakarta Sans (Latin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#FAF9F6',
+              card: '#FFFFFF',
+              accent: '#2A6F68',
+              accentHover: '#215852',
+              mint: '#EBF4F2',
+              slate: '#1E293B',
+              muted: '#64748B',
+              darkBg: '#0F172A',
+              darkCard: '#1E293B',
+              darkAccent: '#4FD1C5',
+              darkText: '#F1F5F9',
+              darkMuted: '#94A3B8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    /* Hide scrollbar for horizontal slide nav */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Pulsing LIVE indicator */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      70% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .live-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: currentColor;
+      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Reader Modal Typography */
+    .reader-prose h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      color: #2A6F68;
+    }
+    .dark .reader-prose h3 {
+      color: #4FD1C5;
+    }
+    .reader-prose h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .reader-prose p {
+      line-height: 1.95;
+      margin-bottom: 1rem;
+    }
+    .reader-prose ul {
+      list-style-type: disc;
+      padding-inline-start: 1.5rem;
+      margin-bottom: 1.15rem;
+    }
+    .reader-prose li {
+      line-height: 1.85;
+      margin-bottom: 0.45rem;
+    }
+  </style>
+</head>
+
+<body class="bg-brand-bg text-brand-slate dark:bg-brand-darkBg dark:text-brand-darkText antialiased selection:bg-brand-accent selection:text-white">
+
+  <!-- ==================== ADMIN CONTROL BAR (HIDDEN BY DEFAULT) ==================== -->
+  <div id="admin-bar" class="hidden sticky top-0 z-50 bg-brand-accent dark:bg-teal-700 text-white shadow-lg border-b border-white/15">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300"></span>
+        <span data-i18n="adminActive">وضع الأدمن مفعل — تحكم كامل</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openPublishModal(activeSection)" class="px-3.5 py-1.5 rounded-xl bg-white text-brand-accent hover:bg-brand-mint text-xs sm:text-sm font-extrabold transition shadow-sm">
+          + <span data-i18n="publishNew">نشر محتوى جديد</span>
+        </button>
+        <button onclick="openSectionModal()" class="px-3.5 py-1.5 rounded-xl bg-black/25 hover:bg-black/40 border border-white/25 text-white text-xs sm:text-sm font-bold transition">
+          + <span data-i18n="addSection">قسم جديد</span>
+        </button>
+        <button onclick="exitAdminMode()" class="px-3 py-1.5 rounded-xl bg-red-500/90 hover:bg-red-600 text-white text-xs sm:text-sm font-bold transition">
+          <span data-i18n="exitAdmin">خروج</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP MICRO STATUS BAR (TENTECH24 STYLE) ==================== -->
+  <div class="bg-brand-mint/90 dark:bg-brand-darkCard border-b border-brand-accent/15 dark:border-white/10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Pulsing Dot + Location + Live Date -->
+      <div class="flex items-center gap-2.5 text-brand-muted dark:text-brand-darkMuted font-semibold">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2 w-2 text-emerald-500 live-dot">
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="font-extrabold tracking-wider text-brand-accent dark:text-brand-darkAccent">ALGIERS · DZ</span>
+        </div>
+        <span class="opacity-40">|</span>
+        <span id="live-date" class="font-medium"></span>
+      </div>
+
+      <!-- Language Switcher + Dark Mode Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center bg-white dark:bg-brand-darkBg rounded-lg p-0.5 border border-brand-accent/20 dark:border-white/10">
+          <button onclick="setLanguage('ar')" id="lang-ar" class="px-2 py-0.5 rounded-md font-bold transition text-[11px]">AR</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-0.5 rounded-md font-bold transition text-[11px]">EN</button>
+          <button onclick="setLanguage('fr')" id="lang-fr" class="px-2 py-0.5 rounded-md font-bold transition text-[11px]">FR</button>
+        </div>
+        <button onclick="toggleTheme()" class="p-1.5 rounded-lg bg-white dark:bg-brand-darkBg border border-brand-accent/20 dark:border-white/10 text-brand-slate dark:text-brand-darkText hover:border-brand-accent transition" aria-label="Toggle Theme">
+          <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-brand-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER & SLIDE NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-brand-darkBg/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4">
+      <!-- Top Row: Brand Logo + Search + Quick CTA -->
+      <div class="h-16 flex items-center justify-between gap-3">
+        <!-- Brand Logo (5 clicks unlocks Admin) -->
+        <button onclick="handleLogoClick()" class="flex items-center gap-3 group text-start focus:outline-none shrink-0" title="Sam psychology">
+          <div class="w-10 h-10 rounded-xl bg-brand-mint dark:bg-brand-darkCard border border-brand-accent/20 dark:border-white/10 flex items-center justify-center text-brand-slate dark:text-white group-hover:scale-105 transition-transform">
+            <!-- Custom Minimalist Rounded Monogram SVG matching user's logo -->
+            <svg viewBox="0 0 100 100" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26 71 C36 82, 54 78, 54 64 C54 53, 35 47, 35 34 C35 20, 50 18, 56 29 C63 18, 79 20, 79 34 C79 44, 71 50, 65 55"
+                    stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-black tracking-tight leading-none text-brand-slate dark:text-white">
+              Sam <span class="text-brand-accent dark:text-brand-darkAccent">psychology</span>
+            </div>
+            <div class="text-[11px] font-bold text-brand-muted dark:text-brand-darkMuted mt-0.5" data-i18n="slogan">
+              وجهتك للتوازن النفسي
+            </div>
+          </div>
+        </button>
+
+        <!-- Inline Live Search + Quick Book Button -->
+        <div class="flex items-center gap-2 flex-1 max-w-md justify-end">
+          <div class="relative flex-1 max-w-[220px] sm:max-w-xs">
+            <input type="text" id="search-input" oninput="handleSearch(this.value)"
+                   class="w-full ps-9 pe-7 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkCard border border-slate-200 dark:border-white/10 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent dark:focus:ring-brand-darkAccent"
+                   placeholder="ابحث..." />
+            <svg class="w-4 h-4 text-brand-muted absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <button id="search-clear" onclick="clearSearch()" class="hidden absolute top-1/2 -translate-y-1/2 end-2.5 text-xs font-bold text-brand-muted hover:text-brand-accent">✕</button>
+          </div>
+          <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
+             class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-accent hover:bg-brand-accentHover dark:bg-brand-darkAccent dark:text-brand-darkBg text-white font-extrabold text-xs transition shadow-sm shrink-0">
+            <span data-i18n="bookNavBtn">احجز جلسة</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Slide Navigation Bar -->
+      <nav aria-label="Main Sections" class="border-t border-slate-200/70 dark:border-white/10 py-2.5">
+        <div id="slide-nav" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth select-none">
+          <!-- Rendered immediately by JS -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-7xl mx-auto px-4 py-6 sm:py-8 min-h-[60vh]">
+    <!-- Dynamic Active Section View -->
+    <div id="section-content"></div>
+
+    <!-- ==================== PERSISTENT WHATSAPP BOOKING BANNER (EVERY SECTION) ==================== -->
+    <section id="booking-banner" class="mt-14 rounded-3xl bg-gradient-to-br from-brand-accent to-teal-800 dark:from-brand-darkCard dark:to-slate-800 border border-brand-accent/20 dark:border-brand-darkAccent/25 p-6 sm:p-8 md:p-10 text-white shadow-xl relative overflow-hidden">
+      <div class="absolute -top-16 -end-16 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            <span data-i18n="bookingBadge">استشارات نفسية بسرية تامة</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black leading-snug mb-2" data-i18n="bookingTitle">
+            هل تبحث عن مساحة آمنة لاستعادة توازنك النفسي؟ احجز جلستك الآن
+          </h2>
+          <p class="text-white/85 text-sm sm:text-base leading-relaxed" data-i18n="bookingDesc">
+            سواء كنت تواجه ضغوطاً يومية أو تبحث عن مرافقة نفسية منظمة بسرية تامة، يمكنك حجز جلستك مباشرة عبر واتساب.
+          </p>
+        </div>
+        <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
+           class="w-full md:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm sm:text-base shadow-lg hover:scale-[1.02] transition-all shrink-0">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.765.461 3.488 1.337 5.006L2 22l5.107-1.339a9.974 9.974 0 004.924 1.298h.004c5.524 0 10.02-4.496 10.02-10.02C22.055 6.495 17.556 2 12.031 2zm5.826 14.228c-.245.691-1.434 1.323-1.976 1.404-.496.074-1.143.105-1.845-.118-.426-.135-.974-.316-1.674-.618-2.946-1.272-4.87-4.242-5.017-4.438-.147-.196-1.196-1.591-1.196-3.035 0-1.444.756-2.154 1.024-2.448.269-.294.587-.368.783-.368.196 0 .392.002.563.01.181.009.424-.069.663.505.245.588.832 2.032.905 2.179.074.147.123.318.025.514-.098.196-.147.318-.294.49-.147.171-.309.383-.441.514-.147.147-.3.307-.129.601.171.294.762 1.257 1.637 2.036 1.125 1.003 2073 1.314 2.367 1.461.294.147.466.123.638-.074.171-.196.735-.857.931-1.151.196-.294.392-.245.661-.147.269.098 1.714.808 2.008.955.294.147.49.22.563.343.074.123.074.71-.171 1.401z"/>
+          </svg>
+          <span data-i18n="bookingCta">احجز عبر واتساب الآن</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== ACADEMIC & COLLABORATION CONTACT FORM ==================== -->
+    <section id="contact-section" class="mt-12 rounded-3xl bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 md:p-10 shadow-sm">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-mint dark:bg-brand-darkBg text-brand-accent dark:text-brand-darkAccent text-xs font-bold mb-3" data-i18n="contactBadge">
+            تواصل أكاديمي ومهني
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black mb-2" data-i18n="contactTitle">
+            تواصل للباحثين، الطلاب، والتعاون المهني
+          </h2>
+          <p class="text-sm sm:text-base text-brand-muted dark:text-brand-darkMuted" data-i18n="contactDesc">
+            اختر صفتك وأرسل رسالتك مباشرة إلى بريدي الإلكتروني الرسمي.
+          </p>
+        </div>
+
+        <form action="https://formsubmit.co/Samsoumabderaouf.contact@gmail.com" method="POST" onsubmit="handleContactSubmit(event)" id="contact-form" class="space-y-5">
+          <input type="hidden" name="_subject" id="hidden-form-subject" value="رسالة جديدة من موقع Sam psychology" />
+          <input type="hidden" name="_captcha" value="false" />
+
+          <!-- 3 Exact Categories -->
+          <div>
+            <label class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-2.5" data-i18n="contactRoleLabel">
+              اختر فئة التواصل *
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="category" value="باحث (Researcher)" class="peer sr-only" checked required />
+                <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-white/10 bg-brand-bg dark:bg-brand-darkBg peer-checked:border-brand-accent dark:peer-checked:border-brand-darkAccent peer-checked:bg-brand-mint dark:peer-checked:bg-teal-900/30 text-center font-extrabold text-sm transition">
+                  <span data-i18n="roleResearcher">باحث</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="category" value="طالب (Student)" class="peer sr-only" required />
+                <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-white/10 bg-brand-bg dark:bg-brand-darkBg peer-checked:border-brand-accent dark:peer-checked:border-brand-darkAccent peer-checked:bg-brand-mint dark:peer-checked:bg-teal-900/30 text-center font-extrabold text-sm transition">
+                  <span data-i18n="roleStudent">طالب</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="category" value="كولابورايشن / تعاون (Collaboration)" class="peer sr-only" required />
+                <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-white/10 bg-brand-bg dark:bg-brand-darkBg peer-checked:border-brand-accent dark:peer-checked:border-brand-darkAccent peer-checked:bg-brand-mint dark:peer-checked:bg-teal-900/30 text-center font-extrabold text-sm transition">
+                  <span data-i18n="roleCollab">كولابورايشن / تعاون</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-subject" class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5" data-i18n="contactSubjectLabel">الموضوع *</label>
+              <input type="text" id="contact-subject" name="subject" required
+                     class="w-full px-4 py-3 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent"
+                     placeholder="..." />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5" data-i18n="contactEmailLabel">البريد الإلكتروني الخاص بك *</label>
+              <input type="email" id="contact-email" name="email" required
+                     class="w-full px-4 py-3 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent"
+                     placeholder="example@email.com" />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-message" class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5" data-i18n="contactMsgLabel">نص الرسالة *</label>
+            <textarea id="contact-message" name="message" rows="4" required
+                      class="w-full px-4 py-3 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent resize-y"
+                      placeholder="..."></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+            <button type="submit" id="contact-submit-btn"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-accent hover:bg-brand-accentHover dark:bg-brand-darkAccent dark:text-brand-darkBg text-white font-extrabold text-sm transition shadow-md">
+              <span data-i18n="contactSendBtn">إرسال الرسالة</span>
+            </button>
+            <a href="mailto:Samsoumabderaouf.contact@gmail.com" class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent dark:text-brand-darkAccent hover:underline underline-offset-4">
+              <span>✉</span>
+              <span>Samsoumabderaouf.contact@gmail.com</span>
+            </a>
+          </div>
+
+          <div id="contact-status" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-16 bg-brand-slate dark:bg-slate-950 text-slate-200 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-slate-800 border border-white/10 flex items-center justify-center text-brand-darkAccent">
+              <svg viewBox="0 0 100 100" class="w-6 h-6" fill="none">
+                <path d="M26 71 C36 82, 54 78, 54 64 C54 53, 35 47, 35 34 C35 20, 50 18, 56 29 C63 18, 79 20, 79 34 C79 44, 71 50, 65 55"
+                      stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="text-lg font-black">Sam <span class="text-brand-darkAccent">psychology</span></span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="footerBio">
+            وجهتك للتوازن النفسي — منصة معرفية واستشارية تُعنى بالصحة النفسية، الأبحاث الموثقة، والمقالات التوعوية.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-white mb-3" data-i18n="footerSections">الأقسام</h3>
+          <div id="footer-links" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-white mb-3" data-i18n="footerSocial">حسابات التواصل</h3>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-emerald-600 text-xs font-bold transition">WhatsApp</a>
+            <a href="https://www.tiktok.com/@sam_raouf?_r=1&_t=ZS-9C5ORCCOWt2" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-neutral-700 text-xs font-bold transition">TikTok</a>
+            <a href="https://www.instagram.com/sam_raouff?knvt=MTQ4cnFkaW15cmxuag%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-pink-600 text-xs font-bold transition">Instagram</a>
+            <a href="https://www.facebook.com/share/1BHMzTGP7n/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-blue-600 text-xs font-bold transition">Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div>
+          © <span id="footer-year">2026</span> Sam psychology
+          <button onclick="openAdminLoginModal()" class="mx-1 opacity-40 hover:opacity-100 focus:outline-none cursor-default" aria-label="Admin">·</button>
+          <span data-i18n="rights">جميع الحقوق محفوظة</span>
+        </div>
+        <div class="text-[11px] opacity-80" data-i18n="slogan">وجهتك للتوازن النفسي</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== READER MODAL ==================== -->
+  <div id="reader-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="if(event.target===this) closeModal('reader-modal')">
+    <div class="bg-white dark:bg-brand-darkCard w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-white/10 flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-4 bg-brand-bg dark:bg-brand-darkBg/60">
+        <div class="flex items-center gap-2">
+          <span id="reader-badge" class="px-3 py-1 rounded-full bg-brand-mint dark:bg-teal-900/40 text-brand-accent dark:text-brand-darkAccent text-xs font-extrabold"></span>
+          <span id="reader-meta" class="text-xs text-brand-muted dark:text-brand-darkMuted font-semibold"></span>
+        </div>
+        <button onclick="closeModal('reader-modal')" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 flex items-center justify-center font-bold transition">✕</button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto flex-1">
+        <h2 id="reader-title" class="text-2xl sm:text-3xl font-black leading-snug mb-5 text-brand-slate dark:text-white"></h2>
+        <div id="reader-body" class="reader-prose text-brand-slate/90 dark:text-slate-200 text-base"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('admin-login-modal')">
+    <div class="bg-white dark:bg-brand-darkCard w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200 dark:border-white/10 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black" data-i18n="adminLoginTitle">دخول الأدمن</h3>
+        <button onclick="closeModal('admin-login-modal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5" data-i18n="adminPassLabel">رمز الدخول</label>
+          <input type="password" id="admin-pass-input" required placeholder="••••••••"
+                 class="w-full px-4 py-3 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent" />
+          <p id="admin-login-error" class="hidden text-xs text-red-500 font-bold mt-1.5"></p>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-extrabold text-sm transition" data-i18n="adminLoginBtn">
+          تفعيل لوحة التحكم
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PUBLISH NEW POST MODAL (ADMIN) ==================== -->
+  <div id="publish-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="if(event.target===this) closeModal('publish-modal')">
+    <div class="bg-white dark:bg-brand-darkCard w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-white/10 flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+        <h3 class="text-lg font-black" data-i18n="publishNew">نشر محتوى جديد</h3>
+        <button onclick="closeModal('publish-modal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+      <form onsubmit="handlePublishSubmit(event)" class="p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5" data-i18n="targetSection">القسم المستهدف *</label>
+            <select id="pub-section" required class="w-full px-4 py-2.5 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5" data-i18n="readTimeLabel">مدة القراءة</label>
+            <input type="text" id="pub-readtime" value="5 دقائق" class="w-full px-4 py-2.5 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5" data-i18n="postTitleLabel">العنوان *</label>
+          <input type="text" id="pub-title" required class="w-full px-4 py-2.5 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5" data-i18n="postSummaryLabel">ملخص قصير *</label>
+          <textarea id="pub-summary" rows="2" required class="w-full px-4 py-2.5 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5" data-i18n="postContentLabel">المحتوى الكامل *</label>
+          <textarea id="pub-content" rows="6" required class="w-full px-4 py-2.5 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-extrabold text-sm transition" data-i18n="publishBtn">
+          نشر الآن
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD NEW SECTION MODAL (ADMIN) ==================== -->
+  <div id="section-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('section-modal')">
+    <div class="bg-white dark:bg-brand-darkCard w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 dark:border-white/10 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black" data-i18n="addSection">إضافة قسم جديد</h3>
+        <button onclick="closeModal('section-modal')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+      <form onsubmit="handleAddSectionSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5">اسم القسم (بالعربية) *</label>
+          <input type="text" id="sec-ar" required placeholder="مثلاً: مقاييس نفسية" class="w-full px-4 py-2.5 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5">Section Name (English) *</label>
+          <input type="text" id="sec-en" required placeholder="e.g. Psychological Scales" class="w-full px-4 py-2.5 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-brand-muted dark:text-brand-darkMuted mb-1.5">Nom de la section (Français) *</label>
+          <input type="text" id="sec-fr" required placeholder="ex. Échelles psychologiques" class="w-full px-4 py-2.5 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-extrabold text-sm transition" data-i18n="saveSectionBtn">
+          حفظ وإضافة القسم
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-5 start-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-brand-slate dark:bg-white text-white dark:text-brand-slate text-sm font-extrabold shadow-2xl"></div>
+
+  <!-- ==================== APPLICATION LOGIC (CLEAN, ZERO EXTERNAL DEPENDENCIES) ==================== -->
+  <script>
+    // ==================== 1. TRANSLATIONS (AR / EN / FR) ====================
+    const I18N = {
+      ar: {
+        roleBadge: "مختص في الصحة النفسية",
+        slogan: "وجهتك للتوازن النفسي",
+        heroIntro: "منصة نفسية رقمية مستقلة تجمع بين الأبحاث العلمية الموثقة، التحليلات النفسية المبسطة، الكتب، وآخر أخبار علم النفس لمساعدتك على فهم ذاتك واستعادة توازنك.",
+        browseResearch: "تصفح الأبحاث",
+        bookNavBtn: "احجز جلسة",
+        searchPlaceholder: "ابحث في الأبحاث، المقالات، والكتب...",
+        aboutPlatformTitle: "نبذة عن الموقع",
+        aboutPlatformText: "منصة Sam psychology هي أرشيف نفسي رقمي ومساحة تثقيفية مستقلة مكرّسة للوعي النفسي المبني على الأدلة العلمية، وتبسيط المفاهيم النفسية العميقة بعيداً عن التعقيد والوصمة.",
+        aboutJourneyTitle: "نبذة عني ومشواري في صناعة المحتوى",
+        aboutJourneyText: "كمختص في الصحة النفسية وصانع محتوى رقمي، بدأت مشواري بشغف حقيقي لتبسيط علم النفس وتحليل السلوك الإنساني وكسر الوصمة المحيطة بالصحة النفسية في العالم العربي، من خلال مقالات وأبحاث ومؤلفات وجلسات إرشادية فردية.",
+        offerTitle: "ما أقدمه في المنصة",
+        pillar1Title: "التحليلات النفسية المعمقة",
+        pillar1Desc: "قراءة علمية واضحة للظواهر النفسية والمشاعر والسلوك الإنساني.",
+        pillar2Title: "الأبحاث والمراجع الموثقة",
+        pillar2Desc: "دراسات أكاديمية منظمة مبنية على أحدث الأدلة التشخيصية والمراجع.",
+        pillar3Title: "المؤلفات والكتب النفسية",
+        pillar3Desc: "مكتبة معرفية مختارة تساعدك على تطوير الوعي والمرونة النفسية.",
+        pillar4Title: "الجلسات الإرشادية الفردية",
+        pillar4Desc: "مرافقة نفسية منظمة عبر الإنترنت بسرية تامة وخطط عملية.",
+        socialTitle: "حساباتي الرسمية على منصات التواصل",
+        homeFeedTitle: "إضاءات ومنشورات الصفحة الرئيسية",
+        latestPreviewTitle: "أحدث المنشورات والأبحاث",
+        justIn: "الأحدث الآن",
+        readFull: "اقرأ المزيد",
+        newsAll: "الكل",
+        newsDiscoveries: "اكتشافات علمية",
+        newsMentalHealth: "الصحة النفسية",
+        newsStudies: "دراسات حديثة",
+        bookingBadge: "استشارات نفسية بسرية تامة",
+        bookingTitle: "هل تبحث عن مساحة آمنة لاستعادة توازنك النفسي؟ احجز جلستك الآن",
+        bookingDesc: "سواء كنت تواجه ضغوطاً يومية أو تبحث عن مرافقة نفسية منظمة بسرية تامة، يمكنك حجز جلستك مباشرة عبر واتساب.",
+        bookingCta: "احجز عبر واتساب الآن",
+        contactBadge: "تواصل أكاديمي ومهني",
+        contactTitle: "تواصل للباحثين، الطلاب، والتعاون المهني",
+        contactDesc: "اختر صفتك وأرسل رسالتك مباشرة إلى بريدي الإلكتروني الرسمي.",
+        contactRoleLabel: "اختر فئة التواصل *",
+        roleResearcher: "باحث",
+        roleStudent: "طالب",
+        roleCollab: "كولابورايشن / تعاون",
+        contactSubjectLabel: "الموضوع *",
+        contactEmailLabel: "البريد الإلكتروني الخاص بك *",
+        contactMsgLabel: "نص الرسالة *",
+        contactSendBtn: "إرسال الرسالة",
+        footerBio: "وجهتك للتوازن النفسي — منصة معرفية واستشارية تُعنى بالصحة النفسية، الأبحاث الموثقة، والمقالات التوعوية.",
+        footerSections: "الأقسام",
+        footerSocial: "حسابات التواصل",
+        rights: "جميع الحقوق محفوظة",
+        adminActive: "وضع الأدمن مفعل — تحكم كامل",
+        publishNew: "نشر محتوى جديد",
+        publishHome: "نشر في الصفحة الرئيسية",
+        publishNews: "نشر خبر جديد",
+        publishResearch: "نشر بحث جديد",
+        publishBook: "نشر كتاب جديد",
+        publishArticle: "نشر مقال جديد",
+        addSection: "قسم جديد",
+        exitAdmin: "خروج",
+        adminLoginTitle: "دخول الأدمن",
+        adminPassLabel: "رمز الدخول",
+        adminLoginBtn: "تفعيل لوحة التحكم",
+        targetSection: "القسم المستهدف *",
+        readTimeLabel: "مدة القراءة",
+        postTitleLabel: "العنوان *",
+        postSummaryLabel: "ملخص قصير *",
+        postContentLabel: "المحتوى الكامل *",
+        publishBtn: "نشر الآن",
+        saveSectionBtn: "حفظ وإضافة القسم",
+        emptySection: "لا يوجد محتوى منشور في هذا القسم حالياً.",
+        deleteBtn: "حذف",
+        contactSuccess: "تم إرسال رسالتك بنجاح! شكراً لتواصلك.",
+        contactError: "تعذر الإرسال التلقائي، يمكنك الإرسال مباشرة عبر رابط البريد أدناه."
+      },
+      en: {
+        roleBadge: "Mental Health Specialist",
+        slogan: "Your Destination for Psychological Balance",
+        heroIntro: "An independent digital psychology platform uniting documented research, clear psychological analyses, books, and the latest psychology news to help you restore balance.",
+        browseResearch: "Explore Research",
+        bookNavBtn: "Book Session",
+        searchPlaceholder: "Search research, articles, books...",
+        aboutPlatformTitle: "About the Platform",
+        aboutPlatformText: "Sam psychology is an independent digital psychological archive and educational space dedicated to evidence-based mental health awareness and accessible psychological analysis.",
+        aboutJourneyTitle: "About Me & My Content Journey",
+        aboutJourneyText: "As a mental health specialist and digital content creator, my journey focuses on simplifying complex psychological concepts, breaking mental health stigma in the Arab world, and offering structured guidance.",
+        offerTitle: "What I Offer",
+        pillar1Title: "In-Depth Analyses",
+        pillar1Desc: "Clear, evidence-based perspectives on emotions and human behavior.",
+        pillar2Title: "Documented Research",
+        pillar2Desc: "Structured academic papers grounded in clinical diagnostic references.",
+        pillar3Title: "Psychology Books",
+        pillar3Desc: "Curated reading material to build self-awareness and resilience.",
+        pillar4Title: "One-on-One Sessions",
+        pillar4Desc: "Confidential online psychological guidance tailored to your needs.",
+        socialTitle: "Official Social Media Channels",
+        homeFeedTitle: "Homepage Highlights & Updates",
+        latestPreviewTitle: "Latest Publications & Research",
+        justIn: "JUST IN",
+        readFull: "Read More",
+        newsAll: "All",
+        newsDiscoveries: "Scientific Discoveries",
+        newsMentalHealth: "Mental Health",
+        newsStudies: "Recent Studies",
+        bookingBadge: "Confidential Mental Health Support",
+        bookingTitle: "Looking for a safe space to restore your balance? Book your session now",
+        bookingDesc: "Whether you face daily stress or seek structured confidential guidance, book your session directly via WhatsApp.",
+        bookingCta: "Book via WhatsApp Now",
+        contactBadge: "Academic & Professional Inquiries",
+        contactTitle: "Contact for Researchers, Students & Collaborations",
+        contactDesc: "Select your category and send your message directly to my official email.",
+        contactRoleLabel: "Select Category *",
+        roleResearcher: "Researcher",
+        roleStudent: "Student",
+        roleCollab: "Collaboration",
+        contactSubjectLabel: "Subject *",
+        contactEmailLabel: "Your Email *",
+        contactMsgLabel: "Message *",
+        contactSendBtn: "Send Message",
+        footerBio: "Your destination for psychological balance — an editorial & consultation platform dedicated to mental health, research, and awareness.",
+        footerSections: "Sections",
+        footerSocial: "Social Media",
+        rights: "All rights reserved",
+        adminActive: "Admin Mode Active — Full Control",
+        publishNew: "Publish New",
+        publishHome: "Publish to Homepage",
+        publishNews: "Publish News",
+        publishResearch: "Publish Research",
+        publishBook: "Publish Book",
+        publishArticle: "Publish Article",
+        addSection: "New Section",
+        exitAdmin: "Exit",
+        adminLoginTitle: "Admin Access",
+        adminPassLabel: "Passcode",
+        adminLoginBtn: "Unlock Panel",
+        targetSection: "Target Section *",
+        readTimeLabel: "Reading Time",
+        postTitleLabel: "Title *",
+        postSummaryLabel: "Short Summary *",
+        postContentLabel: "Full Content *",
+        publishBtn: "Publish Now",
+        saveSectionBtn: "Save & Add Section",
+        emptySection: "No publications in this section yet.",
+        deleteBtn: "Delete",
+        contactSuccess: "Your message was sent successfully! Thank you.",
+        contactError: "Could not send automatically. Please use the direct email link below."
+      },
+      fr: {
+        roleBadge: "Spécialiste en santé mentale",
+        slogan: "Votre destination pour l'équilibre psychologique",
+        heroIntro: "Une plateforme psychologique numérique indépendante réunissant recherches documentées, analyses claires, livres et actualités pour vous aider à retrouver votre équilibre.",
+        browseResearch: "Voir les recherches",
+        bookNavBtn: "Réserver",
+        searchPlaceholder: "Rechercher études, articles, livres...",
+        aboutPlatformTitle: "À propos de la plateforme",
+        aboutPlatformText: "Sam psychology est une archive psychologique numérique indépendante dédiée à la sensibilisation fondée sur les preuves et à l'analyse psychologique accessible.",
+        aboutJourneyTitle: "Mon parcours et création de contenu",
+        aboutJourneyText: "En tant que spécialiste en santé mentale et créateur de contenu, je m'engage à simplifier les concepts psychologiques, briser les tabous et offrir un accompagnement structuré.",
+        offerTitle: "Ce que je propose",
+        pillar1Title: "Analyses approfondies",
+        pillar1Desc: "Lectures claires et scientifiques des émotions et du comportement.",
+        pillar2Title: "Recherches documentées",
+        pillar2Desc: "Études académiques basées sur les références cliniques récentes.",
+        pillar3Title: "Livres de psychologie",
+        pillar3Desc: "Ressources sélectionnées pour renforcer la résilience.",
+        pillar4Title: "Séances individuelles",
+        pillar4Desc: "Accompagnement psychologique en ligne en toute confidentialité.",
+        socialTitle: "Mes réseaux sociaux officiels",
+        homeFeedTitle: "Publications de la page d'accueil",
+        latestPreviewTitle: "Dernières publications et recherches",
+        justIn: "À LA UNE",
+        readFull: "Lire la suite",
+        newsAll: "Tout",
+        newsDiscoveries: "Découvertes scientifiques",
+        newsMentalHealth: "Santé mentale",
+        newsStudies: "Études récentes",
+        bookingBadge: "Soutien psychologique confidentiel",
+        bookingTitle: "Vous cherchez un espace sûr pour retrouver votre équilibre ? Réservez",
+        bookingDesc: "Pour un soutien structuré en toute confidentialité, réservez directement votre séance via WhatsApp.",
+        bookingCta: "Réserver sur WhatsApp",
+        contactBadge: "Contact Académique & Professionnel",
+        contactTitle: "Contact pour Chercheurs, Étudiants & Collaborations",
+        contactDesc: "Choisissez votre catégorie et envoyez votre message directement par e-mail.",
+        contactRoleLabel: "Choisissez votre catégorie *",
+        roleResearcher: "Chercheur",
+        roleStudent: "Étudiant",
+        roleCollab: "Collaboration",
+        contactSubjectLabel: "Sujet *",
+        contactEmailLabel: "Votre e-mail *",
+        contactMsgLabel: "Message *",
+        contactSendBtn: "Envoyer le message",
+        footerBio: "Votre destination pour l'équilibre psychologique — plateforme dédiée à la santé mentale, la recherche et la sensibilisation.",
+        footerSections: "Sections",
+        footerSocial: "Réseaux Sociaux",
+        rights: "Tous droits réservés",
+        adminActive: "Mode Admin Actif — Contrôle Total",
+        publishNew: "Publier",
+        publishHome: "Publier sur l'accueil",
+        publishNews: "Publier une actualité",
+        publishResearch: "Publier une recherche",
+        publishBook: "Publier un livre",
+        publishArticle: "Publier un article",
+        addSection: "Nouvelle section",
+        exitAdmin: "Quitter",
+        adminLoginTitle: "Accès Admin",
+        adminPassLabel: "Code d'accès",
+        adminLoginBtn: "Activer le panneau",
+        targetSection: "Section cible *",
+        readTimeLabel: "Temps de lecture",
+        postTitleLabel: "Titre *",
+        postSummaryLabel: "Résumé court *",
+        postContentLabel: "Contenu complet *",
+        publishBtn: "Publier maintenant",
+        saveSectionBtn: "Enregistrer la section",
+        emptySection: "Aucun contenu publié dans cette section.",
+        deleteBtn: "Supprimer",
+        contactSuccess: "Message envoyé avec succès ! Merci.",
+        contactError: "Échec de l'envoi. Utilisez le lien e-mail direct ci-dessous."
+      }
+    };
+
+    // ==================== 2. CORE SECTIONS & PRE-POPULATED DATA ====================
+    const CORE_SECTIONS = [
+      { id: "home", ar: "الرئيسية", en: "Home", fr: "Accueil" },
+      { id: "news", ar: "آخر الأخبار", en: "Latest News", fr: "Dernières nouvelles" },
+      { id: "research", ar: "الأبحاث", en: "Research", fr: "Recherches" },
+      { id: "books", ar: "كتب", en: "Books", fr: "Livres" },
+      { id: "articles", ar: "المقالات", en: "Articles", fr: "Articles" }
+    ];
+
+    const SEED_POSTS = [
+      // HOME FEED POST
+      {
+        id: "seed-home-1",
+        sectionId: "home",
+        title: "رسالة ترحيبية: رؤيتنا في منصة Sam psychology",
+        summary: "لماذا أنشأنا هذا الأرشيف النفسي الرقمي المستقل؟ وكيف نجمع بين البحث العلمي الدقيق والوعي النفسي اليومي.",
+        readTime: "3 دقائق قراءة",
+        date: "2026",
+        contentHtml: `
+          <h3>مساحة هادئة للوعي النفسي</h3>
+          <p>أطلقت منصة <strong>Sam psychology</strong> لتكون وجهتك الأولى للتوازن النفسي ومرجعاً منظماً يجمع الأبحاث الموثقة، المقالات التحليلية، الكتب النفسية، وآخر أخبار علم النفس في مكان واحد.</p>
+          <p>نهدف إلى تقديم محتوى علمي رصين بلغة واضحة وقريبة من الواقع العربي، مع توفير مساحة آمنة للاستشارات النفسية الفردية بسرية تامة.</p>
+        `
+      },
+
+      // LATEST NEWS (4 POSTS)
+      {
+        id: "seed-news-1",
+        sectionId: "news",
+        newsCategory: "discoveries",
+        title: "اكتشاف عصبي حديث: كيف يعيد النوم العميق ضبط التوازن الانفعالي في الدماغ؟",
+        summary: "كشفت دراسة جديدة في علم الأعصاب أن جودة النوم العميق تخفض فرط نشاط اللوزة الدماغية بنسبة ملحوظة وتعزز القدرة على تنظيم التوتر اليومي.",
+        readTime: "4 دقائق قراءة",
+        date: "2026",
+        contentHtml: `
+          <h3>تفاصيل الاكتشاف</h3>
+          <p>أوضحت أبحاث حديثة في علم النفس العصبي أن النوم العميق يعمل كآلية ترميم حيوية للروابط بين القشرة الجبهية واللوزة الدماغية، مما يمنح الفرد قدرة أعلى على التعامل الهادئ مع الضغوط.</p>
+          <h3>توصيات عملية</h3>
+          <ul>
+            <li>الالتزام بموعد ثابت للنوم والاستيقاظ يومياً للحفاظ على النظم اليوماوي.</li>
+            <li>تجنب الشاشات الساطعة قبل النوم بساعة كاملة.</li>
+          </ul>
+        `
+      },
+      {
+        id: "seed-news-2",
+        sectionId: "news",
+        newsCategory: "mental-health",
+        title: "تحديث منظمة الصحة العالمية: تصاعد الوعي العالمي بالصحة النفسية الوقائية",
+        summary: "تشير تقارير حديثة إلى تحول إيجابي في ثقافة طلب المساعدة النفسية المبكرة واعتماد الاستشارات عبر الإنترنت كخيار فعّال وآمن.",
+        readTime: "3 دقائق قراءة",
+        date: "2026",
+        contentHtml: `
+          <h3>الصحة النفسية كأولوية يومية</h3>
+          <p>أكدت التحديثات الأخيرة لمنظمة الصحة العالمية أن الاستثمار في الوعي النفسي الوقائي والتدخل المبكر يقلل بشكل كبير من تفاقم اضطرابات القلق والاكتئاب، خاصة لدى فئة الشباب.</p>
+        `
+      },
+      {
+        id: "seed-news-3",
+        sectionId: "news",
+        newsCategory: "studies",
+        title: "دراسة حديثة حول الإرهاق الرقمي وتأثيره على مدى الانتباه والهدوء الذهني",
+        summary: "باحثون يحذرون من التبديل السريع بين المقاطع القصيرة وتأثيره المباشر على الاستنزاف المعرفي وزيادة التوتر المسائي.",
+        readTime: "4 دقائق قراءة",
+        date: "2026",
+        contentHtml: `
+          <h3>الإرهاق الرقمي والانتباه</h3>
+          <p>أظهرت دراسة سلوكية حديثة أن الاستهلاك المفرط للمحتوى السريع يرفع مستويات التشتت ويُضعف قدرة الدماغ على الاسترخاء العميق، موصيةً بفترات يومية من «الصيام الرقمي».</p>
+        `
+      },
+      {
+        id: "seed-news-4",
+        sectionId: "news",
+        newsCategory: "studies",
+        title: "مراجعة علمية تؤكد الفاعلية العالية للعلاج المعرفي السلوكي (CBT) عبر الإنترنت",
+        summary: "نتائج تحليل شمولي تثبت أن الجلسات المنظمة عن بُعد تحقق نتائج مقاربة للجلسات الحضورية في التعامل مع القلق وضغوط الحياة.",
+        readTime: "3 دقائق قراءة",
+        date: "2026",
+        contentHtml: `
+          <h3>فاعلية الجلسات المنظمة عن بُعد</h3>
+          <p>أثبتت المراجعة العلمية أن العلاج المعرفي السلوكي المقدّم عبر الإنترنت يتيح مرونة أكبر وخصوصية عالية، مما يعزز التزام المستفيدين بالخطة الإرشادية ويحقق تحسناً ملموساً.</p>
+        `
+      },
+
+      // FULL ACADEMIC RESEARCH: BIPOLAR DISORDER
+      {
+        id: "seed-research-bipolar",
+        sectionId: "research",
+        title: "اضطراب ثنائي القطب: دراسة شاملة للأعراض، الأسباب، التشخيص الفارقي والتدخلات العلاجية",
+        summary: "دراسة علمية شاملة تتناول اضطراب ثنائي القطب كأحد أعقد الاضطرابات الوجدانية، مستعرضةً إحصائيات منظمة الصحة العالمية (WHO, 2021)، العوامل الجينية والبيئية، معايير DSM-5 للتشخيص الفارقي، وأحدث البروتوكولات العلاجية.",
+        readTime: "12 دقيقة قراءة",
+        date: "2026",
+        contentHtml: `
+          <h3>المقدمة</h3>
+          <p>تعد اضطرابات المزاج من أكثر الاضطرابات المعقدة والتي تشكل تأثيراً مباشراً على الأداء الوظيفي والاجتماعي للفرد، غير أن بعضها لا يقتصر على انخفاض في المزاج فقط كما في الاكتئاب، إنما هناك أنواع أخرى تتسم بتقلبات نوعية بين متناقضين. ويعد <strong>ثنائي القطب</strong> أحد أبرز هذه الاضطرابات، حيث يتراوح عدد المصابين به بين 35 إلى 40 مليون شخص حول العالم إحصائياً سنة 2021 (WHO, 2021)، ويعتبر من أخطر الاضطرابات التي تشكل تهديداً مباشراً لحياة المصاب به لأن اضطراب ثنائي القطب يشكل ربع (1/4) حالات الانتحار في العالم (دايفد، 2021).</p>
+
+          <h3>تعريف اضطراب ثنائي القطب</h3>
+          <p>يُعرف مرض ثنائي القطب بأنه اضطراب مزاجي يتميز بالتناوب بين فترات من الاكتئاب وفترات من الهياج النفسي أو الانفعالي. أُطلقت عليه عدة أسماء عبر التاريخ مثل: الهوس الاكتئابي، اضطراب الهوس والاكتئاب، الاضطراب الثناقطبي، والذهان الدوري، ثم تطور لاحقاً سنة 1958 وسُمي بالاضطراب الوجداني ثنائي القطب نسبةً إلى الحالة الانفعالية المستمرة بين القطبين، ليصبح حالياً يُطلق عليه <strong>«اضطراب ثنائي القطب» (Le trouble bipolaire)</strong> (APA, 2022).</p>
+          <p>يمثل ثنائي القطب حلقة وصل بين الاضطرابات الاكتئابية والاضطرابات الذهانية، وهذا ما جعل محرري الدليل التشخيصي الخامس (DSM-5) يصنفونه بين الاضطرابات الفصامية والاكتئابية، بينما كان يُصنف في النسخة الرابعة (DSM-4) ضمن اضطرابات المزاج (APA, 1994).</p>
+
+          <h3>أسباب اضطراب ثنائي القطب</h3>
+          <h4>1. العوامل الجينية والوراثية</h4>
+          <p>يُعد اضطراب ثنائي القطب مرضاً ذا أساس جيني قوي؛ إذ أشارت الإحصائيات إلى أنه إذا كان أحد الزوجين لديه اضطراب ثنائي القطب فإن احتمال إصابة أحد الأبناء يصل إلى <strong>30%</strong> (واحد من كل ثلاثة أبناء)، بينما إذا كان كلا الزوجين مصابين بالاضطراب فإن الاحتمال يرتفع ليصل إلى <strong>75%</strong> (ثلاثة أبناء من أصل أربعة) (دايفد، 2021؛ Berretini, 2012).</p>
+
+          <h4>2. العوامل البيئية والاجتماعية</h4>
+          <p>لا يمكن عزل الجانب البيولوجي عن السياق البيئي في تفسير نشوء اضطراب ثنائي القطب، إذ يعمل الضغط البيئي كمحفز للاستعداد الجيني الكامن وفق <strong>«نموذج القابلية والضغوط» (Diathesis-Stress Model)</strong>. كما تشير الدراسات الأكاديمية إلى <strong>«فرضية الاشتعال» (Post, 2007)</strong> حيث ترتبط النوبات الأولى غالباً بضغوط حياتية حادة مثل فقدان شخص عزيز أو صدمات الطفولة مما يزيد حساسية الدماغ تجاه النوبات المستقبلية. ويساهم اضطراب <strong>«النظم اليوماوي»</strong> (الحرمان من النوم أو تغير الروتين) وارتفاع الانفعال المعبّر عنه داخل الأسرة في زيادة وتيرة الانتكاسات (Miklowitz, 2011).</p>
+
+          <h3>الأعراض الدالة</h3>
+          <p>تصل خطورة الانتحار لدى مصابي ثنائي القطب إلى <strong>25 ضعفاً</strong> مقارنة بالمعافين، وتظهر الهواجس الانتحارية بنسبة <strong>82%</strong> أثناء نوبة الاكتئاب الحاد (دايفد، 2020). وتنقسم الأعراض إلى قطبين:</p>
+
+          <h4>أولاً: أعراض النوبة الهوسية (النوع الأول — APA 2013/2020)</h4>
+          <ul>
+            <li>تضخم تقدير الذات أو الشعور بالعظمة، وقد يصل إلى الهلوسة والأعراض الذهانية.</li>
+            <li>انخفاض الحاجة إلى النوم مع فرط شديد في النشاط.</li>
+            <li>سهولة التشتت والانجراف وراء مثيرات لا علاقة لها بالموضوع.</li>
+            <li>تطاير وتسارع الأفكار والقفز المستمر من موضوع إلى آخر.</li>
+            <li>التحدث أكثر وأسرع من المعتاد مع رغبة ملحة للاستمرار في الكلام.</li>
+            <li>زيادة في النشاط الموجه (اجتماعياً أو مهنياً) أو هياج نفسي حركي غير هادف.</li>
+            <li>الانخراط في نشاطات عالية المخاطر (صفقات متهورة، تبديد المال، سلوكيات اندفاعية).</li>
+          </ul>
+
+          <h4>ثانياً: أعراض نوبة الاكتئاب الحاد (النوع الثاني مع نوبات تحت الهوس — DSM-5 Update 2015)</h4>
+          <p>يعاني مصابو النوع الثاني من نوبات اكتئاب حاد إضافة إلى نوبات تحت هوسية (لا تعيق الأداء الوظيفي ولا تتضمن أعراضاً ذهانية). وتُشخص نوبة الاكتئاب الحاد بتزامن 5 أعراض أو أكثر لمدة أسبوعين على الأقل، يجب أن يتوافر بينها مزاج مكتئب معظم اليوم أو فقدان الاهتمام والاستمتاع، إلى جانب: تغير الوزن والشهية، الأرق أو فرط النوم، الهياج أو الخمول النفسي الحركي، التعب وفقدان الطاقة، مشاعر الذنب وانعدام القيمة، ضعف التركيز، والأفكار الانتحارية المتكررة.</p>
+
+          <h3>التشخيص الفارقي</h3>
+          <p>يُشخص <strong>النوع الأول</strong> بوجود نوبة هوس واحدة طوال الحياة حتى لو لم تسبقها نوبة اكتئاب، بينما يُشخص <strong>النوع الثاني</strong> بوجود نوبة تحت هوسية واحدة على الأقل مع تاريخ لنوبة اكتئاب كبرى. أما لدى الأطفال، فيندر تشخيص الاضطراب لعدم وجود معيار موحد نظراً لاختلاف طبيعة النمو، مما يفرض معايرة حالة كل طفل بناءً على وضعه الطبيعي الخاص (دايفد، 2021).</p>
+
+          <h3>التدخلات العلاجية</h3>
+          <ul>
+            <li><strong>أولاً: التدخل الاستشفائي:</strong> خطوة ضرورية في الحالات الحادة لحماية المريض والآخرين وتثبيت الحالة المزاجية في بيئة طبية محكومة (حفري، 2016).</li>
+            <li><strong>ثانياً: العلاج الدوائي:</strong> يشمل مثبتات المزاج مثل «الليثيوم» ومضادات الذهان مثل «Haloperidol» (أساتذة جامعات العالم العربي، 1999)، ومضادات الاكتئاب بحذر شديد لتجنب التحول نحو الهوس (سليمان دوبا، 2025)، مع المراقبة الطبية الدورية لوظائف الكلى والغدة الدرقية ومستوى الدواء في الدم (Miklowitz, 2011).</li>
+            <li><strong>ثالثاً: العلاج النفسي:</strong> يبرز العلاج المعرفي السلوكي (CBT) لرصد العلامات المبكرة للنوبات وتعديل الأفكار السلبية، والعلاج الأسري لتخفيف التوتر وتقليل الانتكاسات (دايفد، 2021).</li>
+            <li><strong>رابعاً: العلاج بالصدمات الكهربائية (ECT) وتقنية (TMS):</strong> يُلجأ إليهما في الحالات المقاومة للأدوية أو الاكتئاب الشديد المصحوب بخطر انتحاري وشيك لاستعادة التوازن العصبي وإنتاج النواقل مثل السيروتونين والدوبامين (حفري زهية، 2016).</li>
+          </ul>
+
+          <h3>خلاصة البحث</h3>
+          <p>يمثل اضطراب ثنائي القطب نتاج تآزر بين استعداد جيني قوي وضغوط بيئية محفزة. ويظل البروتوكول العلاجي الشمولي الذي يجمع بين العقاقير المثبتة للمزاج والتدخلات النفسية والاجتماعية، مع التشخيص المبكر والالتزام العلاجي، الضمان الحقيقي لاستقرار المريض وسط محيطه.</p>
+
+          <h3>قائمة المراجع والمصادر</h3>
+          <ul>
+            <li>أساتذة جامعات العالم العربي (1999). الطب النفسي. دار المعارف.</li>
+            <li>الجمعية الأمريكية للطب النفسي (2020). الدليل التشخيصي والإحصائي للاضطرابات النفسية (DSM-5).</li>
+            <li>حفري زهية (2016). الاضطرابات النفسية والعقلية. دار الهدى.</li>
+            <li>دايفد (رجل الكهف) (2020، 2021). حوار مع رجل الكهف في اضطراب الاكتئاب / اضطراب ثنائي القطب. مؤسسة دروملين.</li>
+            <li>د. سليمان دوبا، ليلى أوس الخطيب (2025). مشاريع تخرج جامعة المنارة، مجلد 2 عدد 1.</li>
+            <li>American Psychiatric Association (1994, 2015, 2022). DSM-4, DSM-5 Update, DSM-5-TR.</li>
+            <li>Berretini, W. (2012). Genetics of Bipolar Disorder.</li>
+            <li>Miklowitz, D. J. (2011). The Bipolar Disorder Survival Guide.</li>
+            <li>Post, R. M. (2007). Kindling and sensitization to stressors in bipolar.</li>
+            <li>World Health Organization [WHO] (2021). Bipolar Disorder Fact Sheet.</li>
+          </ul>
+        `
+      },
+
+      // BOOKS (3 BOOKS)
+      {
+        id: "seed-book-1",
+        sectionId: "books",
+        title: "تعويذة التعلّق",
+        summary: "قراءة معمقة في أنماط التعلّق العاطفي وكيف تشكل تجاربنا المبكرة علاقاتنا الحالية، مع خطوات عملية نحو التعلّق الآمن والاستقلال العاطفي.",
+        readTime: "كتاب",
+        date: "2026",
+        contentHtml: `
+          <h3>عن الكتاب</h3>
+          <p>يتناول كتاب <strong>تعويذة التعلّق</strong> الجذور النفسية للتعلّق القلق والمتجنب، ويوضح كيف يمكن للفرد فك الارتباط بالأنماط المؤذية وبناء علاقات متوازنة تقوم على الأمان والوضوح.</p>
+          <h3>أبرز المحاور</h3>
+          <ul>
+            <li>فهم أنماط التعلّق الأربعة وتأثيرها على اختياراتنا العاطفية.</li>
+            <li>الفرق بين الحب الصحي والتعلّق المرضي.</li>
+            <li>خطوات عملية للتعافي وبناء التوازن الداخلي.</li>
+          </ul>
+        `
+      },
+      {
+        id: "seed-book-2",
+        sectionId: "books",
+        title: "البسيكولوغ: الكتاب الذي يجب أن يكون في كل بيت",
+        summary: "دليل نفسي شامل ومبسط للأسرة والفرد يجمع أهم المفاهيم النفسية اليومية، وكيفية التعامل الواعي مع الضغوط، القلق، والتربية السليمة.",
+        readTime: "كتاب",
+        date: "2026",
+        contentHtml: `
+          <h3>عن الكتاب</h3>
+          <p>يقدم كتاب <strong>البسيكولوغ</strong> إسعافات نفسية أولية ومعرفة علمية مبسطة يحتاجها كل بيت لفهم المشاعر، احتواء الأزمات الأسرية، وتعزيز الصحة النفسية الوقائية.</p>
+          <h3>أبرز المحاور</h3>
+          <ul>
+            <li>التمييز بين التوتر العابر والاضطراب الذي يستدعي مختصاً.</li>
+            <li>مهارات التواصل العاطفي الصحي داخل الأسرة.</li>
+            <li>بناء بيئة منزلية آمنة نفسياً.</li>
+          </ul>
+        `
+      },
+      {
+        id: "seed-book-3",
+        sectionId: "books",
+        title: "سيكولوجية الظل",
+        summary: "رحلة استكشافية في الجوانب الخفية من الشخصية الإنسانية، وكيف يؤدي التصالح مع «الظل» إلى نضج نفسي وتكامل حقيقي مع الذات.",
+        readTime: "كتاب",
+        date: "2026",
+        contentHtml: `
+          <h3>عن الكتاب</h3>
+          <p>يستعرض كتاب <strong>سيكولوجية الظل</strong> مفهوم الجوانب المكبوتة وغير المعترف بها في النفس البشرية، وكيف تنعكس في إسقاطاتنا على الآخرين وردود أفعالنا التلقائية.</p>
+          <h3>أبرز المحاور</h3>
+          <ul>
+            <li>ما هو «الظل النفسي» وكيف يتشكل منذ الطفولة؟</li>
+            <li>آلية الإسقاط النفسي في العلاقات اليومية.</li>
+            <li>تمارين الوعي الذاتي لاحتواء الظل وتحويله إلى طاقة بناءة.</li>
+          </ul>
+        `
+      },
+
+      // ARTICLES (2 ARTICLES)
+      {
+        id: "seed-article-arab",
+        sectionId: "articles",
+        title: "الصحة النفسية في المجتمع العربي: بين الوصمة الاجتماعية والوعي الحديث",
+        summary: "قراءة تحليلية في تحولات النظرة المجتمعية للصحة النفسية في العالم العربي، من ثقافة الصمت والكبت العاطفي إلى الوعي الحديث وكسر الوصمة.",
+        readTime: "6 دقائق قراءة",
+        date: "2026",
+        contentHtml: `
+          <h3>مقدمة: لماذا نتحدث عن الصحة النفسية اليوم؟</h3>
+          <p>لعقود طويلة، ظل الحديث عن الألم النفسي في كثير من مجتمعاتنا العربية محاطاً بالصمت والخجل، حيث كان يُنظر إلى طلب المساعدة النفسية كعلامة ضعف، مما أدى إلى كبت المشاعر وتفاقم المعاناة الصامتة.</p>
+          <h3>الوصمة الاجتماعية والكبت العاطفي</h3>
+          <p>تُعد الوصمة الاجتماعية العائق الأكبر أمام طلب الدعم المبكر. ونتيجةً لصعوبة التعبير عن القلق أو الإرهاق النفسي، يميل كثيرون إلى كبت مشاعرهم حتى تظهر على هيئة أعراض جسدية مرهقة (الجسدنة).</p>
+          <h3>التمييز بين المعاناة النفسية والضعف</h3>
+          <p>المعاناة النفسية ليست ضعفاً في الشخصية ولا نقصاً في الإرادة، بل هي استجابة إنسانية وبيولوجية لضغوط وتجارب حقيقية تستدعي الفهم والعناية العلمية تماماً كالصحة الجسدية.</p>
+          <h3>خطوات عملية نحو الوعي الحديث</h3>
+          <ul>
+            <li>الاعتماد على المصادر العلمية الموثوقة لتصحيح المفاهيم المغلوطة.</li>
+            <li>تشجيع ثقافة الإنصات المتعاطف داخل الأسرة والمحيط الاجتماعي.</li>
+            <li>المبادرة بطلب الاستشارة النفسية مبكراً دون تردد.</li>
+          </ul>
+        `
+      },
+      {
+        id: "seed-article-resilience",
+        sectionId: "articles",
+        title: "المرونة النفسية في مواجهة ضغوط الحياة اليومية",
+        summary: "كيف تبني قدرة داخلية متوازنة تساعدك على امتصاص الصدمات اليومية، إدارة التوتر بوعي، والعودة إلى الاستقرار النفسي دون استنزاف.",
+        readTime: "5 دقائق قراءة",
+        date: "2026",
+        contentHtml: `
+          <h3>ما هي المرونة النفسية؟</h3>
+          <p>المرونة النفسية لا تعني غياب الألم أو القلق، بل تعني القدرة على التكيف الواعي مع التحديات واستعادة التوازن بعد الأزمات دون الاستسلام للعجز.</p>
+          <h3>ركائز بناء المرونة اليومية</h3>
+          <ul>
+            <li><strong>الوعي بالمشاعر:</strong> تسمية الشعور وقبوله بدلاً من محاربته أو إنكاره.</li>
+            <li><strong>إعادة التأطير المعرفي:</strong> مراجعة الأفكار التلقائية الكارثية واستبدالها برؤية أكثر واقعية.</li>
+            <li><strong>الحدود الصحية:</strong> حماية طاقتك النفسية والوقت المخصص للراحة والتعافي.</li>
+          </ul>
+        `
+      }
+    ];
+
+    // ==================== 3. STATE & LOCALSTORAGE PERSISTENCE ====================
+    const STORAGE_KEYS = {
+      POSTS: "sam_psych_custom_posts_v2",
+      SECTIONS: "sam_psych_custom_sections_v2",
+      DELETED: "sam_psych_deleted_seeds_v2",
+      THEME: "sam_psych_theme_v2",
+      LANG: "sam_psych_lang_v2"
+    };
+
+    let currentLang = localStorage.getItem(STORAGE_KEYS.LANG) || "ar";
+    let isDarkMode = localStorage.getItem(STORAGE_KEYS.THEME) === "dark";
+    let activeSection = "home";
+    let newsFilter = "all";
+    let searchQuery = "";
+    let isAdmin = false;
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+
+    let customPosts = safeJsonParse(localStorage.getItem(STORAGE_KEYS.POSTS), []);
+    let customSections = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SECTIONS), []);
+    let deletedSeedIds = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEYS.DELETED), []));
+
+    function safeJsonParse(str, fallback) {
+      try { return str ? JSON.parse(str) : fallback; } catch { return fallback; }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(customPosts));
+      localStorage.setItem(STORAGE_KEYS.SECTIONS, JSON.stringify(customSections));
+      localStorage.setItem(STORAGE_KEYS.DELETED, JSON.stringify([...deletedSeedIds]));
+    }
+
+    function getAllSections() {
+      return [...CORE_SECTIONS, ...customSections];
+    }
+
+    function getAllPosts() {
+      const activeSeeds = SEED_POSTS.filter((p) => !deletedSeedIds.has(p.id));
+      return [...customPosts, ...activeSeeds];
+    }
+
+    function getSectionLabel(secId) {
+      const sec = getAllSections().find((s) => s.id === secId);
+      if (!sec) return secId;
+      return sec[currentLang] || sec.ar || sec.en;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function updateLiveDate() {
+      const locale = currentLang === "ar" ? "ar-DZ" : currentLang === "fr" ? "fr-FR" : "en-US";
+      const now = new Date();
+      document.getElementById("live-date").textContent = new Intl.DateTimeFormat(locale, {
+        weekday: "short", day: "numeric", month: "short", year: "numeric"
+      }).format(now);
+      document.getElementById("footer-year").textContent = now.getFullYear();
+    }
+
+    // ==================== 4. THEME & LANGUAGE ====================
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      document.documentElement.classList.toggle("dark", isDarkMode);
+      localStorage.setItem(STORAGE_KEYS.THEME, isDarkMode ? "dark" : "light");
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem(STORAGE_KEYS.LANG, lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      ["ar", "en", "fr"].forEach((code) => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (!btn) return;
+        btn.className = code === lang
+          ? "px-2 py-0.5 rounded-md font-extrabold transition text-[11px] bg-brand-accent text-white dark:bg-brand-darkAccent dark:text-brand-darkBg"
+          : "px-2 py-0.5 rounded-md font-bold transition text-[11px] text-brand-muted dark:text-brand-darkMuted hover:text-brand-slate dark:hover:text-white";
+      });
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const searchInput = document.getElementById("search-input");
+      if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
+
+      updateLiveDate();
+      renderNav();
+      renderFooterLinks();
+      renderCurrentView();
+    }
+
+    // ==================== 5. NAVIGATION & SEARCH ====================
+    function renderNav() {
+      const nav = document.getElementById("slide-nav");
+      const sections = getAllSections();
+      const buttonsHtml = sections.map((sec) => {
+        const isActive = activeSection === sec.id;
+        const label = sec[currentLang] || sec.ar || sec.en;
+        return `
+          <button onclick="switchSection('${sec.id}')"
+            class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap ${
+              isActive
+                ? "bg-brand-accent text-white dark:bg-brand-darkAccent dark:text-brand-darkBg shadow-sm"
+                : "bg-brand-bg dark:bg-brand-darkCard text-brand-muted dark:text-brand-darkMuted hover:bg-brand-mint dark:hover:bg-slate-700 hover:text-brand-slate dark:hover:text-white"
+            }">
+            ${label}
+          </button>
+        `;
+      }).join("");
+
+      const adminAddBtn = isAdmin
+        ? `<button onclick="openSectionModal()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-dashed border-brand-accent dark:border-brand-darkAccent text-brand-accent dark:text-brand-darkAccent hover:bg-brand-mint dark:hover:bg-slate-800 transition whitespace-nowrap">+ ${I18N[currentLang].addSection}</button>`
+        : "";
+
+      nav.innerHTML = buttonsHtml + adminAddBtn;
+    }
+
+    function renderFooterLinks() {
+      const container = document.getElementById("footer-links");
+      container.innerHTML = getAllSections().map((sec) => {
+        const label = sec[currentLang] || sec.ar || sec.en;
+        return `<button onclick="switchSection('${sec.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">${label}</button>`;
+      }).join("");
+    }
+
+    function switchSection(secId) {
+      activeSection = secId;
+      searchQuery = "";
+      const si = document.getElementById("search-input");
+      if (si) si.value = "";
+      document.getElementById("search-clear").classList.add("hidden");
+      renderNav();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById("search-clear").classList.toggle("hidden", !searchQuery);
+      renderCurrentView();
+    }
+
+    function clearSearch() {
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.getElementById("search-clear").classList.add("hidden");
+      renderCurrentView();
+    }
+
+    function setNewsFilter(cat) {
+      newsFilter = cat;
+      renderCurrentView();
+    }
+
+    // ==================== 6. RENDER VIEWS ====================
+    function renderCurrentView() {
+      const container = document.getElementById("section-content");
+      const allPosts = getAllPosts();
+      const dict = I18N[currentLang];
+
+      // Search Mode
+      if (searchQuery) {
+        const matches = allPosts.filter((p) =>
+          p.title.toLowerCase().includes(searchQuery) ||
+          p.summary.toLowerCase().includes(searchQuery)
+        );
+        container.innerHTML = `
+          <div class="mb-6">
+            <h1 class="text-xl sm:text-2xl font-black">نتائج البحث: "${searchQuery}" (${matches.length})</h1>
+          </div>
+          ${renderPostGrid(matches)}
+        `;
+        return;
+      }
+
+      if (activeSection === "home") {
+        renderHomeView(container, allPosts);
+      } else if (activeSection === "news") {
+        renderNewsView(container, allPosts);
+      } else {
+        const filtered = allPosts.filter((p) => p.sectionId === activeSection);
+        const secTitle = getSectionLabel(activeSection);
+        const publishLabel =
+          activeSection === "research" ? dict.publishResearch :
+          activeSection === "books" ? dict.publishBook :
+          activeSection === "articles" ? dict.publishArticle : dict.publishNew;
+
+        container.innerHTML = `
+          <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-accent dark:text-brand-darkAccent">Sam psychology</span>
+              <h1 class="text-2xl sm:text-3xl font-black mt-1">${secTitle}</h1>
+            </div>
+            ${isAdmin ? `<button onclick="openPublishModal('${activeSection}')" class="px-4 py-2.5 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white text-xs sm:text-sm font-extrabold shadow-sm transition">+ ${publishLabel}</button>` : ""}
+          </div>
+          ${activeSection === "books" ? renderBooksGrid(filtered) : renderPostGrid(filtered)}
+        `;
+      }
+    }
+
+    function renderHomeView(container, allPosts) {
+      const dict = I18N[currentLang];
+      const homePosts = allPosts.filter((p) => p.sectionId === "home");
+      const latestPreview = [
+        allPosts.find((p) => p.sectionId === "research"),
+        allPosts.find((p) => p.sectionId === "articles"),
+        allPosts.find((p) => p.sectionId === "news")
+      ].filter(Boolean);
+
+      container.innerHTML = `
+        <!-- HERO SECTION -->
+        <section class="rounded-3xl bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-white/10 p-6 sm:p-10 md:p-12 mb-10 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-brand-accent via-teal-500 to-brand-darkAccent"></div>
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-mint dark:bg-teal-900/40 text-brand-accent dark:text-brand-darkAccent text-xs font-extrabold mb-4">
+              <span class="w-2 h-2 rounded-full bg-brand-accent dark:bg-brand-darkAccent"></span>
+              <span>${dict.roleBadge}</span>
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-3 text-brand-slate dark:text-white">
+              Sam <span class="text-brand-accent dark:text-brand-darkAccent">psychology</span>
+            </h1>
+            <p class="text-lg sm:text-xl font-bold text-brand-accent dark:text-brand-darkAccent mb-4">${dict.slogan}</p>
+            <p class="text-sm sm:text-base text-brand-muted dark:text-brand-darkMuted leading-relaxed mb-7">${dict.heroIntro}</p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="switchSection('research')" class="px-6 py-3 rounded-xl bg-brand-accent hover:bg-brand-accentHover dark:bg-brand-darkAccent dark:text-brand-darkBg text-white font-extrabold text-sm transition shadow-sm">
+                ${dict.browseResearch}
+              </button>
+              <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-brand-mint dark:bg-brand-darkBg text-brand-accent dark:text-brand-darkAccent border border-brand-accent/20 dark:border-white/10 hover:bg-brand-accent hover:text-white font-extrabold text-sm transition">
+                ${dict.bookNavBtn}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT PLATFORM, JOURNEY & 4 PILLARS -->
+        <section class="mb-10 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm">
+              <span class="text-xs font-extrabold text-brand-accent dark:text-brand-darkAccent uppercase tracking-wider">Sam psychology</span>
+              <h2 class="text-xl sm:text-2xl font-black mt-1 mb-3">${dict.aboutPlatformTitle}</h2>
+              <p class="text-sm sm:text-base text-brand-muted dark:text-brand-darkMuted leading-relaxed">${dict.aboutPlatformText}</p>
+            </div>
+            <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm">
+              <span class="text-xs font-extrabold text-brand-accent dark:text-brand-darkAccent uppercase tracking-wider">${dict.roleBadge}</span>
+              <h2 class="text-xl sm:text-2xl font-black mt-1 mb-3">${dict.aboutJourneyTitle}</h2>
+              <p class="text-sm sm:text-base text-brand-muted dark:text-brand-darkMuted leading-relaxed">${dict.aboutJourneyText}</p>
+            </div>
+          </div>
+
+          <!-- 4 Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${[
+              { title: dict.pillar1Title, desc: dict.pillar1Desc, icon: "✦" },
+              { title: dict.pillar2Title, desc: dict.pillar2Desc, icon: "◈" },
+              { title: dict.pillar3Title, desc: dict.pillar3Desc, icon: "❖" },
+              { title: dict.pillar4Title, desc: dict.pillar4Desc, icon: "◉" }
+            ].map((item) => `
+              <div class="p-5 rounded-2xl bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-white/10 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-brand-mint dark:bg-teal-900/40 text-brand-accent dark:text-brand-darkAccent flex items-center justify-center font-black mb-3">${item.icon}</div>
+                <h3 class="font-extrabold text-sm sm:text-base mb-1.5">${item.title}</h3>
+                <p class="text-xs text-brand-muted dark:text-brand-darkMuted leading-relaxed">${item.desc}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- OFFICIAL SOCIAL MEDIA LINKS -->
+        <section class="rounded-3xl bg-brand-mint/70 dark:bg-brand-darkCard border border-brand-accent/15 dark:border-white/10 p-6 sm:p-8 mb-10">
+          <h2 class="text-lg sm:text-xl font-black mb-5">${dict.socialTitle}</h2>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 hover:border-emerald-500 hover:shadow-md transition group">
+              <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center font-black text-xs">WA</span>
+              <div>
+                <div class="font-extrabold text-sm group-hover:text-emerald-600 transition">WhatsApp</div>
+                <div class="text-[11px] text-brand-muted dark:text-brand-darkMuted">Sam psychology</div>
+              </div>
+            </a>
+            <a href="https://www.tiktok.com/@sam_raouf?_r=1&_t=ZS-9C5ORCCOWt2" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 hover:border-slate-500 hover:shadow-md transition group">
+              <span class="w-10 h-10 rounded-xl bg-slate-500/15 text-slate-800 dark:text-white flex items-center justify-center font-black text-xs">TT</span>
+              <div>
+                <div class="font-extrabold text-sm">TikTok</div>
+                <div class="text-[11px] text-brand-muted dark:text-brand-darkMuted">@sam_raouf</div>
+              </div>
+            </a>
+            <a href="https://www.instagram.com/sam_raouff?knvt=MTQ4cnFkaW15cmxuag%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 hover:border-pink-500 hover:shadow-md transition group">
+              <span class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-600 flex items-center justify-center font-black text-xs">IG</span>
+              <div>
+                <div class="font-extrabold text-sm group-hover:text-pink-600 transition">Instagram</div>
+                <div class="text-[11px] text-brand-muted dark:text-brand-darkMuted">@sam_raouff</div>
+              </div>
+            </a>
+            <a href="https://www.facebook.com/share/1BHMzTGP7n/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-brand-darkBg border border-slate-200 dark:border-white/10 hover:border-blue-500 hover:shadow-md transition group">
+              <span class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-600 flex items-center justify-center font-black text-xs">FB</span>
+              <div>
+                <div class="font-extrabold text-sm group-hover:text-blue-600 transition">Facebook</div>
+                <div class="text-[11px] text-brand-muted dark:text-brand-darkMuted">Sam psychology</div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- HOME FEED + ADMIN PUBLISH BUTTON -->
+        <section class="mb-12">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+            <h2 class="text-xl sm:text-2xl font-black">${dict.homeFeedTitle}</h2>
+            ${isAdmin ? `<button onclick="openPublishModal('home')" class="px-4 py-2 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white text-xs sm:text-sm font-extrabold shadow-sm transition">+ ${dict.publishHome}</button>` : ""}
+          </div>
+          ${renderPostGrid(homePosts)}
+        </section>
+
+        <!-- QUICK LATEST PREVIEW GRID -->
+        <section>
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-xl sm:text-2xl font-black">${dict.latestPreviewTitle}</h2>
+          </div>
+          ${renderPostGrid(latestPreview)}
+        </section>
+      `;
+    }
+
+    function renderNewsView(container, allPosts) {
+      const dict = I18N[currentLang];
+      const allNews = allPosts.filter((p) => p.sectionId === "news");
+      const filtered = newsFilter === "all"
+        ? allNews
+        : allNews.filter((p) => (p.newsCategory || "mental-health") === newsFilter);
+
+      const featured = filtered[0];
+      const sideList = filtered.slice(1, 4);
+      const rest = filtered.slice(4);
+
+      const filters = [
+        { id: "all", label: dict.newsAll },
+        { id: "discoveries", label: dict.newsDiscoveries },
+        { id: "mental-health", label: dict.newsMentalHealth },
+        { id: "studies", label: dict.newsStudies }
+      ];
+
+      container.innerHTML = `
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-brand-accent dark:text-brand-darkAccent">Sam psychology · LIVE</span>
+            <h1 class="text-2xl sm:text-3xl font-black mt-1">${getSectionLabel("news")}</h1>
+          </div>
+          ${isAdmin ? `<button onclick="openPublishModal('news')" class="px-4 py-2.5 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white text-xs sm:text-sm font-extrabold shadow-sm transition">+ ${dict.publishNews}</button>` : ""}
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2 mb-7">
+          ${filters.map((f) => `
+            <button onclick="setNewsFilter('${f.id}')" class="px-4 py-1.5 rounded-xl text-xs font-extrabold transition ${
+              newsFilter === f.id
+                ? "bg-brand-accent text-white dark:bg-brand-darkAccent dark:text-brand-darkBg"
+                : "bg-white dark:bg-brand-darkCard text-brand-muted dark:text-brand-darkMuted border border-slate-200 dark:border-white/10 hover:border-brand-accent"
+            }">${f.label}</button>
+          `).join("")}
+        </div>
+
+        <!-- TenTECH24 Split Layout -->
+        ${featured ? `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+            <article onclick="openReader('${featured.id}')" class="lg:col-span-7 cursor-pointer group rounded-3xl bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-brand-accent/50 transition-all flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1.5 bg-brand-accent dark:bg-brand-darkAccent"></div>
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-3 py-1 rounded-full bg-brand-mint dark:bg-teal-900/40 text-brand-accent dark:text-brand-darkAccent text-xs font-extrabold">${dict.justIn}</span>
+                  <span class="text-xs text-brand-muted dark:text-brand-darkMuted font-bold">${featured.readTime || ""}</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black leading-snug mb-4 group-hover:text-brand-accent dark:group-hover:text-brand-darkAccent transition-colors">${featured.title}</h2>
+                <p class="text-sm sm:text-base text-brand-muted dark:text-brand-darkMuted leading-relaxed mb-6">${featured.summary}</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-white/10">
+                <span class="text-sm font-extrabold text-brand-accent dark:text-brand-darkAccent">${dict.readFull} →</span>
+                ${isAdmin ? `<button onclick="event.stopPropagation(); deletePost('${featured.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/10 text-red-600 text-xs font-bold hover:bg-red-500 hover:text-white transition">${dict.deleteBtn}</button>` : ""}
+              </div>
+            </article>
+
+            <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-white/10 p-6 shadow-sm flex flex-col">
+              <div class="text-xs font-black uppercase tracking-wider text-brand-accent dark:text-brand-darkAccent mb-4 pb-2 border-b border-slate-100 dark:border-white/10">${dict.justIn}</div>
+              <div class="divide-y divide-slate-100 dark:divide-white/10 flex-1">
+                ${sideList.map((item, idx) => `
+                  <div onclick="openReader('${item.id}')" class="py-4 first:pt-1 last:pb-1 cursor-pointer group flex items-start gap-4">
+                    <span class="text-2xl font-black text-brand-accent/35 dark:text-brand-darkAccent/35 leading-none">0${idx + 2}</span>
+                    <div class="flex-1">
+                      <h3 class="font-extrabold text-sm sm:text-base leading-snug group-hover:text-brand-accent dark:group-hover:text-brand-darkAccent transition-colors mb-1">${item.title}</h3>
+                      <p class="text-xs text-brand-muted dark:text-brand-darkMuted line-clamp-2">${item.summary}</p>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        ` : `<div class="rounded-3xl bg-white dark:bg-brand-darkCard p-12 text-center text-brand-muted font-bold">${dict.emptySection}</div>`}
+
+        ${rest.length ? renderPostGrid(rest) : ""}
+      `;
+    }
+
+    function renderBooksGrid(books) {
+      const dict = I18N[currentLang];
+      if (!books.length) {
+        return `<div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-white/10 p-12 text-center text-brand-muted font-bold">${dict.emptySection}</div>`;
+      }
+      const gradients = [
+        "from-brand-accent to-teal-800",
+        "from-slate-700 to-slate-900",
+        "from-teal-700 to-emerald-900"
+      ];
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${books.map((book, idx) => `
+            <article onclick="openReader('${book.id}')" class="cursor-pointer group rounded-3xl bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+              <div class="h-36 bg-gradient-to-br ${gradients[idx % gradients.length]} p-6 flex flex-col justify-end text-white relative">
+                <span class="absolute top-4 end-4 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">${getSectionLabel("books")}</span>
+                <h3 class="text-lg font-black leading-snug">${book.title}</h3>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <p class="text-xs sm:text-sm text-brand-muted dark:text-brand-darkMuted leading-relaxed mb-5">${book.summary}</p>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-white/10">
+                  <span class="text-xs font-extrabold text-brand-accent dark:text-brand-darkAccent">${dict.readFull} →</span>
+                  ${isAdmin ? `<button onclick="event.stopPropagation(); deletePost('${book.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/10 text-red-600 text-xs font-bold hover:bg-red-500 hover:text-white transition">${dict.deleteBtn}</button>` : ""}
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderPostGrid(posts) {
+      const dict = I18N[currentLang];
+      if (!posts.length) {
+        return `<div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-white/10 p-12 text-center text-brand-muted font-bold">${dict.emptySection}</div>`;
+      }
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${posts.map((post) => `
+            <article onclick="openReader('${post.id}')" class="cursor-pointer group rounded-3xl bg-white dark:bg-brand-darkCard border border-slate-200/80 dark:border-white/10 p-6 shadow-sm hover:shadow-xl hover:border-brand-accent/50 transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-full bg-brand-mint dark:bg-teal-900/40 text-brand-accent dark:text-brand-darkAccent text-[11px] font-extrabold">
+                    ${getSectionLabel(post.sectionId)}
+                  </span>
+                  <span class="text-[11px] text-brand-muted dark:text-brand-darkMuted font-bold">${post.readTime || ""}</span>
+                </div>
+                <h3 class="text-lg font-extrabold leading-snug mb-2.5 group-hover:text-brand-accent dark:group-hover:text-brand-darkAccent transition-colors">${post.title}</h3>
+                <p class="text-xs sm:text-sm text-brand-muted dark:text-brand-darkMuted leading-relaxed">${post.summary}</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-5 border-t border-slate-100 dark:border-white/10">
+                <span class="text-xs font-extrabold text-brand-accent dark:text-brand-darkAccent">${dict.readFull} →</span>
+                ${isAdmin ? `<button onclick="event.stopPropagation(); deletePost('${post.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/10 text-red-600 text-xs font-bold hover:bg-red-500 hover:text-white transition">${dict.deleteBtn}</button>` : ""}
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // ==================== 7. READER MODAL ====================
+    function openReader(postId) {
+      const post = getAllPosts().find((p) => p.id === postId);
+      if (!post) return;
+      document.getElementById("reader-badge").textContent = getSectionLabel(post.sectionId);
+      document.getElementById("reader-meta").textContent = post.readTime || "";
+      document.getElementById("reader-title").textContent = post.title;
+      const bodyEl = document.getElementById("reader-body");
+      if (post.contentHtml) {
+        bodyEl.innerHTML = post.contentHtml;
+      } else {
+        bodyEl.innerHTML = (post.content || "")
+          .split("\n")
+          .filter((l) => l.trim())
+          .map((l) => `<p>${l.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`)
+          .join("");
+      }
+      document.getElementById("reader-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    // ==================== 8. HIDDEN ADMIN SYSTEM ====================
+    function handleLogoClick() {
+      logoClickCount++;
+      clearTimeout(logoClickTimer);
+      if (logoClickCount >= 5) {
+        logoClickCount = 0;
+        openAdminLoginModal();
+      } else {
+        logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1800);
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        openAdminLoginModal();
+      }
+    });
+
+    function openAdminLoginModal() {
+      if (isAdmin) {
+        showToast(I18N[currentLang].adminActive);
+        return;
+      }
+      document.getElementById("admin-pass-input").value = "";
+      document.getElementById("admin-login-error").classList.add("hidden");
+      document.getElementById("admin-login-modal").classList.remove("hidden");
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("admin-pass-input").value.trim();
+      if (pass === "sam2026") {
+        isAdmin = true;
+        document.getElementById("admin-bar").classList.remove("hidden");
+        closeModal("admin-login-modal");
+        renderNav();
+        renderCurrentView();
+        showToast(I18N[currentLang].adminActive);
+      } else {
+        const err = document.getElementById("admin-login-error");
+        err.textContent = currentLang === "ar" ? "رمز الدخول غير صحيح" : "Invalid passcode";
+        err.classList.remove("hidden");
+      }
+    }
+
+    function exitAdminMode() {
+      isAdmin = false;
+      document.getElementById("admin-bar").classList.add("hidden");
+      renderNav();
+      renderCurrentView();
+    }
+
+    function openPublishModal(preselectedSec) {
+      const select = document.getElementById("pub-section");
+      select.innerHTML = getAllSections()
+        .map((s) => `<option value="${s.id}">${s[currentLang] || s.ar}</option>`)
+        .join("");
+      if (preselectedSec) select.value = preselectedSec;
+      document.getElementById("pub-title").value = "";
+      document.getElementById("pub-summary").value = "";
+      document.getElementById("pub-content").value = "";
+      document.getElementById("publish-modal").classList.remove("hidden");
+    }
+
+    function handlePublishSubmit(e) {
+      e.preventDefault();
+      const newPost = {
+        id: "post-" + Date.now(),
+        sectionId: document.getElementById("pub-section").value,
+        newsCategory: "mental-health",
+        title: document.getElementById("pub-title").value.trim(),
+        summary: document.getElementById("pub-summary").value.trim(),
+        readTime: document.getElementById("pub-readtime").value.trim() || "5 دقائق",
+        content: document.getElementById("pub-content").value.trim(),
+        date: new Date().getFullYear().toString()
+      };
+      customPosts.unshift(newPost);
+      saveState();
+      closeModal("publish-modal");
+      renderCurrentView();
+      showToast(currentLang === "ar" ? "تم النشر وحفظ المحتوى بنجاح!" : "Published successfully!");
+    }
+
+    function deletePost(postId) {
+      if (SEED_POSTS.some((p) => p.id === postId)) {
+        deletedSeedIds.add(postId);
+      } else {
+        customPosts = customPosts.filter((p) => p.id !== postId);
+      }
+      saveState();
+      renderCurrentView();
+      showToast(currentLang === "ar" ? "تم الحذف بنجاح" : "Deleted");
+    }
+
+    function openSectionModal() {
+      document.getElementById("sec-ar").value = "";
+      document.getElementById("sec-en").value = "";
+      document.getElementById("sec-fr").value = "";
+      document.getElementById("section-modal").classList.remove("hidden");
+    }
+
+    function handleAddSectionSubmit(e) {
+      e.preventDefault();
+      const newSec = {
+        id: "sec-" + Date.now(),
+        ar: document.getElementById("sec-ar").value.trim(),
+        en: document.getElementById("sec-en").value.trim(),
+        fr: document.getElementById("sec-fr").value.trim()
+      };
+      customSections.push(newSec);
+      saveState();
+      closeModal("section-modal");
+      renderNav();
+      renderFooterLinks();
+      showToast(currentLang === "ar" ? "تمت إضافة القسم الجديد بنجاح!" : "New section added!");
+    }
+
+    // ==================== 9. CONTACT FORM (FORMSUBMIT AJAX + MAILTO FALLBACK) ====================
+    async function handleContactSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById("contact-submit-btn");
+      const statusBox = document.getElementById("contact-status");
+      const category = document.querySelector('input[name="category"]:checked')?.value || "General";
+      const subject = document.getElementById("contact-subject").value.trim();
+      const email = document.getElementById("contact-email").value.trim();
+      const message = document.getElementById("contact-message").value.trim();
+
+      btn.disabled = true;
+      btn.classList.add("opacity-60");
+      statusBox.classList.add("hidden");
+
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/Samsoumabderaouf.contact@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `[Sam psychology - ${category}] ${subject}`,
+            _captcha: "false",
+            category,
+            email,
+            message
+          })
+        });
+        if (res.ok) {
+          statusBox.className = "p-4 rounded-2xl text-sm font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+          statusBox.textContent = I18N[currentLang].contactSuccess;
+          document.getElementById("contact-form").reset();
+        } else {
+          throw new Error("FormSubmit error");
+        }
+      } catch {
+        statusBox.className = "p-4 rounded-2xl text-sm font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300";
+        statusBox.textContent = I18N[currentLang].contactError;
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("opacity-60");
+      }
+    }
+
+    // ==================== 10. INITIALIZE IMMEDIATELY ====================
+    (function initApp() {
+      if (isDarkMode) document.documentElement.classList.add("dark");
+      setLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>
