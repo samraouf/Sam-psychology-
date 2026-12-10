@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sam psychology | وجهتك للتوازن النفسي</title>
-  <meta name="description" content="Sam psychology - مختص في الصحة النفسية. وجهتك للتوازن النفسي، الأبحاث الأكاديمية، المقالات النفسية، الكتب، والاستشارات." />
+  <meta name="description" content="Sam psychology - مختص في الصحة النفسية. وجهتك للتوازن النفسي، مدارس علم النفس، تقنيات العلاج النفسي، الأبحاث الأكاديمية، المقالات، الكتب، والاستشارات." />
 
   <!-- Google Fonts: Tajawal + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,6 +25,14 @@
             sans: ['Tajawal', 'Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
+            day: {
+              bg: '#EEF4FA',
+              surface: '#F7FAFD',
+              card: '#FFFFFF',
+              border: '#D5E3F0',
+              ink: '#0A192F',
+              muted: '#475569'
+            },
             marine: {
               950: '#06101F',
               900: '#0A192F',
@@ -35,7 +43,8 @@
             caramel: {
               DEFAULT: '#C68B59',
               light: '#D4A373',
-              dark: '#A66F42'
+              dark: '#A66F42',
+              soft: '#F6E8DA'
             },
             session: {
               DEFAULT: '#DC2626',
@@ -51,8 +60,7 @@
   <style>
     html, body {
       font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
-      background-color: #0A192F;
-      color: #E2E8F0;
+      transition: background-color 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
       scroll-behavior: auto;
     }
@@ -60,40 +68,49 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* ========== LOGO MORPH ANIMATION (S-a-m -> Logo) ========== */
-    @keyframes morphLetterLeft {
-      0% { transform: translateX(-18px); opacity: 0; }
-      35% { transform: translateX(0); opacity: 1; }
-      75% { transform: translateX(6px) scale(0.7); opacity: 0.9; }
-      100% { transform: translateX(10px) scale(0.2); opacity: 0; }
+    /* ========== INTERACTIVE ANIMATED SITE NAME (CENTER) ========== */
+    @keyframes brandFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
     }
-    @keyframes morphLetterCenter {
-      0% { transform: translateY(-10px); opacity: 0; }
-      35% { transform: translateY(0); opacity: 1; }
-      75% { transform: scale(0.7); opacity: 0.9; }
-      100% { transform: scale(0.2); opacity: 0; }
+    @keyframes letterPopIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.88); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes morphLetterRight {
-      0% { transform: translateX(18px); opacity: 0; }
-      35% { transform: translateX(0); opacity: 1; }
-      75% { transform: translateX(-6px) scale(0.7); opacity: 0.9; }
-      100% { transform: translateX(-10px) scale(0.2); opacity: 0; }
+    @keyframes shimmerGlow {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
     }
-    @keyframes logoReveal {
-      0%, 68% { transform: scale(0.4) rotate(-18deg); opacity: 0; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    .brand-title-animated {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      animation: brandFloat 4.2s ease-in-out infinite;
+      cursor: pointer;
     }
-    .morph-s { animation: morphLetterLeft 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .morph-a { animation: morphLetterCenter 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .morph-m { animation: morphLetterRight 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .logo-svg-reveal { animation: logoReveal 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .brand-sam-shimmer {
+      background: linear-gradient(110deg, #B57845 0%, #D4A373 45%, #F2D2B6 50%, #C68B59 55%, #A66F42 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerGlow 4.5s linear infinite;
+    }
+    .brand-letter {
+      display: inline-block;
+      animation: letterPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+    }
+    .brand-title-animated:hover .brand-letter {
+      transform: translateY(-3px) scale(1.06);
+    }
 
     /* ========== ULTRA-FLUID SCROLL REVEAL ========== */
     .reveal-item {
       opacity: 0;
-      transform: translateY(38px) scale(0.98);
-      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(34px) scale(0.98);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
     .reveal-item.is-visible {
@@ -101,11 +118,49 @@
       transform: translateY(0) scale(1);
     }
 
+    /* ========== POP-UP SPRING IMAGE REVEAL (THERAPY & SCHOOLS) ========== */
+    @keyframes popSpring {
+      0% { opacity: 0; transform: scale(0.84) translateY(18px); }
+      70% { opacity: 1; transform: scale(1.03) translateY(-3px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .pop-image {
+      animation: popSpring 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ========== INTERACTIVE SWIPEABLE STACK DECK (SCHOOLS OF PSYCHOLOGY) ========== */
+    .deck-stage {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      perspective: 1400px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    @media (min-width: 768px) {
+      .deck-stage {
+        min-height: 520px;
+      }
+    }
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.45s ease;
+      will-change: transform, opacity;
+      transform-origin: center bottom;
+    }
+    .deck-card.is-dragging {
+      transition: none !important;
+      cursor: grabbing !important;
+    }
+
     /* ========== SMOOTH MODAL TRANSITIONS ========== */
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .modal-backdrop.is-open {
       opacity: 1;
@@ -113,9 +168,9 @@
     }
     .modal-panel {
       opacity: 0;
-      transform: translateY(28px) scale(0.96);
-      transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(26px) scale(0.95);
+      transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .modal-backdrop.is-open .modal-panel {
       opacity: 1;
@@ -124,37 +179,34 @@
 
     /* ========== READING PROSE ========== */
     .reader-prose h3 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      margin-top: 2.1rem;
+      margin-top: 2rem;
       margin-bottom: 0.85rem;
-      color: #D4A373;
+      color: #A66F42;
     }
+    .dark .reader-prose h3 { color: #D4A373; }
     .reader-prose h4 {
       font-size: 1.15rem;
       font-weight: 700;
       margin-top: 1.4rem;
       margin-bottom: 0.55rem;
-      color: #FFFFFF;
     }
     .reader-prose p {
-      line-height: 2.1;
-      margin-bottom: 1.2rem;
-      font-size: 1.06rem;
-      color: #CBD5E1;
+      line-height: 2.05;
+      margin-bottom: 1.15rem;
+      font-size: 1.05rem;
     }
     .reader-prose ul {
       list-style-type: disc;
       padding-inline-start: 1.6rem;
       margin-bottom: 1.3rem;
-      color: #CBD5E1;
     }
     .reader-prose li {
       line-height: 1.95;
       margin-bottom: 0.55rem;
     }
 
-    /* Reading Progress Bar */
     #reading-progress {
       position: fixed;
       top: 0;
@@ -181,102 +233,133 @@
   </style>
 </head>
 
-<body class="bg-marine-900 text-slate-100 antialiased selection:bg-caramel selection:text-marine-950">
+<body class="bg-day-bg text-day-ink dark:bg-marine-900 dark:text-slate-100 antialiased selection:bg-caramel selection:text-white">
 
   <div id="reading-progress" class="hidden"></div>
 
-  <!-- ==================== FLOATING PILL HEADER (VIDEO STYLE) ==================== -->
-  <header class="fixed top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
-    <div class="max-w-6xl mx-auto pointer-events-auto bg-marine-950/85 backdrop-blur-2xl border border-white/10 rounded-full px-3 sm:px-5 py-2.5 shadow-2xl shadow-black/40 flex items-center justify-between gap-3">
+  <!-- ==================== STICKY HEADER (STATIC LOGO + LARGE CENTERED ANIMATED SITE NAME + THEME/LANG/BOOK) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-marine-950/90 backdrop-blur-2xl border-b border-day-border dark:border-white/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <!-- Top Row: Static Logo | Centered Large Animated Site Name | Controls -->
+      <div class="h-18 py-3 grid grid-cols-12 items-center gap-2">
 
-      <!-- Brand Logo (Black original logo + Sam morph animation) -->
-      <button onclick="handleLogoClick()" class="flex items-center gap-3 group focus:outline-none shrink-0" title="Sam psychology">
-        <div class="relative w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-md overflow-hidden group-hover:scale-105 transition-transform">
-          <!-- Morphing Letters S-a-m -->
-          <div class="absolute inset-0 flex items-center justify-center font-black text-xs text-black tracking-tighter pointer-events-none" dir="ltr">
-            <span class="morph-s">S</span><span class="morph-a">a</span><span class="morph-m">m</span>
+        <!-- Start: Static Original Black Logo (5 clicks -> Admin) -->
+        <div class="col-span-3 sm:col-span-3 flex items-center justify-start">
+          <button onclick="handleLogoClick()" class="w-11 h-11 rounded-full bg-white border border-day-border dark:border-white/20 flex items-center justify-center shadow-md focus:outline-none shrink-0" title="Sam psychology">
+            <svg viewBox="0 0 100 100" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26 71 C36 82, 54 78, 54 64 C54 53, 35 47, 35 34 C35 20, 50 18, 56 29 C63 18, 79 20, 79 34 C79 44, 71 50, 65 55"
+                    stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Exact Center: Large Interactive Animated Site Name -->
+        <div class="col-span-6 sm:col-span-6 flex flex-col items-center justify-center text-center">
+          <button onclick="switchSection('home')" class="brand-title-animated focus:outline-none" dir="ltr" aria-label="Sam psychology Home">
+            <span class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight brand-sam-shimmer">
+              <span class="brand-letter" style="animation-delay:0.05s">S</span><span class="brand-letter" style="animation-delay:0.12s">a</span><span class="brand-letter" style="animation-delay:0.19s">m</span>
+            </span>
+            <span class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-day-ink dark:text-white">
+              <span class="brand-letter" style="animation-delay:0.26s">p</span><span class="brand-letter" style="animation-delay:0.30s">s</span><span class="brand-letter" style="animation-delay:0.34s">y</span><span class="brand-letter" style="animation-delay:0.38s">c</span><span class="brand-letter" style="animation-delay:0.42s">h</span><span class="brand-letter" style="animation-delay:0.46s">o</span><span class="brand-letter" style="animation-delay:0.50s">l</span><span class="brand-letter" style="animation-delay:0.54s">o</span><span class="brand-letter" style="animation-delay:0.58s">g</span><span class="brand-letter" style="animation-delay:0.62s">y</span>
+            </span>
+          </button>
+          <span class="text-[10px] sm:text-xs font-bold text-day-muted dark:text-slate-400 tracking-wide" data-i18n="slogan">وجهتك للتوازن النفسي</span>
+        </div>
+
+        <!-- End: Theme Toggle + Language + Red Session Button -->
+        <div class="col-span-3 sm:col-span-3 flex items-center justify-end gap-1.5 sm:gap-2">
+          <!-- Day / Night Toggle -->
+          <button onclick="toggleTheme()" id="theme-toggle-btn"
+                  class="w-9 h-9 rounded-full bg-day-bg dark:bg-marine-800 border border-day-border dark:border-white/15 flex items-center justify-center text-day-ink dark:text-caramel-light hover:border-caramel transition shrink-0"
+                  aria-label="Toggle Light/Dark Mode" title="الوضع النهاري / الليلي">
+            <!-- Sun Icon (shown in Dark Mode) -->
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <!-- Moon Icon (shown in Light Mode) -->
+            <svg class="w-4 h-4 block dark:hidden text-marine-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Language Switcher (Desktop) -->
+          <div class="hidden md:flex items-center bg-day-bg dark:bg-marine-800 rounded-full p-0.5 border border-day-border dark:border-white/10 text-[11px]">
+            <button onclick="setLanguage('ar')" class="lang-btn-ar px-2 py-1 rounded-full font-bold transition">AR</button>
+            <button onclick="setLanguage('en')" class="lang-btn-en px-2 py-1 rounded-full font-bold transition">EN</button>
+            <button onclick="setLanguage('fr')" class="lang-btn-fr px-2 py-1 rounded-full font-bold transition">FR</button>
           </div>
-          <!-- Signature Black Logo -->
-          <svg viewBox="0 0 100 100" class="w-7 h-7 text-black logo-svg-reveal" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M26 71 C36 82, 54 78, 54 64 C54 53, 35 47, 35 34 C35 20, 50 18, 56 29 C63 18, 79 20, 79 34 C79 44, 71 50, 65 55"
-                  stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-        <div class="text-start hidden sm:block">
-          <div class="text-base sm:text-lg font-black tracking-tight leading-none">
-            <span class="text-caramel-light">Sam</span> <span class="text-white">psychology</span>
-          </div>
-        </div>
-      </button>
 
-      <!-- Center Navigation Links -->
-      <nav aria-label="Main Sections" class="flex-1 overflow-x-auto no-scrollbar mx-1">
-        <div id="slide-nav" class="flex items-center justify-start sm:justify-center gap-1.5 whitespace-nowrap"></div>
-      </nav>
-
-      <!-- Right Controls: Lang + Red Session Booking CTA -->
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="flex items-center bg-marine-800 rounded-full p-0.5 border border-white/10 text-[11px]">
-          <button onclick="setLanguage('ar')" id="lang-ar" class="px-2 py-1 rounded-full font-bold transition">AR</button>
-          <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded-full font-bold transition">EN</button>
-          <button onclick="setLanguage('fr')" id="lang-fr" class="px-2 py-1 rounded-full font-bold transition">FR</button>
+          <!-- Red Session Booking CTA (Desktop) -->
+          <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-session hover:bg-session-hover text-white font-extrabold text-xs transition-all shadow-md shadow-red-600/25 hover:scale-[1.03] shrink-0">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            <span data-i18n="bookNavBtn">احجز جلسة</span>
+          </a>
         </div>
+      </div>
 
-        <!-- RED Session Booking Button -->
-        <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 rounded-full bg-session hover:bg-session-hover text-white font-extrabold text-xs transition-all shadow-lg shadow-red-600/30 hover:scale-[1.03]">
-          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-          <span data-i18n="bookNavBtn">احجز جلسة</span>
-        </a>
+      <!-- Second Row BELOW Site Name: Sections Navigation Bar + Mobile Lang -->
+      <div class="border-t border-day-border/80 dark:border-white/10 py-2.5 flex items-center justify-between gap-2">
+        <nav aria-label="Main Sections" class="flex-1 overflow-x-auto no-scrollbar">
+          <div id="sections-bar" class="flex items-center justify-start sm:justify-center gap-2 whitespace-nowrap px-0.5"></div>
+        </nav>
+        <!-- Mobile Language Switcher -->
+        <div class="flex md:hidden items-center bg-day-bg dark:bg-marine-800 rounded-full p-0.5 border border-day-border dark:border-white/10 text-[10px] shrink-0">
+          <button onclick="setLanguage('ar')" class="lang-btn-ar px-1.5 py-0.5 rounded-full font-bold transition">AR</button>
+          <button onclick="setLanguage('en')" class="lang-btn-en px-1.5 py-0.5 rounded-full font-bold transition">EN</button>
+          <button onclick="setLanguage('fr')" class="lang-btn-fr px-1.5 py-0.5 rounded-full font-bold transition">FR</button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- ==================== FLOATING RED BOOKING BUTTON (EVERYWHERE) ==================== -->
   <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
-     class="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-session hover:bg-session-hover text-white font-black text-xs sm:text-sm shadow-2xl shadow-red-900/50 hover:scale-105 transition-all">
+     class="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-session hover:bg-session-hover text-white font-black text-xs sm:text-sm shadow-2xl shadow-red-900/40 hover:scale-105 transition-all">
     <span class="relative flex h-2.5 w-2.5 text-white live-dot">
       <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
     </span>
     <span data-i18n="bookFloating">احجز جلستك الآن</span>
   </a>
 
-  <!-- ==================== DEDICATED ADMIN STUDIO BAR (ONLY WHEN AUTHENTICATED) ==================== -->
+  <!-- ==================== DEDICATED ADMIN STUDIO BUTTON (ONLY WHEN AUTHENTICATED) ==================== -->
   <div id="admin-studio-trigger" class="hidden fixed bottom-5 start-5 z-40">
-    <button onclick="openAdminDashboard()" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-xs sm:text-sm shadow-2xl transition hover:scale-105">
+    <button onclick="openAdminDashboard()" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-caramel hover:bg-caramel-dark text-white font-black text-xs sm:text-sm shadow-2xl transition hover:scale-105">
       <span>⚙</span>
       <span data-i18n="openStudioBtn">لوحة التحكم</span>
     </button>
   </div>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="max-w-7xl mx-auto px-4 pt-28 pb-16 min-h-[70vh]">
-    <!-- Search Bar (Sleek Minimal) -->
+  <main class="max-w-7xl mx-auto px-4 pt-6 pb-16 min-h-[70vh]">
+    <!-- Search Bar -->
     <div id="search-bar-wrap" class="max-w-xl mx-auto mb-8">
       <div class="relative">
         <input type="text" id="search-input" oninput="handleSearch(this.value)"
-               class="w-full ps-11 pe-9 py-3 rounded-2xl bg-marine-800/80 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-caramel transition"
-               placeholder="ابحث في الأبحاث، المقالات، والكتب..." />
-        <svg class="w-4 h-4 text-caramel-light absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+               class="w-full ps-11 pe-9 py-3 rounded-2xl bg-white dark:bg-marine-800/80 border border-day-border dark:border-white/10 text-sm text-day-ink dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-caramel transition shadow-sm"
+               placeholder="ابحث في المدارس، تقنيات العلاج، الأبحاث، والمقالات..." />
+        <svg class="w-4 h-4 text-caramel absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"></circle>
           <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
         </svg>
-        <button id="search-clear" onclick="clearSearch()" class="hidden absolute top-1/2 -translate-y-1/2 end-3 text-xs font-bold text-slate-400 hover:text-caramel-light">✕</button>
+        <button id="search-clear" onclick="clearSearch()" class="hidden absolute top-1/2 -translate-y-1/2 end-3 text-xs font-bold text-slate-400 hover:text-caramel">✕</button>
       </div>
     </div>
 
+    <!-- Dynamic Section View -->
     <div id="section-content"></div>
 
     <!-- ==================== PERSISTENT RED SESSION BOOKING BANNER ==================== -->
-    <section id="booking-banner" class="reveal-item mt-20 rounded-[2rem] bg-marine-800 border border-white/10 p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden group">
+    <section id="booking-banner" class="reveal-item mt-20 rounded-[2rem] bg-marine-900 dark:bg-marine-800 border border-day-border dark:border-white/10 p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden group">
       <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80"
            alt="" aria-hidden="true"
-           class="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:scale-105 transition-transform duration-1000 pointer-events-none" />
+           class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-1000 pointer-events-none" />
       <div class="absolute inset-0 bg-gradient-to-br from-marine-950/95 via-marine-900/90 to-marine-800/85 pointer-events-none"></div>
 
       <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="max-w-2xl">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-session/20 border border-session/40 text-red-200 text-xs font-extrabold mb-3">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-session/25 border border-session/40 text-red-200 text-xs font-extrabold mb-3">
             <span class="w-2 h-2 rounded-full bg-session-bright animate-pulse"></span>
             <span data-i18n="bookingBadge">استشارات نفسية بسرية تامة</span>
           </span>
@@ -295,18 +378,18 @@
       </div>
     </section>
 
-    <!-- ==================== ACADEMIC & COLLABORATION TRIGGER SECTION (OPENS MODAL) ==================== -->
-    <section class="reveal-item mt-14 rounded-[2rem] bg-marine-800/70 border border-white/10 p-8 sm:p-10 text-center">
-      <span class="inline-block px-3.5 py-1 rounded-full bg-caramel/15 text-caramel-light text-xs font-extrabold mb-3" data-i18n="contactBadge">
+    <!-- ==================== ACADEMIC & COLLABORATION TRIGGER SECTION ==================== -->
+    <section class="reveal-item mt-14 rounded-[2rem] bg-white dark:bg-marine-800/75 border border-day-border dark:border-white/10 p-8 sm:p-10 text-center shadow-sm">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-caramel-soft dark:bg-caramel/15 text-caramel-dark dark:text-caramel-light text-xs font-extrabold mb-3" data-i18n="contactBadge">
         تواصل أكاديمي ومهني
       </span>
-      <h2 class="text-2xl sm:text-3xl font-black text-white mb-3" data-i18n="contactTitle">
+      <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white mb-3" data-i18n="contactTitle">
         هل أنت طالب، باحث، أستاذ، أو تبحث عن تعاون مهني؟
       </h2>
-      <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto mb-6" data-i18n="contactDesc">
+      <p class="text-sm sm:text-base text-day-muted dark:text-slate-400 max-w-xl mx-auto mb-6" data-i18n="contactDesc">
         اضغط أدناه لاختيار صفتك وإرسال رسالتك مباشرة مع حماية كاملة للخصوصية.
       </p>
-      <button onclick="openContactModal()" class="px-8 py-4 rounded-2xl bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-sm sm:text-base transition shadow-lg shadow-caramel/25 hover:-translate-y-0.5">
+      <button onclick="openContactModal()" class="px-8 py-4 rounded-2xl bg-caramel hover:bg-caramel-dark text-white font-black text-sm sm:text-base transition shadow-lg shadow-caramel/25 hover:-translate-y-0.5">
         <span data-i18n="openContactModalBtn">اختر صفتك وتواصل معي الآن</span>
       </button>
     </section>
@@ -326,7 +409,7 @@
             <span class="text-lg font-black"><span class="text-caramel-light">Sam</span> <span class="text-white">psychology</span></span>
           </div>
           <p class="text-sm text-slate-400 leading-relaxed" data-i18n="footerBio">
-            وجهتك للتوازن النفسي — منصة معرفية واستشارية تُعنى بالصحة النفسية، الأبحاث الموثقة، والمقالات التوعوية.
+            وجهتك للتوازن النفسي — منصة معرفية واستشارية تُعنى بالصحة النفسية، المدارس النفسية، تقنيات العلاج، والأبحاث الموثقة.
           </p>
         </div>
 
@@ -335,7 +418,6 @@
           <div id="footer-links" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- LIVE VISITORS WIDGET -->
         <div>
           <h3 class="text-sm font-extrabold text-white mb-3" data-i18n="liveStatsTitle">إحصائيات مباشرة</h3>
           <div class="p-4 rounded-2xl bg-marine-800 border border-white/10 flex items-center justify-between">
@@ -361,24 +443,59 @@
     </div>
   </footer>
 
-  <!-- ==================== STAGE 1: QUICK PREVIEW POPUP MODAL ==================== -->
-  <div id="preview-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('preview-modal')">
-    <div class="modal-panel bg-marine-800 w-full max-w-2xl rounded-3xl shadow-2xl border border-white/15 overflow-hidden flex flex-col">
-      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4 bg-marine-950/60">
-        <div class="flex items-center gap-2.5">
-          <span id="preview-badge" class="px-3 py-1 rounded-full bg-caramel/20 text-caramel-light text-xs font-extrabold"></span>
-          <span id="preview-meta" class="text-xs text-slate-400 font-bold"></span>
+  <!-- ==================== THERAPY TECHNIQUE INTERACTIVE POP-UP MODAL ==================== -->
+  <div id="therapy-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('therapy-modal')">
+    <div class="modal-panel bg-white dark:bg-marine-800 w-full max-w-2xl max-h-[90vh] rounded-[2rem] shadow-2xl border border-day-border dark:border-white/15 overflow-hidden flex flex-col">
+      <div class="relative h-52 sm:h-60 overflow-hidden bg-marine-900">
+        <img id="therapy-modal-img" src="" alt="" class="w-full h-full object-cover pop-image" />
+        <div class="absolute inset-0 bg-gradient-to-t from-marine-950 via-marine-950/50 to-transparent"></div>
+        <button onclick="closeModal('therapy-modal')" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-black/50 hover:bg-caramel text-white flex items-center justify-center font-bold transition">✕</button>
+        <div class="absolute bottom-4 inset-x-6 text-white">
+          <span id="therapy-modal-code" class="inline-block px-3 py-1 rounded-full bg-caramel text-white text-xs font-black mb-2"></span>
+          <h3 id="therapy-modal-title" class="text-xl sm:text-2xl font-black leading-snug"></h3>
         </div>
-        <button onclick="closeModal('preview-modal')" class="w-9 h-9 rounded-xl bg-marine-700 hover:bg-caramel hover:text-marine-950 flex items-center justify-center font-bold transition">✕</button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <p id="therapy-modal-desc" class="text-sm sm:text-base text-day-muted dark:text-slate-300 leading-relaxed"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10">
+            <div class="text-xs font-black text-caramel-dark dark:text-caramel-light mb-2" data-i18n="therapyHowTitle">كيف تعمل التقنية؟</div>
+            <p id="therapy-modal-how" class="text-xs sm:text-sm text-day-muted dark:text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10">
+            <div class="text-xs font-black text-caramel-dark dark:text-caramel-light mb-2" data-i18n="therapyUsesTitle">أبرز الاستخدامات</div>
+            <p id="therapy-modal-uses" class="text-xs sm:text-sm text-day-muted dark:text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <span id="therapy-modal-founder" class="text-xs font-bold text-day-muted dark:text-slate-400"></span>
+          <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
+             class="px-5 py-2.5 rounded-full bg-session hover:bg-session-hover text-white font-black text-xs transition shadow-md">
+            <span data-i18n="bookNavBtn">احجز جلسة</span> ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STAGE 1: QUICK PREVIEW POPUP MODAL ==================== -->
+  <div id="preview-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('preview-modal')">
+    <div class="modal-panel bg-white dark:bg-marine-800 w-full max-w-2xl rounded-3xl shadow-2xl border border-day-border dark:border-white/15 overflow-hidden flex flex-col">
+      <div class="px-6 py-4 border-b border-day-border dark:border-white/10 flex items-center justify-between gap-4 bg-day-surface dark:bg-marine-950/60">
+        <div class="flex items-center gap-2.5">
+          <span id="preview-badge" class="px-3 py-1 rounded-full bg-caramel-soft dark:bg-caramel/20 text-caramel-dark dark:text-caramel-light text-xs font-extrabold"></span>
+          <span id="preview-meta" class="text-xs text-day-muted dark:text-slate-400 font-bold"></span>
+        </div>
+        <button onclick="closeModal('preview-modal')" class="w-9 h-9 rounded-xl bg-day-bg dark:bg-marine-700 hover:bg-caramel hover:text-white flex items-center justify-center font-bold transition">✕</button>
       </div>
       <div class="p-6 sm:p-8 space-y-5">
-        <h2 id="preview-title" class="text-2xl sm:text-3xl font-black leading-snug text-white"></h2>
-        <p id="preview-summary" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
-        <div id="preview-file-notice" class="hidden p-3.5 rounded-2xl bg-marine-900 border border-caramel/30 text-xs font-bold text-caramel-light flex items-center gap-2"></div>
+        <h2 id="preview-title" class="text-2xl sm:text-3xl font-black leading-snug text-day-ink dark:text-white"></h2>
+        <p id="preview-summary" class="text-sm sm:text-base text-day-muted dark:text-slate-300 leading-relaxed"></p>
+        <div id="preview-file-notice" class="hidden p-3.5 rounded-2xl bg-day-bg dark:bg-marine-900 border border-caramel/30 text-xs font-bold text-caramel-dark dark:text-caramel-light flex items-center gap-2"></div>
       </div>
-      <div class="px-6 py-4 bg-marine-950/60 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <span class="text-xs font-semibold text-slate-400" data-i18n="previewHint">اضغط للانتقال إلى صفحة القراءة الكاملة</span>
-        <button id="preview-open-full-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-sm transition-all flex items-center justify-center gap-2">
+      <div class="px-6 py-4 bg-day-surface dark:bg-marine-950/60 border-t border-day-border dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span class="text-xs font-semibold text-day-muted dark:text-slate-400" data-i18n="previewHint">اضغط للانتقال إلى صفحة القراءة الكاملة</span>
+        <button id="preview-open-full-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-white font-black text-sm transition-all flex items-center justify-center gap-2">
           <span id="preview-open-full-text">عرض البحث كاملاً</span>
           <span>↗</span>
         </button>
@@ -387,64 +504,63 @@
   </div>
 
   <!-- ==================== CONTACT & COLLABORATION MODAL (WITH CAPTCHA + PRIVACY) ==================== -->
-  <div id="contact-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('contact-modal')">
-    <div class="modal-panel bg-marine-800 w-full max-w-xl max-h-[90vh] rounded-3xl shadow-2xl border border-white/15 flex flex-col overflow-hidden">
-      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-marine-950/60">
-        <h3 class="text-lg font-black text-white" data-i18n="contactModalTitle">تواصل أكاديمي ومهني</h3>
-        <button onclick="closeModal('contact-modal')" class="w-8 h-8 rounded-lg bg-marine-700 flex items-center justify-center text-xs font-bold">✕</button>
+  <div id="contact-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('contact-modal')">
+    <div class="modal-panel bg-white dark:bg-marine-800 w-full max-w-xl max-h-[90vh] rounded-3xl shadow-2xl border border-day-border dark:border-white/15 flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-day-border dark:border-white/10 flex items-center justify-between bg-day-surface dark:bg-marine-950/60">
+        <h3 class="text-lg font-black text-day-ink dark:text-white" data-i18n="contactModalTitle">تواصل أكاديمي ومهني</h3>
+        <button onclick="closeModal('contact-modal')" class="w-8 h-8 rounded-lg bg-day-bg dark:bg-marine-700 flex items-center justify-center text-xs font-bold">✕</button>
       </div>
       <form onsubmit="handleContactSubmit(event)" id="contact-form" class="p-6 overflow-y-auto space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-400 mb-2" data-i18n="contactRoleLabel">اختر صفتك *</label>
+          <label class="block text-xs font-bold text-day-muted dark:text-slate-400 mb-2" data-i18n="contactRoleLabel">اختر صفتك *</label>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <label class="cursor-pointer">
               <input type="radio" name="category" value="Student" class="peer sr-only" checked required />
-              <div class="p-2.5 rounded-xl border border-white/10 bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleStudent">طالب</div>
+              <div class="p-2.5 rounded-xl border border-day-border dark:border-white/10 bg-day-bg dark:bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleStudent">طالب</div>
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="category" value="Researcher" class="peer sr-only" required />
-              <div class="p-2.5 rounded-xl border border-white/10 bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleResearcher">باحث</div>
+              <div class="p-2.5 rounded-xl border border-day-border dark:border-white/10 bg-day-bg dark:bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleResearcher">باحث</div>
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="category" value="Professor" class="peer sr-only" required />
-              <div class="p-2.5 rounded-xl border border-white/10 bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleProfessor">أستاذ</div>
+              <div class="p-2.5 rounded-xl border border-day-border dark:border-white/10 bg-day-bg dark:bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleProfessor">أستاذ</div>
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="category" value="Collaboration" class="peer sr-only" required />
-              <div class="p-2.5 rounded-xl border border-white/10 bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleCollab">تعاون</div>
+              <div class="p-2.5 rounded-xl border border-day-border dark:border-white/10 bg-day-bg dark:bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleCollab">تعاون</div>
             </label>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1" data-i18n="contactSubjectLabel">الموضوع *</label>
-            <input type="text" id="contact-subject" required class="w-full px-4 py-2.5 rounded-xl bg-marine-900 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-caramel" />
+            <label class="block text-xs font-bold text-day-muted dark:text-slate-400 mb-1" data-i18n="contactSubjectLabel">الموضوع *</label>
+            <input type="text" id="contact-subject" required class="w-full px-4 py-2.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1" data-i18n="contactEmailLabel">بريدك الإلكتروني *</label>
-            <input type="email" id="contact-email" required class="w-full px-4 py-2.5 rounded-xl bg-marine-900 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-caramel" />
+            <label class="block text-xs font-bold text-day-muted dark:text-slate-400 mb-1" data-i18n="contactEmailLabel">بريدك الإلكتروني *</label>
+            <input type="email" id="contact-email" required class="w-full px-4 py-2.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-400 mb-1" data-i18n="contactMsgLabel">نص الرسالة *</label>
-          <textarea id="contact-message" rows="4" required class="w-full px-4 py-2.5 rounded-xl bg-marine-900 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-caramel"></textarea>
+          <label class="block text-xs font-bold text-day-muted dark:text-slate-400 mb-1" data-i18n="contactMsgLabel">نص الرسالة *</label>
+          <textarea id="contact-message" rows="4" required class="w-full px-4 py-2.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-caramel"></textarea>
         </div>
 
-        <!-- Built-in Human Verification CAPTCHA -->
-        <div class="p-3.5 rounded-xl bg-marine-900 border border-caramel/30 flex items-center justify-between gap-3">
-          <label class="text-xs font-extrabold text-caramel-light">
-            <span data-i18n="captchaLabel">التحقق البشري (CAPTCHA): كم يساوي</span> <span id="captcha-question" class="text-white"></span>؟
+        <div class="p-3.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-caramel/30 flex items-center justify-between gap-3">
+          <label class="text-xs font-extrabold text-caramel-dark dark:text-caramel-light">
+            <span data-i18n="captchaLabel">التحقق البشري (CAPTCHA): كم يساوي</span> <span id="captcha-question" class="text-day-ink dark:text-white"></span>؟
           </label>
-          <input type="number" id="captcha-answer" required class="w-20 px-3 py-1.5 rounded-lg bg-marine-800 border border-white/15 text-sm text-center text-white font-bold focus:outline-none focus:ring-2 focus:ring-caramel" />
+          <input type="number" id="captcha-answer" required class="w-20 px-3 py-1.5 rounded-lg bg-white dark:bg-marine-800 border border-day-border dark:border-white/15 text-sm text-center font-bold focus:outline-none focus:ring-2 focus:ring-caramel" />
         </div>
 
-        <p class="text-[11px] text-slate-400 leading-relaxed" data-i18n="privacyNote">
+        <p class="text-[11px] text-day-muted dark:text-slate-400 leading-relaxed" data-i18n="privacyNote">
           سياسة الخصوصية: تُستخدم بياناتك للرد على رسالتك فقط ولا تتم مشاركتها مع أي طرف ثالث.
         </p>
 
-        <button type="submit" id="contact-submit-btn" class="w-full py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-sm transition" data-i18n="contactSendBtn">
+        <button type="submit" id="contact-submit-btn" class="w-full py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-white font-black text-sm transition" data-i18n="contactSendBtn">
           إرسال الرسالة
         </button>
         <div id="contact-status" class="hidden p-3 rounded-xl text-xs font-bold"></div>
@@ -452,38 +568,37 @@
     </div>
   </div>
 
-  <!-- ==================== ADMIN LOGIN MODAL (FIREBASE AUTH ONLY - GOOGLE + EMAIL) ==================== -->
-  <div id="admin-login-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('admin-login-modal')">
-    <div class="modal-panel bg-marine-800 w-full max-w-sm rounded-3xl shadow-2xl border border-white/15 p-6">
+  <!-- ==================== ADMIN LOGIN MODAL (FIREBASE AUTH ONLY) ==================== -->
+  <div id="admin-login-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('admin-login-modal')">
+    <div class="modal-panel bg-white dark:bg-marine-800 w-full max-w-sm rounded-3xl shadow-2xl border border-day-border dark:border-white/15 p-6">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-black text-white" data-i18n="adminLoginTitle">دخول الأدمن الموثّق</h3>
-        <button onclick="closeModal('admin-login-modal')" class="w-8 h-8 rounded-lg bg-marine-700 flex items-center justify-center text-xs font-bold">✕</button>
+        <h3 class="text-lg font-black text-day-ink dark:text-white" data-i18n="adminLoginTitle">دخول الأدمن الموثّق</h3>
+        <button onclick="closeModal('admin-login-modal')" class="w-8 h-8 rounded-lg bg-day-bg dark:bg-marine-700 flex items-center justify-center text-xs font-bold">✕</button>
       </div>
 
-      <!-- Google Sign-In (Recommended) -->
-      <button type="button" onclick="handleGoogleAdminLogin()" class="w-full py-3 mb-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-md">
+      <button type="button" onclick="handleGoogleAdminLogin()" class="w-full py-3 mb-4 rounded-xl bg-day-bg dark:bg-white hover:bg-slate-200 dark:hover:bg-slate-100 text-slate-900 border border-day-border font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-sm">
         <span>G</span>
         <span data-i18n="googleLoginBtn">الدخول بحساب Google الإداري</span>
       </button>
 
-      <div class="text-center text-[11px] text-slate-400 font-bold mb-4">— أو بالبريد وكلمة المرور —</div>
+      <div class="text-center text-[11px] text-day-muted dark:text-slate-400 font-bold mb-4">— أو بالبريد وكلمة المرور —</div>
 
       <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
         <input type="email" id="admin-email-input" required value="Samsoumabderaouf.contact@gmail.com"
-               class="w-full px-4 py-2.5 rounded-xl bg-marine-900 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-caramel" />
+               class="w-full px-4 py-2.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
         <input type="password" id="admin-pass-input" required autocomplete="current-password" placeholder="••••••••"
-               class="w-full px-4 py-2.5 rounded-xl bg-marine-900 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-caramel" />
-        <p id="admin-login-error" class="hidden text-xs text-red-400 font-bold"></p>
-        <button type="submit" id="admin-login-btn" class="w-full py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-sm transition" data-i18n="adminLoginBtn">
+               class="w-full px-4 py-2.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
+        <p id="admin-login-error" class="hidden text-xs text-red-500 font-bold"></p>
+        <button type="submit" id="admin-login-btn" class="w-full py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-white font-black text-sm transition" data-i18n="adminLoginBtn">
           تسجيل الدخول
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== SEPARATE ADMIN STUDIO DASHBOARD (PUBLISH / EDIT / FILES / SECTIONS / BACKUP) ==================== -->
+  <!-- ==================== SEPARATE ADMIN STUDIO DASHBOARD ==================== -->
   <div id="admin-dashboard-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-lg flex items-center justify-center p-2 sm:p-6" onclick="if(event.target===this) closeModal('admin-dashboard-modal')">
-    <div class="modal-panel bg-marine-900 w-full max-w-5xl max-h-[92vh] rounded-3xl shadow-2xl border border-caramel/30 flex flex-col overflow-hidden">
+    <div class="modal-panel bg-marine-900 text-white w-full max-w-5xl max-h-[92vh] rounded-3xl shadow-2xl border border-caramel/30 flex flex-col overflow-hidden">
       <div class="px-6 py-4 bg-marine-950 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -500,7 +615,6 @@
         </div>
       </div>
 
-      <!-- Studio Tabs -->
       <div class="px-6 py-3 bg-marine-800/60 border-b border-white/10 flex gap-2 overflow-x-auto no-scrollbar">
         <button onclick="switchAdminTab('editor')" id="tab-btn-editor" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-caramel text-marine-950">✍ نشر / تعديل + ملف</button>
         <button onclick="switchAdminTab('manage')" id="tab-btn-manage" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300">📚 إدارة المنشورات</button>
@@ -508,7 +622,6 @@
       </div>
 
       <div class="p-6 overflow-y-auto flex-1">
-        <!-- TAB 1: UNIFIED PUBLISH + EDIT + OPTIONAL FILE UPLOAD + PREVIEW -->
         <form id="studio-tab-editor" onsubmit="handlePublishOrUpdate(event)" class="space-y-4">
           <input type="hidden" id="edit-post-id" value="" />
           <div id="editing-banner" class="hidden p-3 rounded-xl bg-caramel/20 border border-caramel/40 text-xs font-extrabold text-caramel-light flex items-center justify-between">
@@ -546,7 +659,6 @@
             <textarea id="pub-sources" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-marine-800 border border-white/10 text-sm text-white"></textarea>
           </div>
 
-          <!-- INTEGRATED OPTIONAL FILE UPLOAD -->
           <div class="p-4 rounded-2xl bg-marine-800 border border-dashed border-caramel/40 space-y-3">
             <div class="text-xs font-extrabold text-caramel-light">📎 إرفاق ملف PDF / كتاب (اختياري)</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -565,10 +677,8 @@
           </div>
         </form>
 
-        <!-- TAB 2: MANAGE & EDIT EXISTING POSTS -->
         <div id="studio-tab-manage" class="hidden space-y-3"></div>
 
-        <!-- TAB 3: MANAGE SECTIONS -->
         <div id="studio-tab-sections" class="hidden space-y-5">
           <form onsubmit="handleAddSectionSubmit(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-marine-800 border border-white/10">
             <input type="text" id="sec-ar" required placeholder="الاسم بالعربية" class="px-3 py-2 rounded-xl bg-marine-900 border border-white/10 text-sm text-white" />
@@ -583,7 +693,7 @@
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="hidden fixed bottom-20 start-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-caramel text-marine-950 text-sm font-black shadow-2xl"></div>
+  <div id="toast" class="hidden fixed bottom-20 start-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-caramel text-white text-sm font-black shadow-2xl"></div>
 
   <!-- ==================== APPLICATION LOGIC + FIREBASE AUTH & FIRESTORE ==================== -->
   <script type="module">
@@ -616,7 +726,7 @@
     if (typeof Lenis !== "undefined") {
       lenis = new Lenis({
         lerp: 0.075,
-        duration: 1.45,
+        duration: 1.4,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         wheelMultiplier: 0.9,
@@ -647,15 +757,15 @@
             revealObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.06, rootMargin: "0px 0px -25px 0px" });
+      }, { threshold: 0.06, rootMargin: "0px 0px -20px 0px" });
 
       document.querySelectorAll(".reveal-item").forEach((el, idx) => {
-        el.style.transitionDelay = `${Math.min(idx % 5, 4) * 75}ms`;
+        el.style.transitionDelay = `${Math.min(idx % 5, 4) * 65}ms`;
         revealObserver.observe(el);
       });
     }
 
-    // ==================== XSS SANITIZER & FILE HELPERS ====================
+    // ==================== XSS SANITIZER & IMAGE FALLBACK ====================
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -692,18 +802,24 @@
       }
     }
 
+    window.handleImgFallback = function (imgEl, initials) {
+      imgEl.onerror = null;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#172A46"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#D4A373" font-family="sans-serif" font-weight="800" font-size="38">${encodeURIComponent(initials || "SP")}</text></svg>`;
+      imgEl.src = "data:image/svg+xml;charset=utf-8," + svg;
+    };
+
     // ==================== 1. FULL TRANSLATIONS (AR / EN / FR) ====================
     const I18N = {
       ar: {
         roleBadge: "مختص في الصحة النفسية",
         slogan: "وجهتك للتوازن النفسي",
         heroHeadline: "اكتشف عمق النفس البشرية واستعد توازنك بوعي علمي",
-        heroIntro: "منصة نفسية رقمية مستقلة تجمع الأبحاث العلمية الموثقة، المقالات التحليلية، الكتب، والاستشارات الفردية بسرية تامة.",
-        browseResearch: "تصفح الأبحاث",
+        heroIntro: "منصة نفسية رقمية مستقلة تجمع مدارس علم النفس، تقنيات العلاج الحديثة، الأبحاث العلمية الموثقة، الكتب، والاستشارات الفردية بسرية تامة.",
+        browseResearch: "تصفح المدارس النفسية",
         bookNavBtn: "احجز جلسة",
         bookFloating: "احجز جلستك الآن",
         openStudioBtn: "لوحة التحكم",
-        searchPlaceholder: "ابحث في الأبحاث، المقالات، والكتب...",
+        searchPlaceholder: "ابحث في المدارس، تقنيات العلاج، الأبحاث، والمقالات...",
         searchResultsTitle: "نتائج البحث",
         socialTitle: "تواصل معي على منصاتي",
         totalFollowersLabel: "إجمالي المتابعين",
@@ -711,8 +827,19 @@
         liveVisitorsLabel: "عدد الزوار المباشر (Live)",
         liveStatsTitle: "إحصائيات مباشرة",
         aboutPlatformTitle: "نبذة عن المنصة ومشواري",
-        aboutPlatformText: "أطلقت منصة Sam psychology لتكون أرشيفاً علمياً ومساحة آمنة لتبسيط علم النفس وكسر الوصمة، من خلال أبحاث أكاديمية، كتب، ومرافقة نفسية فردية.",
+        aboutPlatformText: "أطلقت منصة Sam psychology لتكون أرشيفاً علمياً ومساحة آمنة لتبسيط علم النفس وكسر الوصمة، من خلال أبحاث أكاديمية، شروحات تفاعلية، كتب، ومرافقة نفسية فردية.",
         latestPreviewTitle: "أحدث المنشورات والأبحاث",
+        schoolsTitle: "مدارس علم النفس",
+        schoolsSubtitle: "اسحب البطاقة يميناً أو يساراً لاستكشاف المدرسة التالية مع مؤسسها وأبرز المساهمين فيها",
+        swipeHint: "← اسحب البطاقة يميناً أو يساراً للتبديل →",
+        founderLabel: "المؤسس الرئيسي",
+        contributorsLabel: "أبرز المساهمين في المدرسة",
+        nextBehindLabel: "المدرسة التالية خلف البطاقة:",
+        therapyTitle: "تقنيات العلاج النفسي الحديثة",
+        therapySubtitle: "اضغط على أي تقنية لاستعراض الشرح التفاعلي الكامل مع الصورة والآلية والاستخدامات",
+        therapyHowTitle: "كيف تعمل التقنية؟",
+        therapyUsesTitle: "أبرز الاستخدامات",
+        exploreTechnique: "استكشف الشرح التفاعلي",
         readFull: "معاينة سريعة",
         previewHint: "اضغط للانتقال إلى صفحة القراءة الكاملة",
         viewFullResearch: "عرض البحث كاملاً",
@@ -744,7 +871,7 @@
         captchaLabel: "التحقق البشري (CAPTCHA): كم يساوي",
         privacyNote: "سياسة الخصوصية: تُستخدم بياناتك للرد على رسالتك فقط ولا تتم مشاركتها مع أي طرف ثالث.",
         contactSendBtn: "إرسال الرسالة",
-        footerBio: "وجهتك للتوازن النفسي — منصة معرفية واستشارية تُعنى بالصحة النفسية والأبحاث الموثقة.",
+        footerBio: "وجهتك للتوازن النفسي — منصة معرفية واستشارية تُعنى بالصحة النفسية، المدارس النفسية، تقنيات العلاج، والأبحاث الموثقة.",
         footerSections: "الأقسام",
         rights: "جميع الحقوق محفوظة",
         adminLoginTitle: "دخول الأدمن الموثّق",
@@ -761,12 +888,12 @@
         roleBadge: "Mental Health Specialist",
         slogan: "Your Destination for Psychological Balance",
         heroHeadline: "Explore Human Psychology & Restore Balance with Science",
-        heroIntro: "An independent digital psychology platform uniting documented academic research, analytical essays, books, and confidential 1-on-1 consultations.",
-        browseResearch: "Explore Research",
+        heroIntro: "An independent digital psychology platform uniting schools of psychology, modern therapy techniques, documented research, books, and confidential 1-on-1 consultations.",
+        browseResearch: "Explore Psychology Schools",
         bookNavBtn: "Book Session",
         bookFloating: "Book Your Session",
         openStudioBtn: "Admin Studio",
-        searchPlaceholder: "Search research, articles, books...",
+        searchPlaceholder: "Search schools, therapies, research, articles...",
         searchResultsTitle: "Search Results",
         socialTitle: "Connect With Me",
         totalFollowersLabel: "Total Followers",
@@ -774,8 +901,19 @@
         liveVisitorsLabel: "Live Visitors",
         liveStatsTitle: "Live Statistics",
         aboutPlatformTitle: "About the Platform & Journey",
-        aboutPlatformText: "Sam psychology is an independent archive and safe space dedicated to evidence-based psychology, breaking stigma through research, books, and confidential sessions.",
+        aboutPlatformText: "Sam psychology is an independent archive and safe space dedicated to evidence-based psychology, breaking stigma through research, interactive guides, books, and sessions.",
         latestPreviewTitle: "Latest Publications & Research",
+        schoolsTitle: "Schools of Psychology",
+        schoolsSubtitle: "Swipe left or right to flip through each school, its founder, and key contributors",
+        swipeHint: "← Swipe card left or right to switch →",
+        founderLabel: "Primary Founder",
+        contributorsLabel: "Key Contributors",
+        nextBehindLabel: "Up next behind this card:",
+        therapyTitle: "Modern Psychotherapy Techniques",
+        therapySubtitle: "Tap any technique to pop open its interactive visual guide, mechanism, and clinical uses",
+        therapyHowTitle: "How It Works",
+        therapyUsesTitle: "Key Applications",
+        exploreTechnique: "Open Visual Guide",
         readFull: "Quick Preview",
         previewHint: "Click to open the full reading page",
         viewFullResearch: "View Full Research",
@@ -807,7 +945,7 @@
         captchaLabel: "Human Verification (CAPTCHA): What is",
         privacyNote: "Privacy Policy: Your information is used solely to reply to your inquiry and never shared.",
         contactSendBtn: "Send Message",
-        footerBio: "Your destination for psychological balance — dedicated to mental health and documented research.",
+        footerBio: "Your destination for psychological balance — dedicated to mental health, schools of psychology, therapy, and documented research.",
         footerSections: "Sections",
         rights: "All rights reserved",
         adminLoginTitle: "Verified Admin Login",
@@ -824,12 +962,12 @@
         roleBadge: "Spécialiste en santé mentale",
         slogan: "Votre destination pour l'équilibre psychologique",
         heroHeadline: "Explorez la psychologie humaine avec rigueur et sérénité",
-        heroIntro: "Une plateforme psychologique indépendante réunissant recherches documentées, articles analytiques, livres et séances individuelles confidentielles.",
-        browseResearch: "Explorer les recherches",
+        heroIntro: "Une plateforme psychologique indépendante réunissant écoles de psychologie, thérapies modernes, recherches documentées, livres et séances confidentielles.",
+        browseResearch: "Explorer les écoles",
         bookNavBtn: "Réserver",
         bookFloating: "Réserver une séance",
         openStudioBtn: "Tableau Admin",
-        searchPlaceholder: "Rechercher études, articles, livres...",
+        searchPlaceholder: "Rechercher écoles, thérapies, études...",
         searchResultsTitle: "Résultats de recherche",
         socialTitle: "Rejoignez-moi sur mes réseaux",
         totalFollowersLabel: "Total d'abonnés",
@@ -839,6 +977,17 @@
         aboutPlatformTitle: "À propos de la plateforme",
         aboutPlatformText: "Sam psychology est une archive scientifique indépendante dédiée à la sensibilisation fondée sur les preuves et à l'accompagnement psychologique confidentiel.",
         latestPreviewTitle: "Dernières publications et recherches",
+        schoolsTitle: "Écoles de Psychologie",
+        schoolsSubtitle: "Glissez la carte à gauche ou à droite pour découvrir l'école suivante, son fondateur et ses contributeurs",
+        swipeHint: "← Glissez la carte à gauche ou à droite →",
+        founderLabel: "Fondateur principal",
+        contributorsLabel: "Contributeurs majeurs",
+        nextBehindLabel: "Carte suivante :",
+        therapyTitle: "Techniques de Psychothérapie",
+        therapySubtitle: "Cliquez sur une approche pour ouvrir son guide visuel interactif, son mécanisme et ses indications",
+        therapyHowTitle: "Fonctionnement",
+        therapyUsesTitle: "Indications principales",
+        exploreTechnique: "Ouvrir le guide visuel",
         readFull: "Aperçu rapide",
         previewHint: "Cliquez pour ouvrir la page complète",
         viewFullResearch: "Afficher l'étude complète",
@@ -870,7 +1019,7 @@
         captchaLabel: "Vérification humaine (CAPTCHA) : Combien font",
         privacyNote: "Confidentialité : Vos données servent uniquement à répondre à votre message.",
         contactSendBtn: "Envoyer le message",
-        footerBio: "Votre destination pour l'équilibre psychologique — santé mentale et recherche documentée.",
+        footerBio: "Votre destination pour l'équilibre psychologique — santé mentale, écoles, thérapies et recherche documentée.",
         footerSections: "Sections",
         rights: "Tous droits réservés",
         adminLoginTitle: "Connexion Admin Vérifiée",
@@ -885,15 +1034,401 @@
       }
     };
 
-    // ==================== 2. CORE SECTIONS & SEED DATA ====================
+    // ==================== 2. CORE SECTIONS ====================
     const CORE_SECTIONS = [
       { id: "home", ar: "الرئيسية", en: "Home", fr: "Accueil" },
+      { id: "schools", ar: "مدارس علم النفس", en: "Schools of Psychology", fr: "Écoles de Psychologie" },
+      { id: "therapies", ar: "تقنيات العلاج", en: "Therapy Techniques", fr: "Techniques de Thérapie" },
       { id: "research", ar: "الأبحاث", en: "Research", fr: "Recherches" },
       { id: "articles", ar: "المقالات", en: "Articles", fr: "Articles" },
       { id: "books", ar: "كتب", en: "Books", fr: "Livres" },
       { id: "news", ar: "آخر الأخبار", en: "News", fr: "Actualités" }
     ];
 
+    // ==================== 3. SCHOOLS OF PSYCHOLOGY DATA (FOUNDER LARGE + CONTRIBUTORS SMALL) ====================
+    const PSYCHOLOGY_SCHOOLS = [
+      {
+        id: "psychoanalysis",
+        year: "1896",
+        bgImage: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "سيغموند فرويد", en: "Sigmund Freud", fr: "Sigmund Freud" },
+          initials: "SF",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Sigmund_Freud%2C_by_Max_Halberstadt_%28cropped%29.jpg/440px-Sigmund_Freud%2C_by_Max_Halberstadt_%28cropped%29.jpg"
+        },
+        contributors: [
+          {
+            name: { ar: "كارل يونغ", en: "Carl Jung", fr: "Carl Jung" },
+            initials: "CJ",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/CGJung.jpg/330px-CGJung.jpg"
+          },
+          {
+            name: { ar: "ألفرد أدلر", en: "Alfred Adler", fr: "Alfred Adler" },
+            initials: "AA",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Alfred_Adler.jpg/330px-Alfred_Adler.jpg"
+          },
+          {
+            name: { ar: "آنا فرويد", en: "Anna Freud", fr: "Anna Freud" },
+            initials: "AF",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Anna_Freud_1957.jpg/330px-Anna_Freud_1957.jpg"
+          }
+        ],
+        i18n: {
+          ar: {
+            title: "مدرسة التحليل النفسي",
+            summary: "تركز على دور اللاشعور، الصراعات الداخلية، وتجارب الطفولة المبكرة في تشكيل الشخصية والسلوك، مقسمةً الجهاز النفسي إلى الهو والأنا والأنا الأعلى.",
+            concepts: ["اللاشعور", "آليات الدفاع", "تفسير الأحلام", "التداعي الحر"]
+          },
+          en: {
+            title: "Psychoanalytic School",
+            summary: "Focuses on the unconscious mind, early childhood experiences, and internal conflicts between the Id, Ego, and Superego.",
+            concepts: ["Unconscious", "Defense Mechanisms", "Dream Analysis", "Free Association"]
+          },
+          fr: {
+            title: "École Psychanalytique",
+            summary: "Met l'accent sur l'inconscient, la petite enfance et les conflits psychiques entre le Ça, le Moi et le Surmoi.",
+            concepts: ["Inconscient", "Mécanismes de défense", "Rêves", "Association libre"]
+          }
+        }
+      },
+      {
+        id: "behaviorism",
+        year: "1913",
+        bgImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "جون واطسون", en: "John B. Watson", fr: "John B. Watson" },
+          initials: "JW",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/John_Broadus_Watson.JPG/440px-John_Broadus_Watson.JPG"
+        },
+        contributors: [
+          {
+            name: { ar: "ب. ف. سكينر", en: "B. F. Skinner", fr: "B. F. Skinner" },
+            initials: "BS",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/B.F._Skinner_at_Harvard_circa_1950.jpg/330px-B.F._Skinner_at_Harvard_circa_1950.jpg"
+          },
+          {
+            name: { ar: "إيفان بافلوف", en: "Ivan Pavlov", fr: "Ivan Pavlov" },
+            initials: "IP",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Ivan_Pavlov_NLM3.jpg/330px-Ivan_Pavlov_NLM3.jpg"
+          },
+          {
+            name: { ar: "ألبرت باندورا", en: "Albert Bandura", fr: "Albert Bandura" },
+            initials: "AB",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Albert_Bandura_Psychologist.jpg/330px-Albert_Bandura_Psychologist.jpg"
+          }
+        ],
+        i18n: {
+          ar: {
+            title: "المدرسة السلوكية",
+            summary: "ترى أن علم النفس يجب أن يدرس السلوك الظاهر القابل للملاحظة والقياس فقط، وتفسّر التعلّم عبر الإشراط الكلاسيكي والإجرائي والتعزيز البيئي.",
+            concepts: ["المثير والاستجابة", "الإشراط الإجرائي", "التعزيز والعقاب", "التعلم بالملاحظة"]
+          },
+          en: {
+            title: "Behaviorism",
+            summary: "Asserts that psychology should study observable, measurable behavior shaped by environmental conditioning and reinforcement.",
+            concepts: ["Stimulus-Response", "Operant Conditioning", "Reinforcement", "Social Learning"]
+          },
+          fr: {
+            title: "Béhaviorisme",
+            summary: "Étudie exclusivement les comportements observables façonnés par le conditionnement classique, opérant et le renforcement.",
+            concepts: ["Stimulus-Réponse", "Conditionnement", "Renforcement", "Observation"]
+          }
+        }
+      },
+      {
+        id: "cognitive",
+        year: "1956",
+        bgImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "أولريك نايسر", en: "Ulric Neisser", fr: "Ulric Neisser" },
+          initials: "UN",
+          photo: "https://upload.wikimedia.org/wikipedia/en/2/23/Ulric_Neisser.jpg"
+        },
+        contributors: [
+          {
+            name: { ar: "جان بياجيه", en: "Jean Piaget", fr: "Jean Piaget" },
+            initials: "JP",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Jean_Piaget_in_Ann_Arbor.png/330px-Jean_Piaget_in_Ann_Arbor.png"
+          },
+          {
+            name: { ar: "آرون بيك", en: "Aaron T. Beck", fr: "Aaron T. Beck" },
+            initials: "AB",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Aaron_T._Beck.jpg/330px-Aaron_T._Beck.jpg"
+          },
+          {
+            name: { ar: "ليف فيغوتسكي", en: "Lev Vygotsky", fr: "Lev Vygotski" },
+            initials: "LV",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Lev-Semyonovich-Vygotsky-1896-1934.jpg/330px-Lev-Semyonovich-Vygotsky-1896-1934.jpg"
+          }
+        ],
+        i18n: {
+          ar: {
+            title: "المدرسة المعرفية",
+            summary: "تدرس العمليات العقلية الداخلية مثل الانتباه، الإدراك، الذاكرة، التفكير، وحل المشكلات، وتؤكد أن طريقة تفسيرنا للأحداث هي ما يحدد مشاعرنا وسلوكنا.",
+            concepts: ["معالجة المعلومات", "المخططات المعرفية", "التشوهات الفكرية", "الذاكرة والإدراك"]
+          },
+          en: {
+            title: "Cognitive Psychology",
+            summary: "Examines internal mental processes including attention, memory, perception, and reasoning, showing how thoughts shape emotions.",
+            concepts: ["Information Processing", "Schemas", "Cognitive Distortions", "Memory"]
+          },
+          fr: {
+            title: "Psychologie Cognitive",
+            summary: "Étudie les processus mentaux internes tels que l'attention, la mémoire, la perception et le raisonnement.",
+            concepts: ["Traitement de l'info", "Schémas", "Biais cognitifs", "Mémoire"]
+          }
+        }
+      },
+      {
+        id: "humanistic",
+        year: "1954",
+        bgImage: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "أبراهام ماسلو", en: "Abraham Maslow", fr: "Abraham Maslow" },
+          initials: "AM",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Abraham_Maslow.jpg/440px-Abraham_Maslow.jpg"
+        },
+        contributors: [
+          {
+            name: { ar: "كارل روجرز", en: "Carl Rogers", fr: "Carl Rogers" },
+            initials: "CR",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Carl_Ransom_Rogers.jpg/330px-Carl_Ransom_Rogers.jpg"
+          },
+          {
+            name: { ar: "فيكتور فرانكل", en: "Viktor Frankl", fr: "Viktor Frankl" },
+            initials: "VF",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Viktor_Frankl2.jpg/330px-Viktor_Frankl2.jpg"
+          },
+          {
+            name: { ar: "رولو ماي", en: "Rollo May", fr: "Rollo May" },
+            initials: "RM",
+            photo: "https://upload.wikimedia.org/wikipedia/en/6/63/Rollo_May.jpg"
+          }
+        ],
+        i18n: {
+          ar: {
+            title: "المدرسة الإنسانية",
+            summary: "تُعرف بالقوة الثالثة في علم النفس؛ وتؤمن بالإرادة الحرة، القيمة الفطرية للإنسان، وقدرته المستمرة على النمو وتحقيق الذات في بيئة داعمة.",
+            concepts: ["هرم الحاجات", "تحقيق الذات", "التقبل غير المشروط", "الإرادة الحرة"]
+          },
+          en: {
+            title: "Humanistic Psychology",
+            summary: "Known as the Third Force, emphasizing free will, human dignity, personal growth, and self-actualization.",
+            concepts: ["Hierarchy of Needs", "Self-Actualization", "Unconditional Positive Regard", "Free Will"]
+          },
+          fr: {
+            title: "Psychologie Humaniste",
+            summary: "La troisième force de la psychologie, centrée sur le libre arbitre, la croissance personnelle et l'accomplissement de soi.",
+            concepts: ["Pyramide des besoins", "Accomplissement", "Regard positif", "Libre arbitre"]
+          }
+        }
+      },
+      {
+        id: "gestalt",
+        year: "1912",
+        bgImage: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "ماكس فيرتهايمر", en: "Max Wertheimer", fr: "Max Wertheimer" },
+          initials: "MW",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Max_Wertheimer.jpg/440px-Max_Wertheimer.jpg"
+        },
+        contributors: [
+          {
+            name: { ar: "فولفغانغ كوهلر", en: "Wolfgang Köhler", fr: "Wolfgang Köhler" },
+            initials: "WK",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Wolfgang_K%C3%B6hler.jpg/330px-Wolfgang_K%C3%B6hler.jpg"
+          },
+          {
+            name: { ar: "كورت كوفكا", en: "Kurt Koffka", fr: "Kurt Koffka" },
+            initials: "KK",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Kurt_Koffka.jpg/330px-Kurt_Koffka.jpg"
+          },
+          {
+            name: { ar: "فريتز بيرلز", en: "Fritz Perls", fr: "Fritz Perls" },
+            initials: "FP",
+            photo: "https://upload.wikimedia.org/wikipedia/en/2/26/Fritz_Perls.jpg"
+          }
+        ],
+        i18n: {
+          ar: {
+            title: "مدرسة الجشطالت",
+            summary: "تقوم على مبدأ أن «الكل أكبر من مجموع أجزائه»؛ فالعقل البشري يدرك الأشياء والخبرات كأنماط كلية مترابطة لا كعناصر معزولة.",
+            concepts: ["الإدراك الكلي", "الاستبصار", "الشكل والأرضية", "هنا والآن"]
+          },
+          en: {
+            title: "Gestalt Psychology",
+            summary: "Grounded in the principle that 'the whole is greater than the sum of its parts,' studying holistic perception and insight.",
+            concepts: ["Holistic Perception", "Insight", "Figure-Ground", "Here & Now"]
+          },
+          fr: {
+            title: "Psychologie de la Gestalt",
+            summary: "Repose sur le principe que le tout est supérieur à la somme de ses parties, étudiant la perception globale.",
+            concepts: ["Perception globale", "Insight", "Figure-Fond", "Ici et maintenant"]
+          }
+        }
+      },
+      {
+        id: "structuralism",
+        year: "1879",
+        bgImage: "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "فيلهلم فونت", en: "Wilhelm Wundt", fr: "Wilhelm Wundt" },
+          initials: "WW",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Wilhelm_Wundt.jpg/440px-Wilhelm_Wundt.jpg"
+        },
+        contributors: [
+          {
+            name: { ar: "إدوارد تيتشنر", en: "Edward Titchener", fr: "Edward Titchener" },
+            initials: "ET",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Edward_Bradford_Titchener.jpg/330px-Edward_Bradford_Titchener.jpg"
+          },
+          {
+            name: { ar: "ويليام جيمس", en: "William James", fr: "William James" },
+            initials: "WJ",
+            photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/William_James_b1842c.jpg/330px-William_James_b1842c.jpg"
+          }
+        ],
+        i18n: {
+          ar: {
+            title: "المدرسة البنيوية والوظيفية",
+            summary: "مثّلت ولادة علم النفس كعلم تجريبي مستقل عام 1879 في مختبر لايبزيغ، محللةً بنية الوعي عبر الاستبطان ثم وظيفته التكيفية في الحياة.",
+            concepts: ["أول مختبر نفسي", "الاستبطان", "بنية الوعي", "التكيف الوظيفي"]
+          },
+          en: {
+            title: "Structuralism & Functionalism",
+            summary: "Marked the birth of experimental psychology in 1879, analyzing the structure of consciousness and its adaptive functions.",
+            concepts: ["First Lab 1879", "Introspection", "Consciousness", "Adaptation"]
+          },
+          fr: {
+            title: "Structuralisme & Fonctionnalisme",
+            summary: "Marque la naissance de la psychologie expérimentale en 1879, analysant la structure et la fonction de la conscience.",
+            concepts: ["Premier laboratoire", "Introspection", "Conscience", "Adaptation"]
+          }
+        }
+      }
+    ];
+
+    // ==================== 4. THERAPY TECHNIQUES DATA (CBT, DBT, EMDR, ACT) ====================
+    const THERAPY_TECHNIQUES = [
+      {
+        id: "cbt",
+        code: "CBT",
+        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80",
+        founder: { ar: "آرون بيك (Aaron Beck)", en: "Aaron T. Beck", fr: "Aaron T. Beck" },
+        i18n: {
+          ar: {
+            title: "العلاج المعرفي السلوكي (CBT)",
+            short: "يركز على العلاقة المباشرة بين الأفكار، المشاعر، والسلوك لإعادة صياغة الأفكار السلبية التلقائية.",
+            desc: "يُعد العلاج المعرفي السلوكي من أكثر العلاجات النفسية المدعومة بالأدلة العلمية. ينطلق من مبدأ أن طريقة تفسيرنا للأحداث — وليس الأحداث وحدها — هي ما يولد الضيق النفسي.",
+            how: "رصد الأفكار التلقائية والتشوهات المعرفية، فحص الأدلة المنطقية، واستبدالها بأفكار أكثر توازناً مع تجارب سلوكية عملية.",
+            uses: "الاكتئاب، اضطرابات القلق، الرهاب، الوسواس القهري، ونوبات الهلع."
+          },
+          en: {
+            title: "Cognitive Behavioral Therapy (CBT)",
+            short: "Targets the interplay between thoughts, emotions, and behaviors to reshape maladaptive thinking patterns.",
+            desc: "CBT is one of the most evidence-based psychotherapies, rooted in the principle that how we interpret events strongly drives emotional distress.",
+            how: "Identifying automatic negative thoughts, testing cognitive distortions, and practicing structured behavioral experiments.",
+            uses: "Depression, anxiety disorders, phobias, OCD, and panic attacks."
+          },
+          fr: {
+            title: "Thérapie Cognitivo-Comportementale (TCC / CBT)",
+            short: "Agit sur le lien entre pensées, émotions et comportements pour restructurer les schémas négatifs.",
+            desc: "Approche scientifiquement validée montrant que notre interprétation des situations influence directement notre vécu émotionnel.",
+            how: "Repérage des pensées automatiques, restructuration cognitive et exercices comportementaux progressifs.",
+            uses: "Dépression, anxiété, phobies, TOC et attaques de panique."
+          }
+        }
+      },
+      {
+        id: "dbt",
+        code: "DBT",
+        image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+        founder: { ar: "مارشا لينهان (Marsha Linehan)", en: "Marsha Linehan", fr: "Marsha Linehan" },
+        i18n: {
+          ar: {
+            title: "العلاج الجدلي السلوكي (DBT)",
+            short: "يوازن بين «التقبل» و«التغيير» عبر أربع مهارات عملية لتنظيم الانفعالات الحادة وتحمل الضيق.",
+            desc: "طُوّر العلاج الجدلي السلوكي لمساعدة الأشخاص الذين يختبرون مشاعر شديدة وصعبة الضبط، عبر الجمع بين اليقظة الذهنية ومهارات التواصل الفعال.",
+            how: "التدريب المنهجي على 4 وحدات: اليقظة الذهنية، تحمل الضيق، تنظيم المشاعر، والفعالية في العلاقات.",
+            uses: "اضطراب الشخصية الحدية، تقلبات المزاج الحادة، الاندفاع، وصعوبات تنظيم الانفعال."
+          },
+          en: {
+            title: "Dialectical Behavior Therapy (DBT)",
+            short: "Balances acceptance and change through four core skill modules for intense emotions.",
+            desc: "DBT equips individuals who experience intense emotional sensitivity with structured tools for stability and healthier relationships.",
+            how: "Structured training in 4 pillars: Mindfulness, Distress Tolerance, Emotion Regulation, and Interpersonal Effectiveness.",
+            uses: "Borderline Personality Disorder, severe emotional dysregulation, and impulsivity."
+          },
+          fr: {
+            title: "Thérapie Comportementale Dialectique (DBT)",
+            short: "Équilibre acceptation et changement grâce à quatre modules de régulation émotionnelle.",
+            desc: "Développée pour accompagner les personnes confrontées à une hypersensibilité émotionnelle intense.",
+            how: "Pleine conscience, tolérance à la détresse, régulation émotionnelle et efficacité interpersonnelle.",
+            uses: "Trouble borderline, dysrégulation émotionnelle intense et impulsivité."
+          }
+        }
+      },
+      {
+        id: "emdr",
+        code: "EMDR",
+        image: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1000&q=80",
+        founder: { ar: "فرانسين شابيرو (Francine Shapiro)", en: "Francine Shapiro", fr: "Francine Shapiro" },
+        i18n: {
+          ar: {
+            title: "إزالة التحسس وإعادة المعالجة بحركة العين (EMDR)",
+            short: "تقنية عصبية متخصصة لمعالجة الذكريات الصادمة العالقة عبر التحفيز الثنائي للدماغ.",
+            desc: "تعتمد تقنية EMDR على مساعدة الدماغ على إعادة معالجة الذكريات المؤلمة التي لم تُخزَّن بشكل طبيعي، بحيث تفقد شحنتها الانفعالية الحادة دون الحاجة لسرد تفصيلي مرهق.",
+            how: "استحضار الذاكرة الصادمة في بيئة آمنة مع حركات عين ثنائية (أو نقر متناوب) عبر بروتوكول من 8 مراحل.",
+            uses: "اضطراب ما بعد الصدمة (PTSD)، الصدمات النفسية، الحوادث، والذكريات المؤلمة."
+          },
+          en: {
+            title: "Eye Movement Desensitization & Reprocessing (EMDR)",
+            short: "A structured neuro-focused therapy using bilateral stimulation to reprocess traumatic memories.",
+            desc: "EMDR helps the brain reprocess stuck traumatic memories so they lose their overwhelming emotional charge.",
+            how: "An 8-phase protocol combining safe memory recall with guided bilateral eye movements or tapping.",
+            uses: "PTSD, acute trauma, distressing life memories, and trauma-related anxiety."
+          },
+          fr: {
+            title: "EMDR (Intégration Neuro-Émotionnelle)",
+            short: "Approche spécialisée utilisant la stimulation bilatérale pour retraiter les souvenirs traumatiques.",
+            desc: "L'EMDR aide le cerveau à digérer les traumatismes bloqués afin d'en diminuer l'intensité émotionnelle.",
+            how: "Protocole en 8 phases associant rappel sécurisé du souvenir et mouvements oculaires bilatéraux.",
+            uses: "Trouble de stress post-traumatique (TSPT), traumatismes et souvenirs douloureux."
+          }
+        }
+      },
+      {
+        id: "act",
+        code: "ACT",
+        image: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=80",
+        founder: { ar: "ستيفن هايز (Steven C. Hayes)", en: "Steven C. Hayes", fr: "Steven C. Hayes" },
+        i18n: {
+          ar: {
+            title: "العلاج بالقبول والالتزام (ACT)",
+            short: "يعزز «المرونة النفسية» عبر تقبّل المشاعر الصعبة وفك الالتحام مع الأفكار والتصرف وفق قيمك.",
+            desc: "لا يهدف ACT إلى محاربة الأفكار أو المشاعر المزعجة بالقوة، بل إلى توسيع قدرتك على التعايش معها بوعي والالتزام بأفعال تخدم قيمك الحقيقية في الحياة.",
+            how: "العمل عبر 6 عمليات أساسية: القبول، فك الاندماج المعرفي، الحضور الذهني، الذات كسياق، القيم، والفعل الملتزم.",
+            uses: "القلق المزمن، التوتر، الألم النفسي المستمر، وتطوير المرونة النفسية."
+          },
+          en: {
+            title: "Acceptance & Commitment Therapy (ACT)",
+            short: "Builds psychological flexibility by accepting difficult inner experiences and acting on core values.",
+            desc: "Rather than fighting painful thoughts, ACT trains you to unhook from them and move meaningfully toward what matters most.",
+            how: "Six core processes: Acceptance, Cognitive Defusion, Present Moment, Self-as-Context, Values, and Committed Action.",
+            uses: "Chronic anxiety, stress, depression, and building psychological resilience."
+          },
+          fr: {
+            title: "Thérapie d'Acceptation et d'Engagement (ACT)",
+            short: "Développe la flexibilité psychologique en acceptant les émotions difficiles pour agir selon ses valeurs.",
+            desc: "Plutôt que de lutter contre les pensées douloureuses, l'ACT aide à prendre de la distance et à s'engager vers une vie riche de sens.",
+            how: "Acceptation, défusion cognitive, instant présent, soi-contexte, valeurs et action engagée.",
+            uses: "Anxiété chronique, stress, douleur émotionnelle et résilience."
+          }
+        }
+      }
+    ];
+
+    // ==================== 5. SEED POSTS ====================
     const SEED_POSTS = [
       {
         id: "seed-research-bipolar",
@@ -978,21 +1513,24 @@
       return post[field] || "";
     }
 
-    // ==================== 3. STATE, FIREBASE AUTH & LIVE VISITORS ====================
-    let currentLang = localStorage.getItem("sam_lang_final") || "ar";
+    // ==================== 6. STATE, THEME (DEFAULT LIGHT SOFT-BLUE) & FIREBASE ====================
+    let currentLang = localStorage.getItem("sam_lang_v6") || "ar";
+    // Default is LIGHT mode (false) unless user explicitly chose "dark"
+    let isDarkMode = localStorage.getItem("sam_theme_v6") === "dark";
     let activeSection = "home";
     let activeArticleId = null;
     let searchQuery = "";
-    let currentUser = null; // Real Firebase Auth user
+    let currentUser = null;
     let logoClickCount = 0;
     let logoClickTimer = null;
+
+    // Interactive School Deck state
+    let activeSchoolIdx = 0;
 
     let cloudPosts = [];
     let cloudSections = [];
     let deletedSeedIds = new Set();
     let liveVisitors = 0;
-
-    // Captcha state
     let captchaExpected = 0;
     let contactSubmissions = 0;
 
@@ -1000,32 +1538,35 @@
       return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
     }
 
+    window.toggleTheme = function () {
+      isDarkMode = !isDarkMode;
+      document.documentElement.classList.toggle("dark", isDarkMode);
+      localStorage.setItem("sam_theme_v6", isDarkMode ? "dark" : "light");
+    };
+
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       const verified = isVerifiedAdmin();
       document.getElementById("admin-studio-trigger").classList.toggle("hidden", !verified);
-      renderNav();
+      renderSectionsBar();
       renderCurrentView();
       if (verified) renderAdminManageList();
     });
 
     function initFirestore() {
-      // Posts stream
       onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
         cloudPosts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         renderCurrentView();
         if (isVerifiedAdmin()) renderAdminManageList();
       });
 
-      // Sections stream
       onSnapshot(collection(db, "sections"), (snap) => {
         cloudSections = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderNav();
+        renderSectionsBar();
         renderFooterLinks();
         if (isVerifiedAdmin()) renderAdminSectionsList();
       });
 
-      // Deleted seeds
       onSnapshot(doc(db, "config", "deletedSeeds"), (snap) => {
         if (snap.exists() && Array.isArray(snap.data().ids)) {
           deletedSeedIds = new Set(snap.data().ids);
@@ -1033,7 +1574,6 @@
         }
       });
 
-      // Live Visitors Counter (increments once per session + real-time listener)
       const statsRef = doc(db, "analytics", "visitors");
       if (!sessionStorage.getItem("sam_visited_session")) {
         sessionStorage.setItem("sam_visited_session", "1");
@@ -1065,23 +1605,23 @@
     }
 
     function scrollToTopSmooth() {
-      if (lenis) lenis.scrollTo(0, { duration: 1.1 });
+      if (lenis) lenis.scrollTo(0, { duration: 1.0 });
       else window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ==================== 4. LANGUAGE & NAVIGATION ====================
+    // ==================== 7. LANGUAGE & SECTIONS BAR ====================
     window.setLanguage = function (lang) {
       currentLang = lang;
-      localStorage.setItem("sam_lang_final", lang);
+      localStorage.setItem("sam_lang_v6", lang);
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
       ["ar", "en", "fr"].forEach((code) => {
-        const btn = document.getElementById(`lang-${code}`);
-        if (!btn) return;
-        btn.className = code === lang
-          ? "px-2 py-1 rounded-full font-extrabold transition bg-caramel text-marine-950"
-          : "px-2 py-1 rounded-full font-bold transition text-slate-400 hover:text-white";
+        document.querySelectorAll(`.lang-btn-${code}`).forEach((btn) => {
+          btn.className = code === lang
+            ? `lang-btn-${code} px-2 py-0.5 rounded-full font-extrabold transition bg-caramel text-white`
+            : `lang-btn-${code} px-2 py-0.5 rounded-full font-bold transition text-day-muted dark:text-slate-400 hover:text-day-ink dark:hover:text-white`;
+        });
       });
 
       const dict = I18N[lang];
@@ -1093,24 +1633,27 @@
       if (si) si.placeholder = dict.searchPlaceholder;
       document.getElementById("footer-year").textContent = new Date().getFullYear();
 
-      renderNav();
+      renderSectionsBar();
       renderFooterLinks();
       renderCurrentView();
     };
 
-    function renderNav() {
-      const nav = document.getElementById("slide-nav");
-      nav.innerHTML = getAllSections().map((sec) => {
+    function renderSectionsBar() {
+      const bar = document.getElementById("sections-bar");
+      if (!bar) return;
+      bar.innerHTML = getAllSections().map((sec) => {
         const active = activeSection === sec.id && !activeArticleId;
-        return `<button onclick="switchSection('${escapeHtml(sec.id)}')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
-          active ? "bg-caramel text-marine-950" : "text-slate-300 hover:text-white hover:bg-white/5"
+        return `<button onclick="switchSection('${escapeHtml(sec.id)}')" class="shrink-0 px-4 py-1.5 rounded-full text-xs font-extrabold transition-all ${
+          active
+            ? "bg-caramel text-white shadow-md shadow-caramel/25"
+            : "bg-day-bg dark:bg-marine-800 text-day-muted dark:text-slate-300 border border-day-border dark:border-white/10 hover:border-caramel hover:text-day-ink dark:hover:text-white"
         }">${escapeHtml(sec[currentLang] || sec.ar)}</button>`;
       }).join("");
     }
 
     function renderFooterLinks() {
       document.getElementById("footer-links").innerHTML = getAllSections().map((sec) =>
-        `<button onclick="switchSection('${escapeHtml(sec.id)}')" class="px-3 py-1.5 rounded-xl bg-marine-800 hover:bg-caramel hover:text-marine-950 text-xs font-bold transition">${escapeHtml(sec[currentLang] || sec.ar)}</button>`
+        `<button onclick="switchSection('${escapeHtml(sec.id)}')" class="px-3 py-1.5 rounded-xl bg-marine-800 hover:bg-caramel hover:text-white text-xs font-bold transition">${escapeHtml(sec[currentLang] || sec.ar)}</button>`
       ).join("");
     }
 
@@ -1121,7 +1664,7 @@
       document.getElementById("search-input").value = "";
       document.getElementById("search-clear").classList.add("hidden");
       document.getElementById("reading-progress").classList.add("hidden");
-      renderNav();
+      renderSectionsBar();
       renderCurrentView();
       scrollToTopSmooth();
     };
@@ -1140,7 +1683,258 @@
       renderCurrentView();
     };
 
-    // ==================== 5. RENDER VIEWS (EDITORIAL VIDEO LAYOUT) ====================
+    // ==================== 8. INTERACTIVE SWIPEABLE SCHOOLS DECK ====================
+    function renderSchoolsDeckMarkup() {
+      const dict = I18N[currentLang];
+      const total = PSYCHOLOGY_SCHOOLS.length;
+      const nextIdx = (activeSchoolIdx + 1) % total;
+      const nextSchool = PSYCHOLOGY_SCHOOLS[nextIdx];
+      const nextTitle = nextSchool.i18n[currentLang]?.title || nextSchool.i18n.ar.title;
+
+      // Render top 3 visible cards in stack (front, peeking 2nd, deep 3rd)
+      const cardsHtml = [2, 1, 0].map((offset) => {
+        const idx = (activeSchoolIdx + offset) % total;
+        const school = PSYCHOLOGY_SCHOOLS[idx];
+        const info = school.i18n[currentLang] || school.i18n.ar;
+        const founderName = school.founder.name[currentLang] || school.founder.name.ar;
+
+        const isFront = offset === 0;
+        const translateY = offset * -18;
+        const translateX = offset * (currentLang === "ar" ? -20 : 20);
+        const scale = 1 - offset * 0.055;
+        const opacity = offset === 0 ? 1 : offset === 1 ? 0.72 : 0.4;
+        const zIndex = 30 - offset * 10;
+
+        return `
+          <div class="deck-card ${isFront ? "cursor-grab" : "pointer-events-none"}"
+               data-deck-offset="${offset}"
+               style="z-index:${zIndex}; opacity:${opacity}; transform: translate3d(${translateX}px, ${translateY}px, 0) scale(${scale});">
+            <div class="h-full rounded-[2rem] bg-white dark:bg-marine-800 border border-day-border dark:border-white/15 shadow-2xl overflow-hidden flex flex-col">
+              <!-- Top Visual Banner + Peeking Title + Large Founder Portrait -->
+              <div class="relative h-56 sm:h-64 bg-marine-900 overflow-hidden shrink-0">
+                <img src="${school.bgImage}" alt="" class="w-full h-full object-cover opacity-40" />
+                <div class="absolute inset-0 bg-gradient-to-t from-marine-950 via-marine-950/60 to-marine-900/30"></div>
+
+                <!-- School Badge & Year -->
+                <div class="absolute top-4 inset-x-5 flex items-center justify-between">
+                  <span class="px-3.5 py-1 rounded-full bg-caramel text-white text-xs font-black shadow">${school.year}</span>
+                  <span class="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-white/90 text-xs font-bold">${idx + 1} / ${total}</span>
+                </div>
+
+                <!-- Founder Large Portrait + School Title -->
+                <div class="absolute bottom-4 inset-x-5 flex items-end gap-4">
+                  <div class="relative shrink-0">
+                    <img src="${school.founder.photo}" alt="${escapeHtml(founderName)}"
+                         onerror="handleImgFallback(this, '${school.founder.initials}')"
+                         class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-4 border-caramel-light shadow-2xl pop-image bg-marine-800" />
+                    <span class="absolute -bottom-2 inset-x-1 text-center px-1.5 py-0.5 rounded-full bg-caramel text-white text-[9px] font-black shadow truncate">
+                      ${dict.founderLabel}
+                    </span>
+                  </div>
+                  <div class="pb-1 text-white min-w-0">
+                    <h3 class="text-xl sm:text-3xl font-black leading-tight truncate">${escapeHtml(info.title)}</h3>
+                    <div class="text-sm sm:text-base font-extrabold text-caramel-light mt-1">${escapeHtml(founderName)}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Body: Summary + Core Concepts + Small Contributors Avatars -->
+              <div class="p-5 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <p class="text-sm sm:text-base text-day-muted dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(info.summary)}</p>
+                  <div class="flex flex-wrap gap-2">
+                    ${info.concepts.map((c) => `
+                      <span class="px-3 py-1 rounded-full bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-day-ink dark:text-caramel-light text-xs font-bold">${escapeHtml(c)}</span>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <!-- Contributors Row (Smaller Portraits) -->
+                <div class="pt-4 border-t border-day-border dark:border-white/10">
+                  <div class="text-[11px] font-extrabold text-day-muted dark:text-slate-400 mb-2.5">${dict.contributorsLabel}:</div>
+                  <div class="flex flex-wrap items-center gap-3">
+                    ${school.contributors.map((c) => {
+                      const cName = c.name[currentLang] || c.name.ar;
+                      return `
+                        <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10">
+                          <img src="${c.photo}" alt="${escapeHtml(cName)}"
+                               onerror="handleImgFallback(this, '${c.initials}')"
+                               class="w-8 h-8 rounded-full object-cover border-2 border-caramel/70 bg-marine-800 shrink-0" />
+                          <span class="text-xs font-extrabold text-day-ink dark:text-slate-200">${escapeHtml(cName)}</span>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="max-w-3xl mx-auto">
+          <!-- Peeking Hint of Next Card Behind -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-8 px-2">
+            <span class="text-xs font-extrabold text-caramel-dark dark:text-caramel-light">${dict.swipeHint}</span>
+            <span class="text-xs font-bold text-day-muted dark:text-slate-400">${dict.nextBehindLabel} <strong class="text-day-ink dark:text-white">${escapeHtml(nextTitle)}</strong></span>
+          </div>
+
+          <!-- Swipeable Deck Stage -->
+          <div id="schools-deck-stage" class="deck-stage">${cardsHtml}</div>
+
+          <!-- Controls & Dots -->
+          <div class="mt-8 flex items-center justify-center gap-4">
+            <button onclick="shiftSchoolCard(-1)" class="w-12 h-12 rounded-full bg-white dark:bg-marine-800 border border-day-border dark:border-white/15 hover:bg-caramel hover:text-white font-black text-lg shadow-md transition flex items-center justify-center" aria-label="Previous">
+              ${currentLang === "ar" ? "→" : "←"}
+            </button>
+
+            <div class="flex items-center gap-2">
+              ${PSYCHOLOGY_SCHOOLS.map((s, i) => `
+                <button onclick="jumpToSchool(${i})" class="h-2.5 rounded-full transition-all ${
+                  i === activeSchoolIdx ? "w-8 bg-caramel" : "w-2.5 bg-day-border dark:bg-white/20 hover:bg-caramel/60"
+                }" aria-label="${escapeHtml(s.id)}"></button>
+              `).join("")}
+            </div>
+
+            <button onclick="shiftSchoolCard(1)" class="w-12 h-12 rounded-full bg-white dark:bg-marine-800 border border-day-border dark:border-white/15 hover:bg-caramel hover:text-white font-black text-lg shadow-md transition flex items-center justify-center" aria-label="Next">
+              ${currentLang === "ar" ? "←" : "→"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindSchoolDeckSwipe() {
+      const stage = document.getElementById("schools-deck-stage");
+      if (!stage) return;
+      const frontCard = stage.querySelector('[data-deck-offset="0"]');
+      if (!frontCard) return;
+
+      let startX = 0;
+      let currentX = 0;
+      let dragging = false;
+
+      const onDown = (e) => {
+        dragging = true;
+        startX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+        currentX = 0;
+        frontCard.classList.add("is-dragging");
+      };
+
+      const onMove = (e) => {
+        if (!dragging) return;
+        const x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+        currentX = x - startX;
+        const rot = currentX * 0.045;
+        frontCard.style.transform = `translate3d(${currentX}px, ${Math.abs(currentX) * 0.08}px, 0) rotate(${rot}deg)`;
+      };
+
+      const onUp = () => {
+        if (!dragging) return;
+        dragging = false;
+        frontCard.classList.remove("is-dragging");
+        if (Math.abs(currentX) > 75) {
+          const dir = currentX > 0 ? 1 : -1;
+          frontCard.style.transform = `translate3d(${dir * 420}px, 24px, 0) rotate(${dir * 16}deg)`;
+          frontCard.style.opacity = "0";
+          setTimeout(() => {
+            activeSchoolIdx = (activeSchoolIdx + 1) % PSYCHOLOGY_SCHOOLS.length;
+            refreshSchoolDeckOnly();
+          }, 260);
+        } else {
+          frontCard.style.transform = "translate3d(0, 0, 0) scale(1)";
+        }
+      };
+
+      frontCard.addEventListener("pointerdown", (e) => {
+        if (frontCard.setPointerCapture) {
+          try { frontCard.setPointerCapture(e.pointerId); } catch {}
+        }
+        onDown(e);
+      });
+      frontCard.addEventListener("pointermove", onMove);
+      frontCard.addEventListener("pointerup", onUp);
+      frontCard.addEventListener("pointercancel", onUp);
+    }
+
+    function refreshSchoolDeckOnly() {
+      const wrapper = document.getElementById("schools-deck-wrapper");
+      if (wrapper) {
+        wrapper.innerHTML = renderSchoolsDeckMarkup();
+        bindSchoolDeckSwipe();
+      }
+    }
+
+    window.shiftSchoolCard = function (delta) {
+      const total = PSYCHOLOGY_SCHOOLS.length;
+      activeSchoolIdx = (activeSchoolIdx + delta + total) % total;
+      refreshSchoolDeckOnly();
+    };
+
+    window.jumpToSchool = function (index) {
+      activeSchoolIdx = index;
+      refreshSchoolDeckOnly();
+    };
+
+    // ==================== 9. THERAPY TECHNIQUES SECTION & INTERACTIVE POP-UP ====================
+    function renderTherapiesGridMarkup() {
+      const dict = I18N[currentLang];
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${THERAPY_TECHNIQUES.map((t) => {
+            const info = t.i18n[currentLang] || t.i18n.ar;
+            const founder = t.founder[currentLang] || t.founder.ar;
+            return `
+              <article onclick="openTherapyModal('${t.id}')"
+                       class="reveal-item cursor-pointer group rounded-[2rem] bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 hover:border-caramel/60 transition-all duration-500 flex flex-col">
+                <div class="relative h-52 overflow-hidden bg-marine-900">
+                  <img src="${t.image}" alt="${escapeHtml(info.title)}"
+                       class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-marine-950/90 via-marine-950/35 to-transparent"></div>
+                  <span class="absolute top-4 start-4 px-4 py-1.5 rounded-full bg-caramel text-white text-xs font-black tracking-wider shadow-lg">${t.code}</span>
+                  <div class="absolute bottom-4 inset-x-5 text-white">
+                    <h3 class="text-xl font-black leading-snug group-hover:text-caramel-light transition-colors">${escapeHtml(info.title)}</h3>
+                    <div class="text-xs text-slate-300 font-semibold mt-0.5">${escapeHtml(founder)}</div>
+                  </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <p class="text-sm text-day-muted dark:text-slate-300 leading-relaxed">${escapeHtml(info.short)}</p>
+                  <div class="flex items-center justify-between pt-4 border-t border-day-border dark:border-white/10">
+                    <span class="text-xs font-black text-caramel-dark dark:text-caramel-light group-hover:underline">${dict.exploreTechnique} ↗</span>
+                    <span class="w-8 h-8 rounded-full bg-day-bg dark:bg-marine-900 group-hover:bg-caramel group-hover:text-white flex items-center justify-center text-xs font-black transition">+</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    window.openTherapyModal = function (id) {
+      const t = THERAPY_TECHNIQUES.find((x) => x.id === id);
+      if (!t) return;
+      const info = t.i18n[currentLang] || t.i18n.ar;
+      const founder = t.founder[currentLang] || t.founder.ar;
+
+      const img = document.getElementById("therapy-modal-img");
+      img.classList.remove("pop-image");
+      void img.offsetWidth; // trigger fresh pop-spring animation
+      img.src = t.image;
+      img.classList.add("pop-image");
+
+      document.getElementById("therapy-modal-code").textContent = t.code;
+      document.getElementById("therapy-modal-title").textContent = info.title;
+      document.getElementById("therapy-modal-desc").textContent = info.desc;
+      document.getElementById("therapy-modal-how").textContent = info.how;
+      document.getElementById("therapy-modal-uses").textContent = info.uses;
+      document.getElementById("therapy-modal-founder").textContent = founder;
+
+      openModal("therapy-modal");
+    };
+
+    // ==================== 10. MAIN VIEWS ROUTER ====================
     function renderCurrentView() {
       const container = document.getElementById("section-content");
       const allPosts = getAllPosts();
@@ -1173,12 +1967,32 @@
 
       if (activeSection === "home") {
         renderHomeView(container, allPosts);
+        bindSchoolDeckSwipe();
+      } else if (activeSection === "schools") {
+        container.innerHTML = `
+          <div class="reveal-item text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">SAM PSYCHOLOGY</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-day-ink dark:text-white mt-1 mb-2">${dict.schoolsTitle}</h1>
+            <p class="text-sm sm:text-base text-day-muted dark:text-slate-400">${dict.schoolsSubtitle}</p>
+          </div>
+          <div id="schools-deck-wrapper" class="reveal-item">${renderSchoolsDeckMarkup()}</div>
+        `;
+        bindSchoolDeckSwipe();
+      } else if (activeSection === "therapies") {
+        container.innerHTML = `
+          <div class="reveal-item text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">EVIDENCE-BASED THERAPIES</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-day-ink dark:text-white mt-1 mb-2">${dict.therapyTitle}</h1>
+            <p class="text-sm sm:text-base text-day-muted dark:text-slate-400">${dict.therapySubtitle}</p>
+          </div>
+          ${renderTherapiesGridMarkup()}
+        `;
       } else {
         const filtered = allPosts.filter((p) => p.sectionId === activeSection);
         container.innerHTML = `
-          <div class="reveal-item mb-8 border-b border-white/10 pb-5">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-light">Sam psychology</span>
-            <h1 class="text-3xl sm:text-4xl font-black text-white mt-1">${getSectionLabel(activeSection)}</h1>
+          <div class="reveal-item mb-8 border-b border-day-border dark:border-white/10 pb-5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">Sam psychology</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-day-ink dark:text-white mt-1">${getSectionLabel(activeSection)}</h1>
           </div>
           ${renderPostGrid(filtered)}
         `;
@@ -1188,33 +2002,30 @@
 
     function renderHomeView(container, allPosts) {
       const dict = I18N[currentLang];
-      const featuredTwo = allPosts.slice(0, 2);
-
       container.innerHTML = `
-        <!-- 1. CINEMATIC HERO (VIDEO FRAME 00:00 STYLE) -->
-        <section class="reveal-item rounded-[2.2rem] bg-marine-950 border border-white/10 p-7 sm:p-12 md:p-16 mb-14 shadow-2xl relative overflow-hidden group">
+        <!-- 1. HERO SECTION (SOFT LIGHT BLUE IN DAY / DEEP MARINE IN NIGHT) -->
+        <section class="reveal-item rounded-[2.2rem] bg-gradient-to-br from-white via-[#F3F8FD] to-[#E3EFFA] dark:from-marine-950 dark:via-marine-900 dark:to-marine-800 border border-day-border dark:border-white/10 p-7 sm:p-12 md:p-16 mb-14 shadow-xl relative overflow-hidden group">
           <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80"
                alt="" aria-hidden="true"
-               class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-1000 pointer-events-none" />
-          <div class="absolute inset-0 bg-gradient-to-t from-marine-950 via-marine-900/80 to-marine-950/60 pointer-events-none"></div>
+               class="absolute inset-0 w-full h-full object-cover opacity-[0.07] dark:opacity-20 group-hover:scale-105 transition-transform duration-1000 pointer-events-none" />
 
           <div class="relative z-10 max-w-4xl">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-caramel/15 border border-caramel/30 text-caramel-light text-xs font-extrabold mb-6">
-              <span class="w-2 h-2 rounded-full bg-caramel-light"></span>
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-caramel-soft dark:bg-caramel/15 border border-caramel/30 text-caramel-dark dark:text-caramel-light text-xs font-extrabold mb-6">
+              <span class="w-2 h-2 rounded-full bg-caramel"></span>
               <span>${dict.roleBadge}</span>
             </span>
 
-            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.15] text-white mb-5">
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.18] text-day-ink dark:text-white mb-5">
               ${dict.heroHeadline}
             </h1>
-            <p class="text-base sm:text-xl text-slate-300 leading-relaxed mb-9 max-w-2xl">${dict.heroIntro}</p>
+            <p class="text-base sm:text-xl text-day-muted dark:text-slate-300 leading-relaxed mb-9 max-w-2xl">${dict.heroIntro}</p>
 
             <div class="flex flex-wrap items-center gap-4">
-              <button onclick="switchSection('research')" class="px-8 py-4 rounded-full bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-sm transition-all hover:-translate-y-0.5 shadow-xl shadow-caramel/20">
+              <button onclick="switchSection('schools')" class="px-8 py-4 rounded-full bg-caramel hover:bg-caramel-dark text-white font-black text-sm transition-all hover:-translate-y-0.5 shadow-lg shadow-caramel/25">
                 ${dict.browseResearch}
               </button>
               <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-session hover:bg-session-hover text-white font-black text-sm transition-all hover:-translate-y-0.5 shadow-xl shadow-red-900/40">
+                 class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-session hover:bg-session-hover text-white font-black text-sm transition-all hover:-translate-y-0.5 shadow-xl shadow-red-600/30">
                 <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
                 <span>${dict.bookFloating}</span>
               </a>
@@ -1222,93 +2033,115 @@
           </div>
         </section>
 
-        <!-- 2. LARGE SOCIAL MEDIA LOGOS + TOTAL FOLLOWERS -->
+        <!-- 2. INTERACTIVE SCHOOLS DECK PREVIEW ON HOME -->
+        <section class="reveal-item mb-16">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">INTERACTIVE DECK</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white mt-1 mb-2">${dict.schoolsTitle}</h2>
+            <p class="text-sm text-day-muted dark:text-slate-400">${dict.schoolsSubtitle}</p>
+          </div>
+          <div id="schools-deck-wrapper">${renderSchoolsDeckMarkup()}</div>
+        </section>
+
+        <!-- 3. THERAPY TECHNIQUES PREVIEW (CBT, DBT, EMDR, ACT) -->
         <section class="reveal-item mb-16">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-light">COMMUNITY</span>
-              <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">${dict.socialTitle}</h2>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">CBT · DBT · EMDR · ACT</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white mt-1">${dict.therapyTitle}</h2>
             </div>
-            <div class="px-5 py-2.5 rounded-2xl bg-marine-800 border border-caramel/30 flex items-center gap-3">
-              <span class="text-xs font-bold text-slate-400">${dict.totalFollowersLabel}:</span>
-              <span class="text-2xl font-black text-caramel-light">+647K</span>
+            <button onclick="switchSection('therapies')" class="text-xs font-black text-caramel-dark dark:text-caramel-light hover:underline">${dict.exploreTechnique} →</button>
+          </div>
+          ${renderTherapiesGridMarkup()}
+        </section>
+
+        <!-- 4. LARGE SOCIAL MEDIA LOGOS + TOTAL FOLLOWERS -->
+        <section class="reveal-item mb-16">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">COMMUNITY</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white mt-1">${dict.socialTitle}</h2>
+            </div>
+            <div class="px-5 py-2.5 rounded-2xl bg-white dark:bg-marine-800 border border-day-border dark:border-caramel/30 flex items-center gap-3 shadow-sm">
+              <span class="text-xs font-bold text-day-muted dark:text-slate-400">${dict.totalFollowersLabel}:</span>
+              <span class="text-2xl font-black text-caramel-dark dark:text-caramel-light">+647K</span>
             </div>
           </div>
 
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <a href="https://www.instagram.com/sam_raouff?knvt=MTQ4cnFkaW15cmxuag%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer"
-               class="group p-6 rounded-3xl bg-marine-800 border border-white/10 hover:border-caramel hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-lg">
-              <div class="w-16 h-16 rounded-2xl bg-marine-900 flex items-center justify-center text-caramel-light group-hover:scale-110 transition-transform">
+               class="group p-6 rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 hover:border-caramel hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-sm hover:shadow-xl">
+              <div class="w-16 h-16 rounded-2xl bg-day-bg dark:bg-marine-900 flex items-center justify-center text-caramel group-hover:scale-110 transition-transform">
                 <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
               </div>
               <div>
-                <div class="text-base font-black text-white">Instagram</div>
-                <div class="text-xs text-slate-400">@sam_raouff · 239K+</div>
+                <div class="text-base font-black text-day-ink dark:text-white">Instagram</div>
+                <div class="text-xs text-day-muted dark:text-slate-400">@sam_raouff · 239K+</div>
               </div>
             </a>
 
             <a href="https://www.tiktok.com/@sam_raouf?_r=1&_t=ZS-9C5ORCCOWt2" target="_blank" rel="noopener noreferrer"
-               class="group p-6 rounded-3xl bg-marine-800 border border-white/10 hover:border-caramel hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-lg">
-              <div class="w-16 h-16 rounded-2xl bg-marine-900 flex items-center justify-center text-caramel-light group-hover:scale-110 transition-transform">
+               class="group p-6 rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 hover:border-caramel hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-sm hover:shadow-xl">
+              <div class="w-16 h-16 rounded-2xl bg-day-bg dark:bg-marine-900 flex items-center justify-center text-caramel group-hover:scale-110 transition-transform">
                 <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
               </div>
               <div>
-                <div class="text-base font-black text-white">TikTok</div>
-                <div class="text-xs text-slate-400">@sam_raouf · 408K+</div>
+                <div class="text-base font-black text-day-ink dark:text-white">TikTok</div>
+                <div class="text-xs text-day-muted dark:text-slate-400">@sam_raouf · 408K+</div>
               </div>
             </a>
 
             <a href="https://www.facebook.com/share/1BHMzTGP7n/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
-               class="group p-6 rounded-3xl bg-marine-800 border border-white/10 hover:border-caramel hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-lg">
-              <div class="w-16 h-16 rounded-2xl bg-marine-900 flex items-center justify-center text-caramel-light group-hover:scale-110 transition-transform">
+               class="group p-6 rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 hover:border-caramel hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-sm hover:shadow-xl">
+              <div class="w-16 h-16 rounded-2xl bg-day-bg dark:bg-marine-900 flex items-center justify-center text-caramel group-hover:scale-110 transition-transform">
                 <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
               </div>
               <div>
-                <div class="text-base font-black text-white">Facebook</div>
-                <div class="text-xs text-slate-400">Sam psychology</div>
+                <div class="text-base font-black text-day-ink dark:text-white">Facebook</div>
+                <div class="text-xs text-day-muted dark:text-slate-400">Sam psychology</div>
               </div>
             </a>
 
             <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
-               class="group p-6 rounded-3xl bg-marine-800 border border-session/40 hover:border-session hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-lg">
-              <div class="w-16 h-16 rounded-2xl bg-session/15 flex items-center justify-center text-session-bright group-hover:scale-110 transition-transform">
+               class="group p-6 rounded-3xl bg-white dark:bg-marine-800 border border-session/35 hover:border-session hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-sm hover:shadow-xl">
+              <div class="w-16 h-16 rounded-2xl bg-session/10 flex items-center justify-center text-session group-hover:scale-110 transition-transform">
                 <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.765.461 3.488 1.337 5.006L2 22l5.107-1.339a9.974 9.974 0 004.924 1.298h.004c5.524 0 10.02-4.496 10.02-10.02C22.055 6.495 17.556 2 12.031 2z"/></svg>
               </div>
               <div>
-                <div class="text-base font-black text-white">WhatsApp</div>
-                <div class="text-xs text-red-300 font-bold">${dict.bookNavBtn}</div>
+                <div class="text-base font-black text-day-ink dark:text-white">WhatsApp</div>
+                <div class="text-xs text-session font-bold">${dict.bookNavBtn}</div>
               </div>
             </a>
           </div>
         </section>
 
-        <!-- 3. ASYMMETRIC EDITORIAL SECTION + STATS (VIDEO FRAMES 00:03 & 00:06 STYLE) -->
-        <section class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16 p-7 sm:p-10 rounded-[2rem] bg-marine-800/60 border border-white/10">
-          <div class="lg:col-span-7 space-y-4">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-light">SAM PSYCHOLOGY</span>
-            <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">${dict.aboutPlatformTitle}</h2>
-            <p class="text-slate-300 text-base leading-relaxed">${dict.aboutPlatformText}</p>
+        <!-- 5. ABOUT & LIVE STATS -->
+        <section class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16 p-7 sm:p-10 rounded-[2rem] bg-white dark:bg-marine-800/60 border border-day-border dark:border-white/10 shadow-sm">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">SAM PSYCHOLOGY</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white leading-tight">${dict.aboutPlatformTitle}</h2>
+            <p class="text-day-muted dark:text-slate-300 text-sm sm:text-base leading-relaxed">${dict.aboutPlatformText}</p>
           </div>
-          <div class="lg:col-span-5 grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-s border-white/10 pt-6 lg:pt-0 lg:ps-8 text-center">
+          <div class="lg:col-span-5 grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-s border-day-border dark:border-white/10 pt-6 lg:pt-0 lg:ps-8 text-center">
             <div>
-              <div class="text-3xl sm:text-4xl font-black text-caramel-light">647K+</div>
-              <div class="text-[11px] text-slate-400 font-bold mt-1">${dict.totalFollowersLabel}</div>
+              <div class="text-2xl sm:text-3xl font-black text-caramel-dark dark:text-caramel-light">647K+</div>
+              <div class="text-[11px] text-day-muted dark:text-slate-400 font-bold mt-1">${dict.totalFollowersLabel}</div>
             </div>
             <div>
-              <div class="text-3xl sm:text-4xl font-black text-white">${allPosts.length}+</div>
-              <div class="text-[11px] text-slate-400 font-bold mt-1">${dict.researchCountLabel}</div>
+              <div class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white">${allPosts.length}+</div>
+              <div class="text-[11px] text-day-muted dark:text-slate-400 font-bold mt-1">${dict.researchCountLabel}</div>
             </div>
             <div>
-              <div id="hero-live-visitors" class="text-3xl sm:text-4xl font-black text-emerald-400 tabular-nums">${liveVisitors || "..."}</div>
-              <div class="text-[11px] text-slate-400 font-bold mt-1">LIVE</div>
+              <div id="hero-live-visitors" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 tabular-nums">${liveVisitors || "..."}</div>
+              <div class="text-[11px] text-day-muted dark:text-slate-400 font-bold mt-1">LIVE</div>
             </div>
           </div>
         </section>
 
-        <!-- 4. LATEST PUBLICATIONS -->
+        <!-- 6. LATEST PUBLICATIONS -->
         <section>
           <div class="reveal-item flex items-center justify-between mb-6">
-            <h2 class="text-2xl sm:text-3xl font-black text-white">${dict.latestPreviewTitle}</h2>
+            <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white">${dict.latestPreviewTitle}</h2>
           </div>
           ${renderPostGrid(allPosts.slice(0, 6))}
         </section>
@@ -1319,28 +2152,28 @@
       const dict = I18N[currentLang];
       const verified = isVerifiedAdmin();
       if (!posts.length) {
-        return `<div class="rounded-3xl bg-marine-800 border border-white/10 p-12 text-center text-slate-400 font-bold">${dict.emptySection}</div>`;
+        return `<div class="rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 p-12 text-center text-day-muted dark:text-slate-400 font-bold">${dict.emptySection}</div>`;
       }
       return `
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           ${posts.map((post) => `
-            <article onclick="openPreviewModal('${escapeHtml(post.id)}')" class="reveal-item cursor-pointer group rounded-3xl bg-marine-800 border border-white/10 p-6 shadow-lg hover:shadow-2xl hover:-translate-y-1.5 hover:border-caramel/50 transition-all flex flex-col justify-between">
+            <article onclick="openPreviewModal('${escapeHtml(post.id)}')" class="reveal-item cursor-pointer group rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 p-6 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 hover:border-caramel/60 transition-all flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="px-3 py-1 rounded-full bg-caramel/15 text-caramel-light text-[11px] font-extrabold">
+                  <span class="px-3 py-1 rounded-full bg-caramel-soft dark:bg-caramel/15 text-caramel-dark dark:text-caramel-light text-[11px] font-extrabold">
                     ${post.fileUrl ? dict.attachedFileBadge : getSectionLabel(post.sectionId)}
                   </span>
-                  <span class="text-[11px] text-slate-400 font-bold">${escapeHtml(getPostText(post, "readTime"))}</span>
+                  <span class="text-[11px] text-day-muted dark:text-slate-400 font-bold">${escapeHtml(getPostText(post, "readTime"))}</span>
                 </div>
-                <h3 class="text-lg font-extrabold text-white leading-snug mb-2.5 group-hover:text-caramel-light transition-colors">${escapeHtml(getPostText(post, "title"))}</h3>
-                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHtml(getPostText(post, "summary"))}</p>
+                <h3 class="text-lg font-extrabold text-day-ink dark:text-white leading-snug mb-2.5 group-hover:text-caramel dark:group-hover:text-caramel-light transition-colors">${escapeHtml(getPostText(post, "title"))}</h3>
+                <p class="text-xs sm:text-sm text-day-muted dark:text-slate-400 leading-relaxed">${escapeHtml(getPostText(post, "summary"))}</p>
               </div>
-              <div class="flex items-center justify-between pt-4 mt-5 border-t border-white/10">
-                <span class="text-xs font-extrabold text-caramel-light">${dict.readFull} →</span>
+              <div class="flex items-center justify-between pt-4 mt-5 border-t border-day-border dark:border-white/10">
+                <span class="text-xs font-extrabold text-caramel-dark dark:text-caramel-light">${dict.readFull} →</span>
                 ${verified ? `
                   <div class="flex gap-1.5">
-                    <button onclick="event.stopPropagation(); startEditPost('${escapeHtml(post.id)}')" class="px-2.5 py-1 rounded-lg bg-caramel/20 text-caramel-light text-xs font-bold hover:bg-caramel hover:text-marine-950 transition">${dict.editBtn}</button>
-                    <button onclick="event.stopPropagation(); deletePost('${escapeHtml(post.id)}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 text-xs font-bold hover:bg-red-600 hover:text-white transition">${dict.deleteBtn}</button>
+                    <button onclick="event.stopPropagation(); startEditPost('${escapeHtml(post.id)}')" class="px-2.5 py-1 rounded-lg bg-caramel/20 text-caramel-dark dark:text-caramel-light text-xs font-bold hover:bg-caramel hover:text-white transition">${dict.editBtn}</button>
+                    <button onclick="event.stopPropagation(); deletePost('${escapeHtml(post.id)}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 text-xs font-bold hover:bg-red-600 hover:text-white transition">${dict.deleteBtn}</button>
                   </div>
                 ` : ""}
               </div>
@@ -1364,13 +2197,13 @@
       if (post.fileUrl && isSafeUrl(post.fileUrl)) {
         const resolvedUrl = post.fileUrl.startsWith("data:") ? base64ToBlobUrl(post.fileUrl) : post.fileUrl;
         fileCardHtml = `
-          <div class="my-6 p-5 rounded-2xl bg-marine-900 border border-caramel/30 flex flex-wrap items-center justify-between gap-4">
+          <div class="my-6 p-5 rounded-2xl bg-day-bg dark:bg-marine-900 border border-caramel/30 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-              <span class="w-11 h-11 rounded-xl bg-caramel/20 text-caramel-light flex items-center justify-center text-xl">📄</span>
-              <div class="font-extrabold text-sm text-white">${escapeHtml(post.fileName || title)}</div>
+              <span class="w-11 h-11 rounded-xl bg-caramel/20 text-caramel-dark dark:text-caramel-light flex items-center justify-center text-xl">📄</span>
+              <div class="font-extrabold text-sm text-day-ink dark:text-white">${escapeHtml(post.fileName || title)}</div>
             </div>
             <a href="${resolvedUrl}" download="${escapeHtml(post.fileName || 'document.pdf')}" target="_blank" rel="noopener noreferrer"
-               class="px-5 py-2.5 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 text-xs sm:text-sm font-black transition">
+               class="px-5 py-2.5 rounded-xl bg-caramel hover:bg-caramel-dark text-white text-xs sm:text-sm font-black transition">
               ${dict.downloadFileBtn}
             </a>
           </div>
@@ -1385,30 +2218,30 @@
       container.innerHTML = `
         <article class="reveal-item max-w-4xl mx-auto">
           <div class="mb-6 flex items-center justify-between gap-4">
-            <button onclick="exitFullArticle()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-marine-800 border border-white/10 hover:bg-caramel hover:text-marine-950 text-xs sm:text-sm font-extrabold transition">
+            <button onclick="exitFullArticle()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 hover:bg-caramel hover:text-white text-xs sm:text-sm font-extrabold transition shadow-sm">
               <span>${currentLang === "ar" ? "→" : "←"}</span>
               <span>${dict.backToSection}</span>
             </button>
-            <span class="px-3.5 py-1 rounded-full bg-caramel/15 text-caramel-light text-xs font-extrabold">
+            <span class="px-3.5 py-1 rounded-full bg-caramel-soft dark:bg-caramel/15 text-caramel-dark dark:text-caramel-light text-xs font-extrabold">
               ${getSectionLabel(post.sectionId)} · ${escapeHtml(readTime)}
             </span>
           </div>
 
-          <div class="rounded-[2rem] bg-marine-800 border border-white/10 overflow-hidden shadow-2xl">
-            <div class="p-7 sm:p-12 border-b border-white/10 bg-marine-950/60">
-              <h1 class="text-2xl sm:text-4xl font-black text-white leading-snug mb-4">${escapeHtml(title)}</h1>
-              <p class="text-base sm:text-lg text-slate-300 leading-relaxed">${escapeHtml(summary)}</p>
+          <div class="rounded-[2rem] bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 overflow-hidden shadow-xl">
+            <div class="p-7 sm:p-12 border-b border-day-border dark:border-white/10 bg-day-surface dark:bg-marine-950/60">
+              <h1 class="text-2xl sm:text-4xl font-black text-day-ink dark:text-white leading-snug mb-4">${escapeHtml(title)}</h1>
+              <p class="text-base sm:text-lg text-day-muted dark:text-slate-300 leading-relaxed">${escapeHtml(summary)}</p>
             </div>
             <div class="p-7 sm:p-12">
               ${fileCardHtml}
-              <div class="reader-prose">${bodyHtml}</div>
+              <div class="reader-prose text-day-ink/90 dark:text-slate-200">${bodyHtml}</div>
             </div>
           </div>
         </article>
       `;
     }
 
-    // ==================== 6. PREVIEW & FULL ARTICLE MODALS ====================
+    // ==================== 11. PREVIEW & FULL ARTICLE MODALS ====================
     window.openPreviewModal = function (postId) {
       const post = getAllPosts().find((p) => p.id === postId);
       if (!post) return;
@@ -1436,7 +2269,7 @@
       document.getElementById("preview-open-full-btn").onclick = () => {
         closeModal("preview-modal");
         activeArticleId = post.id;
-        renderNav();
+        renderSectionsBar();
         renderCurrentView();
         scrollToTopSmooth();
       };
@@ -1446,7 +2279,7 @@
     window.exitFullArticle = function () {
       activeArticleId = null;
       document.getElementById("reading-progress").classList.add("hidden");
-      renderNav();
+      renderSectionsBar();
       renderCurrentView();
       scrollToTopSmooth();
     };
@@ -1467,7 +2300,7 @@
       document.body.style.overflow = "";
     };
 
-    // ==================== 7. FIREBASE AUTH ADMIN STUDIO ====================
+    // ==================== 12. FIREBASE AUTH ADMIN STUDIO ====================
     window.handleLogoClick = function () {
       logoClickCount++;
       clearTimeout(logoClickTimer);
@@ -1502,7 +2335,7 @@
         closeModal("admin-login-modal");
         openAdminDashboard();
         showToast("تم الدخول بحساب Google الإداري!");
-      } catch (e) {
+      } catch {
         err.textContent = "تعذر تسجيل الدخول عبر Google.";
         err.classList.remove("hidden");
       }
@@ -1555,6 +2388,7 @@
 
     function populateSectionSelect() {
       document.getElementById("pub-section").innerHTML = getAllSections()
+        .filter((s) => s.id !== "schools" && s.id !== "therapies")
         .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s[currentLang] || s.ar)}</option>`)
         .join("");
     }
@@ -1708,7 +2542,7 @@
       showToast("تم الحذف بنجاح");
     };
 
-    // ==================== 8. BACKUP & RESTORE SYSTEM ====================
+    // ==================== 13. BACKUP & RESTORE ====================
     window.exportBackupJSON = function () {
       const data = { exportedAt: new Date().toISOString(), posts: cloudPosts, sections: cloudSections };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -1740,7 +2574,7 @@
       }
     };
 
-    // ==================== 9. CONTACT MODAL WITH CAPTCHA & RATE LIMIT ====================
+    // ==================== 14. CONTACT MODAL WITH CAPTCHA ====================
     window.openContactModal = function () {
       const a = Math.floor(Math.random() * 8) + 2;
       const b = Math.floor(Math.random() * 8) + 2;
@@ -1755,12 +2589,12 @@
       e.preventDefault();
       const statusBox = document.getElementById("contact-status");
       if (contactSubmissions >= 3) {
-        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-red-500/20 text-red-300";
+        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-red-500/20 text-red-500";
         statusBox.textContent = "تم تجاوز الحد المسموح للرسائل في هذه الجلسة.";
         return;
       }
       if (parseInt(document.getElementById("captcha-answer").value, 10) !== captchaExpected) {
-        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-red-500/20 text-red-300";
+        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-red-500/20 text-red-500";
         statusBox.textContent = "إجابة التحقق البشري (CAPTCHA) غير صحيحة.";
         return;
       }
@@ -1781,18 +2615,19 @@
         });
         if (!res.ok) throw new Error();
         contactSubmissions++;
-        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300";
+        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300";
         statusBox.textContent = I18N[currentLang].contactSuccess;
         document.getElementById("contact-form").reset();
       } catch {
-        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300";
+        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300";
         statusBox.textContent = I18N[currentLang].contactError;
       } finally {
         btn.disabled = false;
       }
     };
 
-    // ==================== 10. INIT ====================
+    // ==================== 15. INIT ====================
+    document.documentElement.classList.toggle("dark", isDarkMode);
     setLanguage(currentLang);
     initFirestore();
   </script>
