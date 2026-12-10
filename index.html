@@ -61,7 +61,7 @@
     html, body {
       font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
       transition: background-color 0.35s ease, color 0.35s ease;
-      overflow-x: hidden;
+      overflow-x: clip;
       scroll-behavior: auto;
     }
 
@@ -363,6 +363,34 @@
           <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
         </svg>
         <button id="search-clear" onclick="clearSearch()" class="hidden absolute top-1/2 -translate-y-1/2 end-3 text-xs font-bold text-slate-400 hover:text-caramel">✕</button>
+      </div>
+    </div>
+
+    
+    <!-- ==================== LIVE ON-PAGE ADMIN STUDIO BAR (VISIBLE WHEN LOGGED IN) ==================== -->
+    <div id="live-admin-workspace" class="hidden mb-8 rounded-[2rem] bg-marine-950 text-white border-2 border-caramel shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-marine-900 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-sm sm:text-base font-black text-caramel-light">وضع التحكم المباشر في الموقع مفعل</span>
+          <span class="text-xs text-slate-400">(تعديل، إضافة، حذف كل شيء مباشرة)</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openAdminDashboard()" class="px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 text-xs font-black transition">✍ محرّر النشر والرسائل والنسخ</button>
+          <button onclick="openSiteSettingsModal()" class="px-4 py-2 rounded-xl bg-marine-800 hover:bg-marine-700 border border-white/15 text-xs font-extrabold text-white transition">🎨 إعدادات الموقع والمتابعين</button>
+          <button onclick="terminateAllSessions()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-marine-950 border border-amber-500/30 text-xs font-extrabold transition">🔒 إنهاء الجلسات</button>
+          <button onclick="exitAdminMode()" class="px-3.5 py-2 rounded-xl bg-session hover:bg-session-hover text-white text-xs font-extrabold transition">خروج</button>
+        </div>
+      </div>
+
+      <!-- Quick Live Add Cards for EVERY section on the site -->
+      <div class="p-4 sm:p-5 bg-marine-950/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <button onclick="quickAddForSection('articles')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ مقال جديد</button>
+        <button onclick="quickAddForSection('research')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ بحث جديد</button>
+        <button onclick="quickAddForSection('books')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ كتاب / PDF</button>
+        <button onclick="quickAddForSection('schools')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ مدرسة علم نفس</button>
+        <button onclick="quickAddForSection('therapies')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ تقنية علاج</button>
+        <button onclick="quickAddForSection('fathers')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ عالم (آباء علم النفس)</button>
       </div>
     </div>
 
@@ -732,6 +760,40 @@
         </div>
       </div>
 
+    </div>
+  </div>
+
+  
+  <!-- ==================== SITE-WIDE LIVE SETTINGS MODAL (ADMIN) ==================== -->
+  <div id="site-settings-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('site-settings-modal')">
+    <div class="modal-panel bg-marine-900 text-white w-full max-w-xl max-h-[90vh] rounded-3xl shadow-2xl border border-caramel/30 flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-marine-950 border-b border-white/10 flex items-center justify-between">
+        <h3 class="text-lg font-black text-caramel-light">🎨 تعديل نصوص وإحصائيات الموقع بالكامل</h3>
+        <button onclick="closeModal('site-settings-modal')" class="w-8 h-8 rounded-lg bg-marine-800 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+      <form onsubmit="handleSaveSiteSettings(event)" class="p-6 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1">العنوان الرئيسي في الواجهة</label>
+          <input type="text" id="set-hero-headline" class="w-full px-4 py-2.5 rounded-xl bg-marine-800 border border-white/10 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1">النص التعريفي في الواجهة</label>
+          <textarea id="set-hero-intro" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-marine-800 border border-white/10 text-sm text-white"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">رقم إجمالي المتابعين المعروض</label>
+            <input type="text" id="set-followers-display" placeholder="1,000,000 (مليون)" class="w-full px-4 py-2.5 rounded-xl bg-marine-800 border border-white/10 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">رابط حجز الجلسات (واتساب)</label>
+            <input type="url" id="set-booking-url" class="w-full px-4 py-2.5 rounded-xl bg-marine-800 border border-white/10 text-sm text-white" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-sm transition">
+          حفظ تغييرات الموقع سحابياً
+        </button>
+      </form>
     </div>
   </div>
 
@@ -1547,6 +1609,9 @@
       currentUser = user;
       const verified = isVerifiedAdmin();
       document.getElementById("admin-studio-trigger").classList.toggle("hidden", !verified);
+      const liveBar = document.getElementById("live-admin-workspace");
+      if (liveBar) liveBar.classList.toggle("hidden", !verified);
+      renderCurrentView();
       if (verified) {
         if (!sessionLoginTime) {
           sessionLoginTime = Date.now();
@@ -1591,6 +1656,15 @@
       onSnapshot(doc(db, "config", "deletedSeeds"), (snap) => {
         if (snap.exists() && Array.isArray(snap.data().ids)) {
           deletedSeedIds = new Set(snap.data().ids);
+          renderCurrentView();
+        }
+      });
+
+      // Custom Site Settings (Hero, Followers, Booking Link)
+      onSnapshot(doc(db, "config", "siteSettings"), (snap) => {
+        if (snap.exists()) {
+          window.customSiteSettings = snap.data();
+          applyCustomSiteSettings();
           renderCurrentView();
         }
       });
@@ -1643,7 +1717,7 @@
           fileName: p.fileName || "",
           i18n: { ar: { title: p.title, summary: p.summary, concepts: [], fullHtml: formatPlainToHtml(p.content, p.sources) } }
         }));
-      return [...custom, ...SEED_SCHOOLS];
+      return [...custom, ...SEED_SCHOOLS.filter((s) => !deletedSeedIds.has(s.id))];
     }
     function getAllTherapies() {
       const custom = cloudPosts
@@ -1659,7 +1733,7 @@
           fileName: p.fileName || "",
           i18n: { ar: { title: p.title, short: p.summary, fullHtml: formatPlainToHtml(p.content, p.sources) } }
         }));
-      return [...custom, ...SEED_THERAPIES];
+      return [...custom, ...SEED_THERAPIES.filter((t) => !deletedSeedIds.has(t.id))];
     }
     function getAllFathers() {
       const custom = cloudPosts
@@ -1675,7 +1749,7 @@
           fileName: p.fileName || "",
           i18n: { ar: { title: p.title, role: "عالم نفس", summary: p.summary, fullHtml: formatPlainToHtml(p.content, p.sources) } }
         }));
-      return [...custom, ...SEED_FATHERS];
+      return [...custom, ...SEED_FATHERS.filter((f) => !deletedSeedIds.has(f.id))];
     }
 
     function formatPlainToHtml(text, sources) {
@@ -2167,6 +2241,7 @@
                 <div class="p-5 flex-1 flex flex-col justify-between gap-3">
                   <p class="text-xs sm:text-sm text-day-muted dark:text-slate-300 leading-relaxed">${escapeHtml(info.short)}</p>
                   <span class="text-xs font-black text-caramel-dark dark:text-caramel-light">${dict.exploreMore} ↗</span>
+                  ${renderAdminCardControls(t.id, cloudPosts.some(x => x.id === t.id) ? "startEditPost(\x27" + escapeHtml(t.id) + "\x27)" : "")}
                 </div>
               </article>
             `;
@@ -2194,6 +2269,7 @@
                   <p class="text-xs text-day-muted dark:text-slate-400 leading-relaxed">${escapeHtml(info.summary)}</p>
                 </div>
                 <span class="text-xs font-black text-caramel-dark dark:text-caramel-light">${dict.exploreMore} ↗</span>
+                ${renderAdminCardControls(f.id, cloudPosts.some(x => x.id === f.id) ? "startEditPost(\x27" + escapeHtml(f.id) + "\x27)" : "")}
               </article>
             `;
           }).join("")}
@@ -2213,8 +2289,8 @@
               <span class="w-2 h-2 rounded-full bg-caramel"></span>
               <span>${dict.roleBadge}</span>
             </span>
-            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.18] text-day-ink dark:text-white mb-5">${dict.heroHeadline}</h1>
-            <p class="text-base sm:text-xl text-day-muted dark:text-slate-300 leading-relaxed mb-9 max-w-2xl">${dict.heroIntro}</p>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.18] text-day-ink dark:text-white mb-5">${escapeHtml((window.customSiteSettings && window.customSiteSettings.heroHeadline) || dict.heroHeadline)}</h1>
+            <p class="text-base sm:text-xl text-day-muted dark:text-slate-300 leading-relaxed mb-9 max-w-2xl">${escapeHtml((window.customSiteSettings && window.customSiteSettings.heroIntro) || dict.heroIntro)}</p>
             <div class="flex flex-wrap items-center gap-4">
               <button onclick="switchSection('schools')" class="px-8 py-4 rounded-full bg-caramel hover:bg-caramel-dark text-white font-black text-sm transition-all hover:-translate-y-0.5 shadow-lg shadow-caramel/25">${dict.browseResearch}</button>
               <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
@@ -2269,7 +2345,7 @@
             </div>
             <div class="px-6 py-3 rounded-2xl bg-white dark:bg-marine-800 border-2 border-caramel/40 flex items-center gap-3 shadow-md">
               <span class="text-xs font-bold text-day-muted dark:text-slate-400">${dict.totalFollowersLabel}:</span>
-              <span class="text-2xl sm:text-3xl font-black text-caramel-dark dark:text-caramel-light" dir="ltr">1,000,000 <span class="text-lg">(مليون)</span></span>
+              <span class="text-2xl sm:text-3xl font-black text-caramel-dark dark:text-caramel-light" dir="ltr">${escapeHtml((window.customSiteSettings && window.customSiteSettings.followersDisplay) || "1,000,000 (مليون)")}</span>
             </div>
           </div>
 
@@ -2344,9 +2420,10 @@
                   <h3 class="text-lg font-extrabold text-day-ink dark:text-white leading-snug mb-2.5 group-hover:text-caramel dark:group-hover:text-caramel-light transition-colors">${escapeHtml(getPostText(post, "title"))}</h3>
                   <p class="text-xs sm:text-sm text-day-muted dark:text-slate-400 leading-relaxed">${escapeHtml(getPostText(post, "summary"))}</p>
                 </div>
-                <div class="pt-4 mt-5 border-t border-day-border dark:border-white/10">
+                <div class="pt-4 mt-5 border-t border-day-border dark:border-white/10 flex items-center justify-between">
                   <span class="text-xs font-extrabold text-caramel-dark dark:text-caramel-light">${dict.readFull} →</span>
                 </div>
+                ${renderAdminCardControls(post.id, cloudPosts.some(x => x.id === post.id) ? "startEditPost(\x27" + escapeHtml(post.id) + "\x27)" : "")}
               </div>
             </article>
           `).join("")}
@@ -2884,6 +2961,71 @@
         btn.disabled = false;
       }
     };
+
+    
+    window.customSiteSettings = {};
+
+    function applyCustomSiteSettings() {
+      const s = window.customSiteSettings || {};
+      if (s.bookingUrl && isSafeUrl(s.bookingUrl)) {
+        document.querySelectorAll('a[href*="wa.me/message/"]').forEach((a) => {
+          a.setAttribute("href", s.bookingUrl);
+        });
+      }
+    }
+
+    window.openSiteSettingsModal = function () {
+      if (!isVerifiedAdmin()) return;
+      const s = window.customSiteSettings || {};
+      const dict = I18N[currentLang];
+      document.getElementById("set-hero-headline").value = s.heroHeadline || dict.heroHeadline;
+      document.getElementById("set-hero-intro").value = s.heroIntro || dict.heroIntro;
+      document.getElementById("set-followers-display").value = s.followersDisplay || "1,000,000 (مليون)";
+      document.getElementById("set-booking-url").value = s.bookingUrl || "https://wa.me/message/SE2VQXNQF63DC1";
+      openModal("site-settings-modal");
+    };
+
+    window.handleSaveSiteSettings = async function (e) {
+      e.preventDefault();
+      if (!isVerifiedAdmin()) return;
+      await setDoc(doc(db, "config", "siteSettings"), {
+        heroHeadline: document.getElementById("set-hero-headline").value.trim(),
+        heroIntro: document.getElementById("set-hero-intro").value.trim(),
+        followersDisplay: document.getElementById("set-followers-display").value.trim() || "1,000,000 (مليون)",
+        bookingUrl: document.getElementById("set-booking-url").value.trim(),
+        updatedAt: Date.now()
+      }, { merge: true });
+      closeModal("site-settings-modal");
+      showToast("تم حفظ إعدادات الموقع بالكامل!");
+    };
+
+    window.quickAddForSection = function (secId) {
+      openAdminDashboard();
+      switchAdminTab("editor");
+      resetEditorForm();
+      document.getElementById("pub-section").value = secId;
+    };
+
+    window.deleteAnyItem = async function (type, id) {
+      if (!isVerifiedAdmin()) return;
+      if (!confirm("هل تريد حذف هذا العنصر من الموقع؟")) return;
+      if (cloudPosts.some((p) => p.id === id)) {
+        await setDoc(doc(db, "posts", id), { deleted: true, deletedAt: Date.now() }, { merge: true });
+      } else {
+        await setDoc(doc(db, "config", "deletedSeeds"), { ids: arrayUnion(id) }, { merge: true });
+      }
+      showToast("تم الحذف بنجاح (يمكنك استعادته من سلة المحذوفات).");
+    };
+
+    function renderAdminCardControls(id, editFnStr) {
+      if (!isVerifiedAdmin()) return "";
+      return `
+        <div onclick="event.stopPropagation();" class="mt-3 pt-3 border-t border-day-border dark:border-white/10 flex items-center justify-end gap-2">
+          ${editFnStr ? `<button type="button" onclick="${editFnStr}" class="px-3 py-1 rounded-lg bg-caramel/20 hover:bg-caramel text-caramel-dark dark:text-caramel-light hover:text-marine-950 text-xs font-black transition">✏ تعديل</button>` : ""}
+          <button type="button" onclick="deleteAnyItem('item', '${escapeHtml(id)}')" class="px-3 py-1 rounded-lg bg-red-600/15 hover:bg-red-600 text-red-600 dark:text-red-400 hover:text-white text-xs font-black transition">🗑 حذف</button>
+        </div>
+      `;
+    }
 
     // ==================== 16. INIT ====================
     document.documentElement.classList.toggle("dark", isDarkMode);
