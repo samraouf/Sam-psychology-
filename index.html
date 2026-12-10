@@ -11,8 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Lenis Ultra-Smooth Scroll -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -58,11 +56,27 @@
   </script>
 
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     html, body {
       font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
       transition: background-color 0.35s ease, color 0.35s ease;
-      overflow-x: clip;
-      scroll-behavior: auto;
+      overflow-x: hidden;
+      max-width: 100vw;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    /* Prevent iOS Safari auto-zoom & cursor lock on all form fields */
+    input, textarea, select {
+      font-size: 16px !important;
+      max-width: 100%;
+      touch-action: manipulation;
+    }
+    textarea {
+      -webkit-user-select: text;
+      user-select: text;
+      touch-action: pan-y;
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -72,7 +86,7 @@
     .brand-morph-stage {
       position: relative;
       height: 52px;
-      min-width: 240px;
+      min-width: 0; max-width: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -357,7 +371,186 @@
     </button>
   </div>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
+  <!-- ==================== FULL-PAGE ADMIN STUDIO (NATIVE BROWSER SCROLL, ZERO LOCKS) ==================== -->
+  <section id="admin-dashboard-workspace" class="hidden w-full max-w-4xl mx-auto px-3 sm:px-6 pt-4 pb-24">
+    <div class="rounded-3xl bg-marine-950 text-white border-2 border-caramel shadow-2xl">
+      <!-- Top Workspace Bar -->
+      <div class="p-4 sm:p-6 bg-marine-900 border-b border-white/10 rounded-t-3xl space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+            <h2 class="text-base sm:text-xl font-black text-white truncate">لوحة التحكم الكاملة <span class="text-xs font-bold text-caramel-light">(v8)</span></h2>
+          </div>
+          <button type="button" onclick="closeAdminWorkspace()" class="px-3.5 py-2 rounded-xl bg-marine-800 hover:bg-marine-700 border border-white/20 text-xs font-extrabold text-white shrink-0">← العودة للموقع</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="triggerFormPublish()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-marine-950 text-xs sm:text-sm font-black transition shadow">🚀 نشر الآن</button>
+          <button type="button" onclick="openSiteSettingsModal()" class="px-3.5 py-2.5 rounded-xl bg-marine-800 hover:bg-marine-700 border border-white/15 text-xs font-extrabold text-white transition">🎨 إعدادات الموقع</button>
+          <button type="button" onclick="terminateAllSessions()" class="px-3 py-2.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-extrabold transition">🔒 إنهاء الجلسات</button>
+          <button type="button" onclick="exitAdminMode()" class="px-3 py-2.5 rounded-xl bg-session text-white text-xs font-extrabold transition">خروج</button>
+        </div>
+      </div>
+
+      <!-- Workspace Tabs (Wrap cleanly on mobile so nothing is cut off) -->
+      <div class="p-3 sm:px-6 bg-marine-950 border-b border-white/10 flex flex-wrap gap-2">
+        <button type="button" onclick="switchAdminTab('editor')" id="tab-btn-editor" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-caramel text-marine-950">✍ نشر وتعديل</button>
+        <button type="button" onclick="switchAdminTab('manage')" id="tab-btn-manage" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300">📚 المنشورات والمسودات</button>
+        <button type="button" onclick="switchAdminTab('inbox')" id="tab-btn-inbox" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300">📥 الرسائل (<span id="inbox-count-tab">0</span>)</button>
+        <button type="button" onclick="switchAdminTab('trash')" id="tab-btn-trash" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300">🗑 المحذوفات</button>
+        <button type="button" onclick="switchAdminTab('sections')" id="tab-btn-sections" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300">🗂 الأقسام والنسخ</button>
+      </div>
+
+      <!-- Workspace Body -->
+      <div class="p-4 sm:p-6 space-y-6">
+
+        <!-- TAB 1: UNIFIED FULL EDITOR -->
+        <form id="studio-tab-editor" onsubmit="handlePublishOrUpdate(event, 'published')" class="space-y-5">
+          <input type="hidden" id="edit-post-id" value="" />
+          <div id="editing-banner" class="hidden p-3.5 rounded-2xl bg-caramel/20 border border-caramel/40 text-xs font-extrabold text-caramel-light flex flex-wrap items-center justify-between gap-2">
+            <span>أنت تعدّل منشوراً موجوداً الآن</span>
+            <button type="button" onclick="resetEditorForm()" class="underline">إلغاء التعديل (إنشاء جديد)</button>
+          </div>
+
+          <!-- Top Quick Publish Bar inside Form -->
+          <div class="p-3.5 rounded-2xl bg-marine-900 border border-caramel/40 flex flex-wrap gap-2">
+            <button type="submit" id="pub-submit-top-btn" class="flex-1 min-w-[140px] py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-sm transition shadow">🚀 نشر الآن للجميع</button>
+            <button type="button" onclick="handlePublishOrUpdate(event, 'draft')" class="px-4 py-3 rounded-xl bg-marine-800 border border-caramel/40 text-caramel-light font-extrabold text-xs">📝 حفظ كمسودة</button>
+            <button type="button" onclick="previewDraft()" class="px-4 py-3 rounded-xl bg-marine-800 border border-white/15 text-white font-bold text-xs">👁 معاينة</button>
+          </div>
+
+          <!-- 1. Section, Read time, Title -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="pub-section" class="block text-xs font-bold text-slate-300 mb-1.5">القسم المستهدف *</label>
+              <select id="pub-section" required class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white"></select>
+            </div>
+            <div>
+              <label for="pub-readtime" class="block text-xs font-bold text-slate-300 mb-1.5">مدة القراءة / السنة / الرمز</label>
+              <input type="text" id="pub-readtime" value="6 دقائق" placeholder="مثلاً: 1956 أو CBT أو 6 دقائق" class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white" />
+            </div>
+            <div>
+              <label for="pub-title" class="block text-xs font-bold text-slate-300 mb-1.5">العنوان الرئيسي *</label>
+              <input type="text" id="pub-title" required placeholder="اكتب العنوان هنا..." class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white" />
+            </div>
+          </div>
+
+          <!-- 2. YOUTUBE VIDEO BOX (PROMINENT & HIGH UP!) -->
+          <div class="p-4 rounded-2xl bg-red-950/35 border-2 border-red-500/50 space-y-2.5">
+            <label for="pub-youtube-url" class="flex items-center gap-2 text-sm font-black text-red-300">
+              <span>▶</span>
+              <span>إضافة فيديو من يوتيوب (YouTube)</span>
+            </label>
+            <input type="url" id="pub-youtube-url" oninput="updateYoutubeLivePreview(this.value)" placeholder="الصق رابط يوتيوب هنا: https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-3 rounded-xl bg-marine-900 border border-white/20 text-white" dir="ltr" />
+            <p class="text-xs text-slate-300">يدعم روابط YouTube العادية و YouTube Shorts ويُشغّل مباشرة داخل الموقع.</p>
+            <div id="yt-live-preview" class="hidden rounded-xl overflow-hidden aspect-video bg-black border border-white/15 mt-2"></div>
+          </div>
+
+          <!-- 3. FILE UPLOAD BOX (PDF / BOOK / DOCUMENT - PROMINENT & HIGH UP!) -->
+          <div class="p-4 rounded-2xl bg-marine-800 border-2 border-dashed border-caramel space-y-3">
+            <div class="text-sm font-black text-caramel-light">📎 رفع ملف (PDF / Word / كتاب)</div>
+            <label for="pub-file-input" class="block w-full py-3 px-4 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 text-center font-black text-sm cursor-pointer transition">
+              📂 اضغط هنا لاختيار ملف من الهاتف أو الحاسوب
+            </label>
+            <input type="file" id="pub-file-input" accept=".pdf,.doc,.docx,.txt" onchange="showSelectedFileName('pub-file-input', 'selected-file-label')" class="hidden" />
+            <div id="selected-file-label" class="text-xs font-bold text-emerald-300 hidden"></div>
+            <input type="url" id="pub-file-url" placeholder="أو الصق رابط ملف مباشر (Google Drive / PDF)..." class="w-full px-3.5 py-3 rounded-xl bg-marine-900 border border-white/20 text-white" dir="ltr" />
+          </div>
+
+          <!-- 4. SUMMARY & FULL ARTICLE -->
+          <div>
+            <label for="pub-summary" class="block text-xs font-bold text-slate-300 mb-1.5">الملخص التعريفي *</label>
+            <textarea id="pub-summary" rows="3" required placeholder="ملخص مختصر يظهر في البطاقة والنافذة المنبثقة..." class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white"></textarea>
+          </div>
+
+          <div>
+            <label for="pub-content" class="block text-xs font-bold text-slate-300 mb-1.5">الشرح / المقال الكامل المفصل *</label>
+            <textarea id="pub-content" rows="7" required placeholder="اكتب المقال أو الشرح الكامل هنا..." class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white leading-relaxed"></textarea>
+          </div>
+
+          <!-- 5. COVER IMAGE -->
+          <div class="p-4 rounded-2xl bg-marine-800 border border-white/15 space-y-2.5">
+            <div class="text-sm font-extrabold text-caramel-light">🖼 الصورة الرئيسية (غلاف المقال أو صورة العالم)</div>
+            <input type="url" id="pub-cover-url" placeholder="الصق رابط الصورة https://..." class="w-full px-3.5 py-3 rounded-xl bg-marine-900 border border-white/20 text-white" dir="ltr" />
+            <label for="pub-cover-file" class="inline-block px-4 py-2.5 rounded-xl bg-marine-900 border border-caramel/50 text-caramel-light text-xs font-black cursor-pointer">
+              📷 أو اختر صورة من الهاتف
+            </label>
+            <input type="file" id="pub-cover-file" accept="image/*" onchange="showSelectedFileName('pub-cover-file', 'selected-cover-label')" class="hidden" />
+            <div id="selected-cover-label" class="text-xs font-bold text-emerald-300 hidden"></div>
+          </div>
+
+          <!-- 6. SMALL INTERACTIVE PHOTOS / CONTRIBUTORS -->
+          <div class="p-4 rounded-2xl bg-marine-800 border border-white/15 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-caramel-light">👥 صور تفاعلية صغيرة / المساهمون</span>
+              <button type="button" onclick="addSmallPhotoRow()" class="px-3.5 py-2 rounded-lg bg-caramel text-marine-950 text-xs font-black">+ إضافة صورة صغيرة</button>
+            </div>
+            <div id="small-photos-container" class="space-y-2"></div>
+          </div>
+
+          <!-- 7. SOURCES -->
+          <div>
+            <label for="pub-sources" class="block text-xs font-bold text-slate-300 mb-1.5">المصادر والمراجع (اختياري)</label>
+            <textarea id="pub-sources" rows="3" placeholder="اكتب المراجع هنا..." class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white"></textarea>
+          </div>
+
+          <!-- Bottom Publish / Draft / Preview Buttons -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" id="pub-submit-btn" class="flex-1 min-w-[200px] py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-marine-950 font-black text-base transition shadow-xl">
+              🚀 نشر الآن للجميع
+            </button>
+            <button type="button" onclick="handlePublishOrUpdate(event, 'draft')" class="px-6 py-4 rounded-xl bg-marine-800 border border-caramel/40 text-caramel-light font-extrabold text-sm">
+              📝 حفظ كمسودة
+            </button>
+            <button type="button" onclick="previewDraft()" class="px-6 py-4 rounded-xl bg-marine-800 border border-white/15 text-white font-bold text-sm">
+              👁 معاينة
+            </button>
+          </div>
+        </form>
+
+        <!-- TAB 2: MANAGE POSTS & DRAFTS -->
+        <div id="studio-tab-manage" class="hidden space-y-4"></div>
+
+        <!-- TAB 3: PRIVATE ADMIN INBOX -->
+        <div id="studio-tab-inbox" class="hidden space-y-4"></div>
+
+        <!-- TAB 4: TRASH & RESTORE -->
+        <div id="studio-tab-trash" class="hidden space-y-4"></div>
+
+        <!-- TAB 5: SECTIONS & BACKUP -->
+        <div id="studio-tab-sections" class="hidden space-y-6">
+          <div class="p-4 rounded-2xl bg-marine-800 border border-white/10 space-y-4">
+            <h4 class="text-sm font-black text-caramel-light">إضافة قسم جديد في شريط الموقع</h4>
+            <form onsubmit="handleAddSectionSubmit(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input type="text" id="sec-ar" required placeholder="الاسم بالعربية" class="px-3.5 py-2.5 rounded-xl bg-marine-900 border border-white/15 text-white" />
+              <input type="text" id="sec-en" required placeholder="English Name" class="px-3.5 py-2.5 rounded-xl bg-marine-900 border border-white/15 text-white" />
+              <input type="text" id="sec-fr" required placeholder="Nom Français" class="px-3.5 py-2.5 rounded-xl bg-marine-900 border border-white/15 text-white" />
+              <button type="submit" class="py-2.5 rounded-xl bg-caramel text-marine-950 font-black text-sm">+ إضافة قسم</button>
+            </form>
+            <div id="studio-sections-list" class="space-y-2"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-marine-800 border border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="text-sm font-black text-white">النسخ الاحتياطي والاستعادة (Backup & Restore)</h4>
+              <p class="text-xs text-slate-400 mt-1">صدّر كل منشوراتك وأقسامك في ملف JSON واستعدها في أي وقت.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-xl bg-caramel text-marine-950 text-xs font-black">⬇ تصدير Backup JSON</button>
+              <label class="px-4 py-2.5 rounded-xl bg-marine-900 border border-white/15 text-xs font-bold cursor-pointer">
+                ⬆ استعادة من ملف
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN PUBLIC CONTENT ==================== -->
+  <div id="public-site-wrapper">
   <main class="max-w-7xl mx-auto px-4 pt-6 pb-16 min-h-[70vh]">
     <!-- Search Bar -->
     <div id="search-bar-wrap" class="max-w-xl mx-auto mb-8">
@@ -495,6 +688,7 @@
       </div>
     </div>
   </footer>
+  </div><!-- /#public-site-wrapper -->
 
   <!-- ==================== STAGE 1: INTERACTIVE SUMMARY POP-UP MODAL (SCHOOLS / THERAPIES / FATHERS / POSTS) ==================== -->
   <div id="preview-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('preview-modal')">
@@ -593,7 +787,7 @@
 
   <!-- ==================== ADMIN LOGIN MODAL (HIDDEN EMAIL - NO PREFILLED VALUE, NO SIGNUP) ==================== -->
   <div id="admin-login-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('admin-login-modal')">
-    <div class="modal-panel bg-white dark:bg-marine-800 w-full max-w-sm rounded-3xl shadow-2xl border border-day-border dark:border-white/15 p-6">
+    <div class="modal-panel bg-white dark:bg-marine-800 w-full max-w-[calc(100vw-2rem)] sm:max-w-sm rounded-3xl shadow-2xl border border-day-border dark:border-white/15 p-6">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-black text-day-ink dark:text-white" data-i18n="adminLoginTitle">دخول الإدارة الموثّق</h3>
         <button onclick="closeModal('admin-login-modal')" class="w-8 h-8 rounded-lg bg-day-bg dark:bg-marine-700 flex items-center justify-center text-xs font-bold">✕</button>
@@ -619,158 +813,6 @@
     </div>
   </div>
 
-  <!-- ==================== FULL-SCREEN ADMIN STUDIO WORKSPACE ==================== -->
-  <div id="admin-dashboard-modal" class="modal-backdrop fixed inset-0 z-50 bg-marine-950 text-white overflow-y-auto -webkit-overflow-scrolling-touch">
-    <div class="min-h-full flex flex-col">
-    <!-- Top Workspace Bar -->
-    <div class="px-4 sm:px-8 py-4 bg-marine-900 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
-      <div class="flex items-center gap-3">
-        <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
-        <h3 class="text-lg sm:text-xl font-black text-white">Sam Psychology — لوحة التحكم الكاملة</h3>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="terminateAllSessions()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-marine-950 border border-amber-500/30 text-xs font-extrabold transition">🔒 إنهاء كل الجلسات</button>
-        <button onclick="exitAdminMode()" class="px-3.5 py-2 rounded-xl bg-session hover:bg-session-hover text-white text-xs font-extrabold transition">خروج</button>
-        <button onclick="closeModal('admin-dashboard-modal')" class="px-3.5 py-2 rounded-xl bg-marine-800 hover:bg-marine-700 border border-white/15 text-xs font-bold transition">العودة للموقع ✕</button>
-      </div>
-    </div>
-
-    <!-- Workspace Navigation Tabs -->
-    <div class="px-4 sm:px-8 py-3 bg-marine-950 border-b border-white/10 flex gap-2 overflow-x-auto no-scrollbar shrink-0">
-      <button onclick="switchAdminTab('editor')" id="tab-btn-editor" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-caramel text-marine-950 whitespace-nowrap">✍ المحرّر الشامل (نشر / تعديل / فيديو / صور)</button>
-      <button onclick="switchAdminTab('manage')" id="tab-btn-manage" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-marine-800 text-slate-300 whitespace-nowrap">📚 المنشورات والمسودات</button>
-      <button onclick="switchAdminTab('inbox')" id="tab-btn-inbox" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-marine-800 text-slate-300 whitespace-nowrap">📥 صندوق الرسائل (<span id="inbox-count-tab">0</span>)</button>
-      <button onclick="switchAdminTab('trash')" id="tab-btn-trash" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-marine-800 text-slate-300 whitespace-nowrap">🗑 سلة المحذوفات</button>
-      <button onclick="switchAdminTab('sections')" id="tab-btn-sections" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-marine-800 text-slate-300 whitespace-nowrap">🗂 الأقسام والنسخ الاحتياطي</button>
-    </div>
-
-    <!-- Workspace Body -->
-    <div class="p-4 sm:p-8 flex-1 max-w-6xl w-full mx-auto pb-28">
-
-      <!-- TAB 1: UNIFIED FULL EDITOR (ARTICLES, SCHOOLS, THERAPIES, FATHERS, YOUTUBE, PHOTOS, PDF, DRAFTS) -->
-      <form id="studio-tab-editor" onsubmit="handlePublishOrUpdate(event, 'published')" class="space-y-5">
-        <input type="hidden" id="edit-post-id" value="" />
-        <div id="editing-banner" class="hidden p-4 rounded-2xl bg-caramel/20 border border-caramel/40 text-xs sm:text-sm font-extrabold text-caramel-light flex items-center justify-between">
-          <span>أنت تقوم حالياً بتعديل عنصر موجود (سيتم حفظ سجل التعديل تلقائياً)</span>
-          <button type="button" onclick="resetEditorForm()" class="underline">إلغاء التعديل (إنشاء جديد)</button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1.5">القسم المستهدف *</label>
-            <select id="pub-section" required class="w-full px-4 py-3 rounded-xl bg-marine-800 border border-white/10 text-sm text-white"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1.5">مدة القراءة / السنة / الرمز</label>
-            <input type="text" id="pub-readtime" value="6 دقائق" placeholder="مثلاً: 1956 أو CBT أو 6 دقائق" class="w-full px-4 py-3 rounded-xl bg-marine-800 border border-white/10 text-sm text-white" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1.5">العنوان الرئيسي *</label>
-            <input type="text" id="pub-title" required placeholder="عنوان المقال، المدرسة، العلاج، أو العالم..." class="w-full px-4 py-3 rounded-xl bg-marine-800 border border-white/10 text-sm text-white" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-400 mb-1.5">الملخص التعريفي (يظهر في النافذة المنبثقة الأولى) *</label>
-          <textarea id="pub-summary" rows="2" required class="w-full px-4 py-3 rounded-xl bg-marine-800 border border-white/10 text-sm text-white"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-400 mb-1.5">الشرح / المقال الكامل المفصل (يظهر عند الضغط على اقرأ كاملاً) *</label>
-          <textarea id="pub-content" rows="8" required class="w-full px-4 py-3 rounded-xl bg-marine-800 border border-white/10 text-sm text-white"></textarea>
-        </div>
-
-        <!-- Media Grid: Cover Image + YouTube Video -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl bg-marine-800/80 border border-white/10 space-y-2.5">
-            <label class="block text-xs font-extrabold text-caramel-light">🖼 الصورة الرئيسية (غلاف أو صورة العالم)</label>
-            <input type="url" id="pub-cover-url" placeholder="رابط صورة مباشر https://..." class="w-full px-3.5 py-2 rounded-xl bg-marine-900 border border-white/10 text-xs text-white" />
-            <input type="file" id="pub-cover-file" accept="image/*" class="text-xs text-slate-300 file:me-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-caramel file:text-marine-950 file:font-bold" />
-          </div>
-
-          <div class="p-4 rounded-2xl bg-marine-800/80 border border-white/10 space-y-2.5">
-            <label class="block text-xs font-extrabold text-caramel-light">▶ رابط فيديو يوتيوب (يُشغّل مباشرة في الموقع)</label>
-            <input type="url" id="pub-youtube-url" placeholder="https://www.youtube.com/watch?v=... أو youtu.be/..." class="w-full px-3.5 py-2 rounded-xl bg-marine-900 border border-white/10 text-xs text-white" />
-            <p class="text-[11px] text-slate-400">يدعم روابط YouTube العادية و YouTube Shorts تلقائياً.</p>
-          </div>
-        </div>
-
-        <!-- Small Interactive Photos / Contributors Builder -->
-        <div class="p-4 rounded-2xl bg-marine-800/80 border border-white/10 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-caramel-light">👥 صور تفاعلية صغيرة / المساهمون في المدرسة أو المقال</span>
-            <button type="button" onclick="addSmallPhotoRow()" class="px-3 py-1.5 rounded-lg bg-caramel text-marine-950 text-xs font-black">+ إضافة صورة صغيرة</button>
-          </div>
-          <div id="small-photos-container" class="space-y-2"></div>
-        </div>
-
-        <!-- Optional PDF / Sources -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl bg-marine-800/80 border border-dashed border-caramel/40 space-y-2.5">
-            <div class="text-xs font-extrabold text-caramel-light">📎 إرفاق ملف PDF / كتاب (اختياري)</div>
-            <input type="file" id="pub-file-input" accept=".pdf,.doc,.docx,.txt" class="text-xs text-slate-300 file:me-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-caramel file:text-marine-950 file:font-bold" />
-            <input type="url" id="pub-file-url" placeholder="أو الصق رابط Google Drive / PDF..." class="w-full px-3.5 py-2 rounded-xl bg-marine-900 border border-white/10 text-xs text-white" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1.5">المصادر والمراجع (اختياري)</label>
-            <textarea id="pub-sources" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-marine-800 border border-white/10 text-sm text-white"></textarea>
-          </div>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap gap-3 pt-4 pb-8">
-          <button type="submit" id="pub-submit-btn" class="flex-1 min-w-[180px] py-4 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-base transition shadow-lg">
-            🚀 نشر الآن للجميع
-          </button>
-          <button type="button" onclick="handlePublishOrUpdate(event, 'draft')" class="px-6 py-4 rounded-xl bg-marine-800 hover:bg-marine-700 border border-caramel/40 text-caramel-light font-extrabold text-sm transition">
-            📝 حفظ كمسودة
-          </button>
-          <button type="button" onclick="previewDraft()" class="px-6 py-4 rounded-xl bg-marine-800 hover:bg-marine-700 border border-white/15 text-white font-bold text-sm transition">
-            👁 معاينة
-          </button>
-        </div>
-      </form>
-
-      <!-- TAB 2: MANAGE POSTS & DRAFTS -->
-      <div id="studio-tab-manage" class="hidden space-y-4"></div>
-
-      <!-- TAB 3: PRIVATE ADMIN INBOX (STUDENT / RESEARCHER / COLLAB MESSAGES) -->
-      <div id="studio-tab-inbox" class="hidden space-y-4"></div>
-
-      <!-- TAB 4: TRASH & RESTORE -->
-      <div id="studio-tab-trash" class="hidden space-y-4"></div>
-
-      <!-- TAB 5: SECTIONS & BACKUP -->
-      <div id="studio-tab-sections" class="hidden space-y-6">
-        <div class="p-5 rounded-2xl bg-marine-800 border border-white/10 space-y-4">
-          <h4 class="text-sm font-black text-caramel-light">إضافة قسم جديد في شريط الموقع</h4>
-          <form onsubmit="handleAddSectionSubmit(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input type="text" id="sec-ar" required placeholder="الاسم بالعربية" class="px-3.5 py-2.5 rounded-xl bg-marine-900 border border-white/10 text-sm text-white" />
-            <input type="text" id="sec-en" required placeholder="English Name" class="px-3.5 py-2.5 rounded-xl bg-marine-900 border border-white/10 text-sm text-white" />
-            <input type="text" id="sec-fr" required placeholder="Nom Français" class="px-3.5 py-2.5 rounded-xl bg-marine-900 border border-white/10 text-sm text-white" />
-            <button type="submit" class="py-2.5 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-sm">+ إضافة قسم</button>
-          </form>
-          <div id="studio-sections-list" class="space-y-2"></div>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-marine-800 border border-white/10 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h4 class="text-sm font-black text-white">النسخ الاحتياطي والاستعادة (Backup & Restore)</h4>
-            <p class="text-xs text-slate-400 mt-1">صدّر كل منشوراتك ومسوداتك وأقسامك في ملف JSON واستعدها في أي وقت.</p>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-xl bg-caramel text-marine-950 text-xs font-black">⬇ تصدير Backup JSON</button>
-            <label class="px-4 py-2.5 rounded-xl bg-marine-900 border border-white/15 text-xs font-bold cursor-pointer">
-              ⬆ استعادة من ملف
-              <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
-            </label>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  
   <!-- ==================== SITE-WIDE LIVE SETTINGS MODAL (ADMIN) ==================== -->
   <div id="site-settings-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('site-settings-modal')">
     <div class="modal-panel bg-marine-900 text-white w-full max-w-xl max-h-[90vh] rounded-3xl shadow-2xl border border-caramel/30 flex flex-col overflow-hidden">
@@ -831,20 +873,8 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // ==================== ULTRA-SMOOTH LENIS SCROLL ====================
-    let lenis = null;
-    if (typeof Lenis !== "undefined") {
-      lenis = new Lenis({
-        lerp: 0.075,
-        duration: 1.4,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        wheelMultiplier: 0.9,
-        smoothTouch: false
-      });
-      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-      requestAnimationFrame(raf);
-    }
+    // Native scrolling for rock-solid iOS/Android touch & textarea cursor behavior
+    const lenis = null;
 
     window.addEventListener("scroll", () => {
       const bar = document.getElementById("reading-progress");
@@ -1681,7 +1711,7 @@
         if (snap.exists() && snap.data().invalidatedAt && isVerifiedAdmin()) {
           if (sessionLoginTime && snap.data().invalidatedAt > sessionLoginTime) {
             signOut(auth);
-            closeModal("admin-dashboard-modal");
+            closeAdminWorkspace();
             showToast("تم إنهاء هذه الجلسة لأسباب أمنية.");
           }
         }
@@ -1831,6 +1861,7 @@
     }
 
     window.switchSection = function (secId) {
+      closeAdminWorkspace();
       activeSection = secId;
       activeArticleObj = null;
       searchQuery = "";
@@ -2515,17 +2546,11 @@
       if (!el) return;
       el.scrollTop = 0;
       el.classList.add("is-open");
-      if (lenis) lenis.stop();
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
     }
     window.closeModal = function (id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove("is-open");
-      if (lenis) lenis.start();
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
     };
 
     // ==================== 12. ADMIN ACCESS & FULL-SCREEN STUDIO ====================
@@ -2587,7 +2612,7 @@
     window.exitAdminMode = async function () {
       await signOut(auth);
       sessionStorage.removeItem("sam_login_ts");
-      closeModal("admin-dashboard-modal");
+      closeAdminWorkspace();
       showToast("تم تسجيل الخروج بنجاح");
     };
 
@@ -2596,7 +2621,7 @@
       try {
         await setDoc(doc(db, "config", "security"), { invalidatedAt: Date.now() }, { merge: true });
         await signOut(auth);
-        closeModal("admin-dashboard-modal");
+        closeAdminWorkspace();
         showToast("تم إنهاء جميع الجلسات بنجاح.");
       } catch {
         showToast("تعذر تنفيذ العملية.");
@@ -2610,22 +2635,73 @@
       renderAdminInbox();
       renderAdminTrashList();
       renderAdminSectionsList();
-      openModal("admin-dashboard-modal");
+      // Unlock any overflow just in case
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      const pub = document.getElementById("public-site-wrapper");
+      const ws = document.getElementById("admin-dashboard-workspace");
+      if (pub) pub.classList.add("hidden");
+      if (ws) ws.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.closeAdminWorkspace = function () {
+      const pub = document.getElementById("public-site-wrapper");
+      const ws = document.getElementById("admin-dashboard-workspace");
+      if (ws) ws.classList.add("hidden");
+      if (pub) pub.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.showSelectedFileName = function (inputId, labelId) {
+      const inp = document.getElementById(inputId);
+      const lbl = document.getElementById(labelId);
+      if (!inp || !lbl) return;
+      if (inp.files && inp.files[0]) {
+        lbl.textContent = "✅ تم اختيار الملف: " + inp.files[0].name;
+        lbl.classList.remove("hidden");
+      } else {
+        lbl.classList.add("hidden");
+      }
+    };
+
+    window.updateYoutubeLivePreview = function (url) {
+      const box = document.getElementById("yt-live-preview");
+      if (!box) return;
+      const embed = getYouTubeEmbedUrl(url.trim());
+      if (embed) {
+        box.innerHTML = `<iframe src="${embed}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>`;
+        box.classList.remove("hidden");
+      } else {
+        box.innerHTML = "";
+        box.classList.add("hidden");
+      }
+    };
+
+    window.triggerFormPublish = function () {
+      const form = document.getElementById("studio-tab-editor");
+      if (!form) return;
+      switchAdminTab("editor");
+      if (typeof form.requestSubmit === "function") form.requestSubmit();
+      else handlePublishOrUpdate(new Event("submit"), "published");
     };
 
     window.switchAdminTab = function (tab) {
       ["editor", "manage", "inbox", "trash", "sections"].forEach((t) => {
         document.getElementById(`studio-tab-${t}`).classList.toggle("hidden", t !== tab);
         document.getElementById(`tab-btn-${t}`).className = t === tab
-          ? "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-caramel text-marine-950 whitespace-nowrap"
-          : "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-marine-800 text-slate-300 whitespace-nowrap";
+          ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-caramel text-marine-950"
+          : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300";
       });
     };
 
     function populateSectionSelect() {
-      document.getElementById("pub-section").innerHTML = getAllSections()
+      const sel = document.getElementById("pub-section");
+      const ordered = getAllSections().filter((s) => s.id !== "home");
+      sel.innerHTML = ordered
         .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s[currentLang] || s.ar)}</option>`)
         .join("");
+      if (ordered.some((s) => s.id === "articles")) sel.value = "articles";
     }
 
     window.addSmallPhotoRow = function (nameVal = "", urlVal = "") {
@@ -2649,11 +2725,16 @@
       document.getElementById("pub-cover-file").value = "";
       document.getElementById("pub-file-input").value = "";
       document.getElementById("small-photos-container").innerHTML = "";
+      ["selected-file-label", "selected-cover-label", "yt-live-preview"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) { el.innerHTML = ""; el.classList.add("hidden"); }
+      });
     };
 
     window.startEditPost = function (postId) {
       const post = cloudPosts.find((p) => p.id === postId);
       if (!post) return;
+      openAdminDashboard();
       switchAdminTab("editor");
       document.getElementById("edit-post-id").value = post.id;
       document.getElementById("editing-banner").classList.remove("hidden");
@@ -2693,7 +2774,9 @@
       }
 
       const btn = document.getElementById("pub-submit-btn");
-      btn.disabled = true;
+      const topBtn = document.getElementById("pub-submit-top-btn");
+      if (btn) btn.disabled = true;
+      if (topBtn) topBtn.disabled = true;
 
       try {
         const editId = document.getElementById("edit-post-id").value.trim();
@@ -2750,7 +2833,8 @@
         console.error(err);
         showToast(err.message === "SIZE_EXCEEDED" ? "حجم الملف كبير — استخدم رابط مباشر." : "خطأ في الحفظ. تأكد من قواعد Firestore.");
       } finally {
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
+        if (topBtn) topBtn.disabled = false;
       }
     };
 
