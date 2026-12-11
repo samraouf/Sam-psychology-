@@ -329,14 +329,8 @@
           <span class="text-[10px] sm:text-xs font-bold text-day-muted dark:text-slate-400 -mt-1" data-i18n="slogan">وجهتك للتوازن النفسي</span>
         </div>
 
-        <!-- End: Red Session Booking Button -->
-        <div class="col-span-3 flex items-center justify-end gap-2">
-          <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full bg-session hover:bg-session-hover text-white font-extrabold text-xs transition-all shadow-md shadow-red-600/25 hover:scale-[1.03] shrink-0">
-            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-            <span data-i18n="bookNavBtn">احجز جلسة</span>
-          </a>
-        </div>
+        <!-- End: Empty spacer to preserve exact center alignment -->
+        <div class="col-span-3 flex items-center justify-end"></div>
       </div>
 
       <!-- Second Row BELOW Site Name: Sections Navigation Bar + Mobile Lang -->
@@ -1679,7 +1673,9 @@
     function initFirestore() {
       onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
         cloudPosts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderCurrentView();
+        if (!checkDeepLinkFromUrl()) {
+          renderCurrentView();
+        }
         if (isVerifiedAdmin()) { renderAdminManageList(); renderAdminTrashList(); }
       });
 
@@ -1864,6 +1860,7 @@
       closeAdminWorkspace();
       activeSection = secId;
       activeArticleObj = null;
+      setUrlPostParam(null);
       searchQuery = "";
       document.getElementById("search-input").value = "";
       document.getElementById("search-clear").classList.add("hidden");
@@ -1939,9 +1936,14 @@
               <div class="p-5 sm:p-7 flex-1 flex flex-col justify-between gap-4">
                 <div>
                   <p class="text-sm sm:text-base text-day-muted dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(info.summary)}</p>
-                  <button onclick="openSchoolSummary('${escapeHtml(school.id)}')" class="px-5 py-2.5 rounded-full bg-caramel hover:bg-caramel-dark text-white text-xs font-black transition shadow-md">
-                    ${dict.exploreMore} ↗
-                  </button>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openSchoolSummary('${escapeHtml(school.id)}')" class="px-5 py-2.5 rounded-full bg-caramel hover:bg-caramel-dark text-white text-xs font-black transition shadow-md">
+                      ${dict.exploreMore} ↗
+                    </button>
+                    <button type="button" onclick="shareItemById('${escapeHtml(school.id)}', 'school')" class="px-4 py-2.5 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-xs font-black transition">
+                      ↗ مشاركة
+                    </button>
+                  </div>
                 </div>
 
                 <!-- Contributors Row (Small Portraits) -->
@@ -2091,6 +2093,7 @@
       const info = s.i18n[currentLang] || s.i18n.ar;
       const founderName = s.founder.name[currentLang] || s.founder.name.ar;
       openUnifiedPreview({
+        id: s.id,
         badge: getSectionLabel("schools"),
         meta: s.year,
         title: info.title,
@@ -2111,6 +2114,7 @@
       if (!t) return;
       const info = t.i18n[currentLang] || t.i18n.ar;
       openUnifiedPreview({
+        id: t.id,
         badge: t.code,
         meta: t.founder,
         title: info.title,
@@ -2130,6 +2134,7 @@
       if (!f) return;
       const info = f.i18n[currentLang] || f.i18n.ar;
       openUnifiedPreview({
+        id: f.id,
         badge: info.role || getSectionLabel("fathers"),
         meta: f.era,
         title: info.title,
@@ -2151,6 +2156,7 @@
       const summary = getPostText(post, "summary");
       const contentHtml = getPostText(post, "contentHtml") || formatPlainToHtml(getPostText(post, "content"), post.sources);
       openUnifiedPreview({
+        id: post.id,
         badge: getSectionLabel(post.sectionId),
         meta: getPostText(post, "readTime"),
         title,
@@ -2183,10 +2189,7 @@
 
       document.getElementById("preview-open-full-btn").onclick = () => {
         closeModal("preview-modal");
-        activeArticleObj = obj;
-        renderSectionsBar();
-        renderCurrentView();
-        scrollToTopSmooth();
+        openDirectArticleObj(obj);
       };
       openModal("preview-modal");
     }
@@ -2278,7 +2281,13 @@
                 </div>
                 <div class="p-5 flex-1 flex flex-col justify-between gap-3">
                   <p class="text-xs sm:text-sm text-day-muted dark:text-slate-300 leading-relaxed">${escapeHtml(info.short)}</p>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="w-full flex items-center justify-between gap-2 pt-1">
                   <span class="text-xs font-black text-caramel-dark dark:text-caramel-light">${dict.exploreMore} ↗</span>
+                  <button type="button" onclick="event.stopPropagation(); shareItemById('${escapeHtml(f.id)}', 'father')" class="px-3 py-1 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-[11px] font-extrabold transition">↗ مشاركة</button>
+                </div>
+                    <button type="button" onclick="event.stopPropagation(); shareItemById('${escapeHtml(t.id)}', 'therapy')" class="px-3 py-1 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-[11px] font-extrabold transition">↗ مشاركة</button>
+                  </div>
                   ${renderAdminCardControls(t.id, cloudPosts.some(x => x.id === t.id) ? "startEditPost(\x27" + escapeHtml(t.id) + "\x27)" : "")}
                 </div>
               </article>
@@ -2458,8 +2467,9 @@
                   <h3 class="text-lg font-extrabold text-day-ink dark:text-white leading-snug mb-2.5 group-hover:text-caramel dark:group-hover:text-caramel-light transition-colors">${escapeHtml(getPostText(post, "title"))}</h3>
                   <p class="text-xs sm:text-sm text-day-muted dark:text-slate-400 leading-relaxed">${escapeHtml(getPostText(post, "summary"))}</p>
                 </div>
-                <div class="pt-4 mt-5 border-t border-day-border dark:border-white/10 flex items-center justify-between">
+                <div class="pt-4 mt-5 border-t border-day-border dark:border-white/10 flex items-center justify-between gap-2">
                   <span class="text-xs font-extrabold text-caramel-dark dark:text-caramel-light">${dict.readFull} →</span>
+                  <button type="button" onclick="event.stopPropagation(); shareItemById('${escapeHtml(post.id)}', 'post')" class="px-3 py-1 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-[11px] font-extrabold transition">↗ مشاركة</button>
                 </div>
                 ${renderAdminCardControls(post.id, cloudPosts.some(x => x.id === post.id) ? "startEditPost(\x27" + escapeHtml(post.id) + "\x27)" : "")}
               </div>
@@ -2508,12 +2518,18 @@
 
       container.innerHTML = `
         <article class="reveal-item max-w-4xl mx-auto">
-          <div class="mb-6 flex items-center justify-between gap-4">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
             <button onclick="exitFullArticle()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 hover:bg-caramel hover:text-white text-xs sm:text-sm font-extrabold transition shadow-sm">
               <span>${currentLang === "ar" ? "→" : "←"}</span>
               <span>${dict.backToSection}</span>
             </button>
-            <span class="px-3.5 py-1 rounded-full bg-caramel-soft dark:bg-caramel/15 text-caramel-dark dark:text-caramel-light text-xs font-extrabold">${escapeHtml(obj.badge || "")} · ${escapeHtml(obj.meta || "")}</span>
+            <div class="flex items-center gap-2">
+              <button onclick="shareCurrentArticle()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-dark text-white text-xs sm:text-sm font-black transition shadow-sm">
+                <span>🔗</span>
+                <span>نسخ رابط المنشور المباشر</span>
+              </button>
+              <span class="px-3.5 py-1.5 rounded-full bg-caramel-soft dark:bg-caramel/15 text-caramel-dark dark:text-caramel-light text-xs font-extrabold">${escapeHtml(obj.badge || "")}</span>
+            </div>
           </div>
 
           <div class="rounded-[2rem] bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 overflow-hidden shadow-xl">
@@ -2533,8 +2549,202 @@
       `;
     }
 
+    function setUrlPostParam(postId) {
+      try {
+        const url = new URL(window.location.href);
+        // Clean tracking junk like fbclid/utm_* so shared URLs stay short and clean
+        ["fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((k) => url.searchParams.delete(k));
+        if (postId) {
+          url.searchParams.set("post", postId);
+        } else {
+          url.searchParams.delete("post");
+        }
+        window.history.replaceState({}, "", url.toString());
+      } catch {}
+    }
+
+    function openDirectArticleObj(obj) {
+      activeArticleObj = obj;
+      if (obj && obj.id) setUrlPostParam(obj.id);
+      renderSectionsBar();
+      renderCurrentView();
+      scrollToTopSmooth();
+    }
+
+
+    function buildSharePayload(id, kind) {
+      const base = window.location.origin + window.location.pathname;
+      const url = id ? `${base}?post=${encodeURIComponent(id)}` : base;
+
+      if (kind === "school") {
+        const s = getAllSchools().find((x) => x.id === id);
+        if (s) {
+          const info = s.i18n[currentLang] || s.i18n.ar;
+          return { title: info.title, text: `${info.title} — ${info.summary}`, url };
+        }
+      } else if (kind === "therapy") {
+        const t = getAllTherapies().find((x) => x.id === id);
+        if (t) {
+          const info = t.i18n[currentLang] || t.i18n.ar;
+          return { title: info.title, text: `${info.title} — ${info.short}`, url };
+        }
+      } else if (kind === "father") {
+        const f = getAllFathers().find((x) => x.id === id);
+        if (f) {
+          const info = f.i18n[currentLang] || f.i18n.ar;
+          return { title: info.title, text: `${info.title} — ${info.summary}`, url };
+        }
+      } else {
+        const p = getPublishedPosts().find((x) => x.id === id);
+        if (p) {
+          const title = getPostText(p, "title");
+          const summary = getPostText(p, "summary");
+          return { title, text: `${title} — ${summary}`, url };
+        }
+      }
+      return { title: document.title, text: document.title, url };
+    }
+
+    window.shareItemById = async function (id, kind = "post") {
+      const payload = buildSharePayload(id, kind);
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: payload.title, text: payload.text, url: payload.url });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+      try {
+        await navigator.clipboard.writeText(payload.url);
+        showToast("تم نسخ رابط المشاركة!");
+      } catch {
+        prompt("انسخ رابط المشاركة:", payload.url);
+      }
+    };
+
+    window.shareCurrentArticle = async function () {
+      if (!activeArticleObj) return;
+      const base = window.location.origin + window.location.pathname;
+      const shareUrl = activeArticleObj.id ? `${base}?post=${encodeURIComponent(activeArticleObj.id)}` : base;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: activeArticleObj.title, text: activeArticleObj.summary, url: shareUrl });
+          return;
+        }
+      } catch {}
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("تم نسخ رابط هذا المنشور المباشر!");
+      } catch {
+        prompt("انسخ رابط المنشور المباشر:", shareUrl);
+      }
+    };
+
+    function checkDeepLinkFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const hashParams = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+        const targetId = params.get("post") || hashParams.get("post");
+        if (!targetId) return false;
+        if (activeArticleObj && activeArticleObj.id === targetId) return true;
+
+        // 1. Check published posts (cloud + seed)
+        const post = getPublishedPosts().find((p) => p.id === targetId);
+        if (post) {
+          const title = getPostText(post, "title");
+          const summary = getPostText(post, "summary");
+          const contentHtml = getPostText(post, "contentHtml") || formatPlainToHtml(getPostText(post, "content"), post.sources);
+          activeSection = post.sectionId || "home";
+          openDirectArticleObj({
+            id: post.id,
+            badge: getSectionLabel(post.sectionId),
+            meta: getPostText(post, "readTime"),
+            title,
+            summary,
+            coverUrl: post.coverUrl || "",
+            fullHtml: contentHtml,
+            youtubeUrl: post.youtubeUrl || "",
+            smallPhotos: post.smallPhotos || [],
+            fileUrl: post.fileUrl || "",
+            fileName: post.fileName || "",
+            sectionId: post.sectionId
+          });
+          return true;
+        }
+
+        // 2. Check schools
+        const school = getAllSchools().find((s) => s.id === targetId);
+        if (school) {
+          const info = school.i18n[currentLang] || school.i18n.ar;
+          activeSection = "schools";
+          openDirectArticleObj({
+            id: school.id,
+            badge: getSectionLabel("schools"),
+            meta: school.year,
+            title: info.title,
+            summary: info.summary,
+            coverUrl: school.bgImage,
+            fullHtml: info.fullHtml,
+            youtubeUrl: school.youtubeUrl || "",
+            smallPhotos: (school.contributors || []).map((c) => ({ name: c.name[currentLang] || c.name.ar, url: c.photo, initials: c.initials })),
+            fileUrl: school.fileUrl || "",
+            fileName: school.fileName || "",
+            sectionId: "schools"
+          });
+          return true;
+        }
+
+        // 3. Check therapies
+        const therapy = getAllTherapies().find((t) => t.id === targetId);
+        if (therapy) {
+          const info = therapy.i18n[currentLang] || therapy.i18n.ar;
+          activeSection = "therapies";
+          openDirectArticleObj({
+            id: therapy.id,
+            badge: therapy.code,
+            meta: therapy.founder,
+            title: info.title,
+            summary: info.short,
+            coverUrl: therapy.image,
+            fullHtml: info.fullHtml,
+            youtubeUrl: therapy.youtubeUrl || "",
+            smallPhotos: therapy.smallPhotos || [],
+            fileUrl: therapy.fileUrl || "",
+            fileName: therapy.fileName || "",
+            sectionId: "therapies"
+          });
+          return true;
+        }
+
+        // 4. Check fathers
+        const father = getAllFathers().find((f) => f.id === targetId);
+        if (father) {
+          const info = father.i18n[currentLang] || father.i18n.ar;
+          activeSection = "fathers";
+          openDirectArticleObj({
+            id: father.id,
+            badge: info.role || getSectionLabel("fathers"),
+            meta: father.era,
+            title: info.title,
+            summary: info.summary,
+            coverUrl: father.photo,
+            fullHtml: info.fullHtml,
+            youtubeUrl: father.youtubeUrl || "",
+            smallPhotos: father.smallPhotos || [],
+            fileUrl: father.fileUrl || "",
+            fileName: father.fileName || "",
+            sectionId: "fathers"
+          });
+          return true;
+        }
+      } catch {}
+      return false;
+    }
+
     window.exitFullArticle = function () {
       activeArticleObj = null;
+      setUrlPostParam(null);
       document.getElementById("reading-progress").classList.add("hidden");
       renderSectionsBar();
       renderCurrentView();
@@ -3124,6 +3334,7 @@
     // ==================== 16. INIT ====================
     document.documentElement.classList.toggle("dark", isDarkMode);
     setLanguage(currentLang);
+    checkDeepLinkFromUrl();
     initFirestore();
   </script>
 </body>
