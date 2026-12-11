@@ -1,0 +1,3341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sam psychology | وجهتك للتوازن النفسي</title>
+  <meta name="description" content="Sam psychology - منصة نفسية شاملة: مدارس علم النفس، تقنيات العلاج النفسي، آباء علم النفس، الأبحاث الأكاديمية، المقالات، الكتب، والاستشارات." />
+
+  <!-- Google Fonts: Tajawal + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            day: {
+              bg: '#EEF4FA',
+              surface: '#F7FAFD',
+              card: '#FFFFFF',
+              border: '#D5E3F0',
+              ink: '#0A192F',
+              muted: '#475569'
+            },
+            marine: {
+              950: '#06101F',
+              900: '#0A192F',
+              800: '#112240',
+              700: '#172A46',
+              600: '#233554'
+            },
+            caramel: {
+              DEFAULT: '#C68B59',
+              light: '#D4A373',
+              dark: '#A66F42',
+              soft: '#F6E8DA'
+            },
+            session: {
+              DEFAULT: '#DC2626',
+              hover: '#B91C1C',
+              bright: '#EF4444'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      max-width: 100vw;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    /* Prevent iOS Safari auto-zoom & cursor lock on all form fields */
+    input, textarea, select {
+      font-size: 16px !important;
+      max-width: 100%;
+      touch-action: manipulation;
+    }
+    textarea {
+      -webkit-user-select: text;
+      user-select: text;
+      touch-action: pan-y;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ========== MORPHING LOOP: "Sam psychology" <-> SIGNATURE LOGO ========== */
+    .brand-morph-stage {
+      position: relative;
+      height: 52px;
+      min-width: 0; max-width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    @keyframes textToLogoLoop {
+      0%, 28% {
+        opacity: 1;
+        letter-spacing: 0px;
+        transform: scale(1);
+        filter: blur(0px);
+      }
+      42% {
+        opacity: 0;
+        letter-spacing: -14px;
+        transform: scale(0.35);
+        filter: blur(5px);
+      }
+      66% {
+        opacity: 0;
+        letter-spacing: -14px;
+        transform: scale(0.35);
+        filter: blur(5px);
+      }
+      80%, 100% {
+        opacity: 1;
+        letter-spacing: 0px;
+        transform: scale(1);
+        filter: blur(0px);
+      }
+    }
+    @keyframes logoFromTextLoop {
+      0%, 34% {
+        opacity: 0;
+        transform: scale(0.25) rotate(-35deg);
+        filter: blur(4px);
+      }
+      46%, 64% {
+        opacity: 1;
+        transform: scale(1.08) rotate(0deg);
+        filter: blur(0px);
+      }
+      76%, 100% {
+        opacity: 0;
+        transform: scale(0.25) rotate(35deg);
+        filter: blur(4px);
+      }
+    }
+    .morph-text-layer {
+      animation: textToLogoLoop 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      white-space: nowrap;
+    }
+    .morph-logo-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: logoFromTextLoop 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    /* ========== ULTRA-FLUID SCROLL REVEAL ========== */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(30px) scale(0.985);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ========== SOFT INTERACTIVE SWIPE DECK ========== */
+    .deck-stage {
+      position: relative;
+      width: 100%;
+      min-height: 560px;
+      perspective: 1400px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.45s ease;
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+    .deck-card.is-dragging {
+      transition: none !important;
+      cursor: grabbing !important;
+    }
+
+    /* ========== POP-UP SPRING ANIMATION ========== */
+    @keyframes popSpring {
+      0% { opacity: 0; transform: scale(0.86) translateY(16px); }
+      70% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .pop-image {
+      animation: popSpring 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ========== SMOOTH MODAL TRANSITIONS & MOBILE SCROLL FIX ========== */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-backdrop * {
+      touch-action: auto;
+    }
+    .modal-panel {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ========== READING PROSE ========== */
+    .reader-prose h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 2rem;
+      margin-bottom: 0.85rem;
+      color: #A66F42;
+    }
+    .dark .reader-prose h3 { color: #D4A373; }
+    .reader-prose h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 1.4rem;
+      margin-bottom: 0.55rem;
+    }
+    .reader-prose p {
+      line-height: 2.05;
+      margin-bottom: 1.15rem;
+      font-size: 1.05rem;
+    }
+    .reader-prose ul {
+      list-style-type: disc;
+      padding-inline-start: 1.6rem;
+      margin-bottom: 1.3rem;
+    }
+    .reader-prose li {
+      line-height: 1.95;
+      margin-bottom: 0.55rem;
+    }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, #C68B59, #D4A373, #DC2626);
+      width: 0%;
+      z-index: 70;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      70% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .live-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: currentColor;
+      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-day-bg text-day-ink dark:bg-marine-900 dark:text-slate-100 antialiased selection:bg-caramel selection:text-white">
+
+  <div id="reading-progress" class="hidden"></div>
+
+  <!-- ==================== STICKY HEADER (MORPHING CENTER BRAND <-> LOGO) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/88 dark:bg-marine-950/92 backdrop-blur-2xl border-b border-day-border dark:border-white/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="py-2.5 grid grid-cols-12 items-center gap-2">
+
+        <!-- Start: Theme Toggle (Day / Night) -->
+        <div class="col-span-3 flex items-center justify-start gap-2">
+          <button onclick="toggleTheme()" id="theme-toggle-btn"
+                  class="w-10 h-10 rounded-full bg-day-bg dark:bg-marine-800 border border-day-border dark:border-white/15 flex items-center justify-center text-day-ink dark:text-caramel-light hover:border-caramel transition shrink-0"
+                  aria-label="Toggle Theme" title="الوضع النهاري / الليلي">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-marine-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+          <div class="hidden md:flex items-center bg-day-bg dark:bg-marine-800 rounded-full p-0.5 border border-day-border dark:border-white/10 text-[11px]">
+            <button onclick="setLanguage('ar')" class="lang-btn-ar px-2 py-1 rounded-full font-bold transition">AR</button>
+            <button onclick="setLanguage('en')" class="lang-btn-en px-2 py-1 rounded-full font-bold transition">EN</button>
+            <button onclick="setLanguage('fr')" class="lang-btn-fr px-2 py-1 rounded-full font-bold transition">FR</button>
+          </div>
+        </div>
+
+        <!-- Exact Center: Morphing "Sam psychology" <-> Vector Logo (5 clicks -> Admin) -->
+        <div class="col-span-6 flex flex-col items-center justify-center text-center">
+          <button onclick="handleBrandClick()" class="brand-morph-stage focus:outline-none" dir="ltr" aria-label="Sam psychology">
+            <!-- Text Layer -->
+            <span class="morph-text-layer text-2xl sm:text-3xl md:text-4xl font-black tracking-tight">
+              <span class="text-caramel dark:text-caramel-light">Sam</span>
+              <span class="text-day-ink dark:text-white"> psychology</span>
+            </span>
+            <!-- Vector Logo Layer (Forms when letters converge, then disassembles back) -->
+            <span class="morph-logo-layer">
+              <span class="w-11 h-11 rounded-full bg-white border border-day-border shadow-lg flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M26 71 C36 82, 54 78, 54 64 C54 53, 35 47, 35 34 C35 20, 50 18, 56 29 C63 18, 79 20, 79 34 C79 44, 71 50, 65 55"
+                        stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </span>
+          </button>
+          <span class="text-[10px] sm:text-xs font-bold text-day-muted dark:text-slate-400 -mt-1" data-i18n="slogan">وجهتك للتوازن النفسي</span>
+        </div>
+
+        <!-- End: Empty spacer to preserve exact center alignment -->
+        <div class="col-span-3 flex items-center justify-end"></div>
+      </div>
+
+      <!-- Second Row BELOW Site Name: Sections Navigation Bar + Mobile Lang -->
+      <div class="border-t border-day-border/80 dark:border-white/10 py-2.5 flex items-center justify-between gap-2">
+        <nav aria-label="Main Sections" class="flex-1 overflow-x-auto no-scrollbar">
+          <div id="sections-bar" class="flex items-center justify-start sm:justify-center gap-2 whitespace-nowrap px-0.5"></div>
+        </nav>
+        <div class="flex md:hidden items-center bg-day-bg dark:bg-marine-800 rounded-full p-0.5 border border-day-border dark:border-white/10 text-[10px] shrink-0">
+          <button onclick="setLanguage('ar')" class="lang-btn-ar px-1.5 py-0.5 rounded-full font-bold transition">AR</button>
+          <button onclick="setLanguage('en')" class="lang-btn-en px-1.5 py-0.5 rounded-full font-bold transition">EN</button>
+          <button onclick="setLanguage('fr')" class="lang-btn-fr px-1.5 py-0.5 rounded-full font-bold transition">FR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== FLOATING RED BOOKING BUTTON ==================== -->
+  <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
+     class="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-session hover:bg-session-hover text-white font-black text-xs sm:text-sm shadow-2xl shadow-red-900/40 hover:scale-105 transition-all">
+    <span class="relative flex h-2.5 w-2.5 text-white live-dot">
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+    </span>
+    <span data-i18n="bookFloating">احجز جلستك الآن</span>
+  </a>
+
+  <!-- ==================== ADMIN STUDIO TRIGGER (ONLY WHEN AUTHENTICATED) ==================== -->
+  <div id="admin-studio-trigger" class="hidden fixed bottom-5 start-5 z-40">
+    <button onclick="openAdminDashboard()" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-caramel hover:bg-caramel-dark text-white font-black text-xs sm:text-sm shadow-2xl transition hover:scale-105">
+      <span>⚙</span>
+      <span data-i18n="openStudioBtn">لوحة التحكم الكاملة</span>
+      <span id="unread-badge-trigger" class="hidden px-2 py-0.5 rounded-full bg-session text-white text-[10px] font-black">0</span>
+    </button>
+  </div>
+
+  <!-- ==================== FULL-PAGE ADMIN STUDIO (NATIVE BROWSER SCROLL, ZERO LOCKS) ==================== -->
+  <section id="admin-dashboard-workspace" class="hidden w-full max-w-4xl mx-auto px-3 sm:px-6 pt-4 pb-24">
+    <div class="rounded-3xl bg-marine-950 text-white border-2 border-caramel shadow-2xl">
+      <!-- Top Workspace Bar -->
+      <div class="p-4 sm:p-6 bg-marine-900 border-b border-white/10 rounded-t-3xl space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+            <h2 class="text-base sm:text-xl font-black text-white truncate">لوحة التحكم الكاملة <span class="text-xs font-bold text-caramel-light">(v8)</span></h2>
+          </div>
+          <button type="button" onclick="closeAdminWorkspace()" class="px-3.5 py-2 rounded-xl bg-marine-800 hover:bg-marine-700 border border-white/20 text-xs font-extrabold text-white shrink-0">← العودة للموقع</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="triggerFormPublish()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-marine-950 text-xs sm:text-sm font-black transition shadow">🚀 نشر الآن</button>
+          <button type="button" onclick="openSiteSettingsModal()" class="px-3.5 py-2.5 rounded-xl bg-marine-800 hover:bg-marine-700 border border-white/15 text-xs font-extrabold text-white transition">🎨 إعدادات الموقع</button>
+          <button type="button" onclick="terminateAllSessions()" class="px-3 py-2.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-extrabold transition">🔒 إنهاء الجلسات</button>
+          <button type="button" onclick="exitAdminMode()" class="px-3 py-2.5 rounded-xl bg-session text-white text-xs font-extrabold transition">خروج</button>
+        </div>
+      </div>
+
+      <!-- Workspace Tabs (Wrap cleanly on mobile so nothing is cut off) -->
+      <div class="p-3 sm:px-6 bg-marine-950 border-b border-white/10 flex flex-wrap gap-2">
+        <button type="button" onclick="switchAdminTab('editor')" id="tab-btn-editor" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-caramel text-marine-950">✍ نشر وتعديل</button>
+        <button type="button" onclick="switchAdminTab('manage')" id="tab-btn-manage" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300">📚 المنشورات والمسودات</button>
+        <button type="button" onclick="switchAdminTab('inbox')" id="tab-btn-inbox" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300">📥 الرسائل (<span id="inbox-count-tab">0</span>)</button>
+        <button type="button" onclick="switchAdminTab('trash')" id="tab-btn-trash" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300">🗑 المحذوفات</button>
+        <button type="button" onclick="switchAdminTab('sections')" id="tab-btn-sections" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300">🗂 الأقسام والنسخ</button>
+      </div>
+
+      <!-- Workspace Body -->
+      <div class="p-4 sm:p-6 space-y-6">
+
+        <!-- TAB 1: UNIFIED FULL EDITOR -->
+        <form id="studio-tab-editor" onsubmit="handlePublishOrUpdate(event, 'published')" class="space-y-5">
+          <input type="hidden" id="edit-post-id" value="" />
+          <div id="editing-banner" class="hidden p-3.5 rounded-2xl bg-caramel/20 border border-caramel/40 text-xs font-extrabold text-caramel-light flex flex-wrap items-center justify-between gap-2">
+            <span>أنت تعدّل منشوراً موجوداً الآن</span>
+            <button type="button" onclick="resetEditorForm()" class="underline">إلغاء التعديل (إنشاء جديد)</button>
+          </div>
+
+          <!-- Top Quick Publish Bar inside Form -->
+          <div class="p-3.5 rounded-2xl bg-marine-900 border border-caramel/40 flex flex-wrap gap-2">
+            <button type="submit" id="pub-submit-top-btn" class="flex-1 min-w-[140px] py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-sm transition shadow">🚀 نشر الآن للجميع</button>
+            <button type="button" onclick="handlePublishOrUpdate(event, 'draft')" class="px-4 py-3 rounded-xl bg-marine-800 border border-caramel/40 text-caramel-light font-extrabold text-xs">📝 حفظ كمسودة</button>
+            <button type="button" onclick="previewDraft()" class="px-4 py-3 rounded-xl bg-marine-800 border border-white/15 text-white font-bold text-xs">👁 معاينة</button>
+          </div>
+
+          <!-- 1. Section, Read time, Title -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="pub-section" class="block text-xs font-bold text-slate-300 mb-1.5">القسم المستهدف *</label>
+              <select id="pub-section" required class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white"></select>
+            </div>
+            <div>
+              <label for="pub-readtime" class="block text-xs font-bold text-slate-300 mb-1.5">مدة القراءة / السنة / الرمز</label>
+              <input type="text" id="pub-readtime" value="6 دقائق" placeholder="مثلاً: 1956 أو CBT أو 6 دقائق" class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white" />
+            </div>
+            <div>
+              <label for="pub-title" class="block text-xs font-bold text-slate-300 mb-1.5">العنوان الرئيسي *</label>
+              <input type="text" id="pub-title" required placeholder="اكتب العنوان هنا..." class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white" />
+            </div>
+          </div>
+
+          <!-- 2. YOUTUBE VIDEO BOX (PROMINENT & HIGH UP!) -->
+          <div class="p-4 rounded-2xl bg-red-950/35 border-2 border-red-500/50 space-y-2.5">
+            <label for="pub-youtube-url" class="flex items-center gap-2 text-sm font-black text-red-300">
+              <span>▶</span>
+              <span>إضافة فيديو من يوتيوب (YouTube)</span>
+            </label>
+            <input type="url" id="pub-youtube-url" oninput="updateYoutubeLivePreview(this.value)" placeholder="الصق رابط يوتيوب هنا: https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-3 rounded-xl bg-marine-900 border border-white/20 text-white" dir="ltr" />
+            <p class="text-xs text-slate-300">يدعم روابط YouTube العادية و YouTube Shorts ويُشغّل مباشرة داخل الموقع.</p>
+            <div id="yt-live-preview" class="hidden rounded-xl overflow-hidden aspect-video bg-black border border-white/15 mt-2"></div>
+          </div>
+
+          <!-- 3. FILE UPLOAD BOX (PDF / BOOK / DOCUMENT - PROMINENT & HIGH UP!) -->
+          <div class="p-4 rounded-2xl bg-marine-800 border-2 border-dashed border-caramel space-y-3">
+            <div class="text-sm font-black text-caramel-light">📎 رفع ملف (PDF / Word / كتاب)</div>
+            <label for="pub-file-input" class="block w-full py-3 px-4 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 text-center font-black text-sm cursor-pointer transition">
+              📂 اضغط هنا لاختيار ملف من الهاتف أو الحاسوب
+            </label>
+            <input type="file" id="pub-file-input" accept=".pdf,.doc,.docx,.txt" onchange="showSelectedFileName('pub-file-input', 'selected-file-label')" class="hidden" />
+            <div id="selected-file-label" class="text-xs font-bold text-emerald-300 hidden"></div>
+            <input type="url" id="pub-file-url" placeholder="أو الصق رابط ملف مباشر (Google Drive / PDF)..." class="w-full px-3.5 py-3 rounded-xl bg-marine-900 border border-white/20 text-white" dir="ltr" />
+          </div>
+
+          <!-- 4. SUMMARY & FULL ARTICLE -->
+          <div>
+            <label for="pub-summary" class="block text-xs font-bold text-slate-300 mb-1.5">الملخص التعريفي *</label>
+            <textarea id="pub-summary" rows="3" required placeholder="ملخص مختصر يظهر في البطاقة والنافذة المنبثقة..." class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white"></textarea>
+          </div>
+
+          <div>
+            <label for="pub-content" class="block text-xs font-bold text-slate-300 mb-1.5">الشرح / المقال الكامل المفصل *</label>
+            <textarea id="pub-content" rows="7" required placeholder="اكتب المقال أو الشرح الكامل هنا..." class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white leading-relaxed"></textarea>
+          </div>
+
+          <!-- 5. COVER IMAGE -->
+          <div class="p-4 rounded-2xl bg-marine-800 border border-white/15 space-y-2.5">
+            <div class="text-sm font-extrabold text-caramel-light">🖼 الصورة الرئيسية (غلاف المقال أو صورة العالم)</div>
+            <input type="url" id="pub-cover-url" placeholder="الصق رابط الصورة https://..." class="w-full px-3.5 py-3 rounded-xl bg-marine-900 border border-white/20 text-white" dir="ltr" />
+            <label for="pub-cover-file" class="inline-block px-4 py-2.5 rounded-xl bg-marine-900 border border-caramel/50 text-caramel-light text-xs font-black cursor-pointer">
+              📷 أو اختر صورة من الهاتف
+            </label>
+            <input type="file" id="pub-cover-file" accept="image/*" onchange="showSelectedFileName('pub-cover-file', 'selected-cover-label')" class="hidden" />
+            <div id="selected-cover-label" class="text-xs font-bold text-emerald-300 hidden"></div>
+          </div>
+
+          <!-- 6. SMALL INTERACTIVE PHOTOS / CONTRIBUTORS -->
+          <div class="p-4 rounded-2xl bg-marine-800 border border-white/15 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-caramel-light">👥 صور تفاعلية صغيرة / المساهمون</span>
+              <button type="button" onclick="addSmallPhotoRow()" class="px-3.5 py-2 rounded-lg bg-caramel text-marine-950 text-xs font-black">+ إضافة صورة صغيرة</button>
+            </div>
+            <div id="small-photos-container" class="space-y-2"></div>
+          </div>
+
+          <!-- 7. SOURCES -->
+          <div>
+            <label for="pub-sources" class="block text-xs font-bold text-slate-300 mb-1.5">المصادر والمراجع (اختياري)</label>
+            <textarea id="pub-sources" rows="3" placeholder="اكتب المراجع هنا..." class="w-full px-3.5 py-3 rounded-xl bg-marine-800 border border-white/20 text-white"></textarea>
+          </div>
+
+          <!-- Bottom Publish / Draft / Preview Buttons -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" id="pub-submit-btn" class="flex-1 min-w-[200px] py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-marine-950 font-black text-base transition shadow-xl">
+              🚀 نشر الآن للجميع
+            </button>
+            <button type="button" onclick="handlePublishOrUpdate(event, 'draft')" class="px-6 py-4 rounded-xl bg-marine-800 border border-caramel/40 text-caramel-light font-extrabold text-sm">
+              📝 حفظ كمسودة
+            </button>
+            <button type="button" onclick="previewDraft()" class="px-6 py-4 rounded-xl bg-marine-800 border border-white/15 text-white font-bold text-sm">
+              👁 معاينة
+            </button>
+          </div>
+        </form>
+
+        <!-- TAB 2: MANAGE POSTS & DRAFTS -->
+        <div id="studio-tab-manage" class="hidden space-y-4"></div>
+
+        <!-- TAB 3: PRIVATE ADMIN INBOX -->
+        <div id="studio-tab-inbox" class="hidden space-y-4"></div>
+
+        <!-- TAB 4: TRASH & RESTORE -->
+        <div id="studio-tab-trash" class="hidden space-y-4"></div>
+
+        <!-- TAB 5: SECTIONS & BACKUP -->
+        <div id="studio-tab-sections" class="hidden space-y-6">
+          <div class="p-4 rounded-2xl bg-marine-800 border border-white/10 space-y-4">
+            <h4 class="text-sm font-black text-caramel-light">إضافة قسم جديد في شريط الموقع</h4>
+            <form onsubmit="handleAddSectionSubmit(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input type="text" id="sec-ar" required placeholder="الاسم بالعربية" class="px-3.5 py-2.5 rounded-xl bg-marine-900 border border-white/15 text-white" />
+              <input type="text" id="sec-en" required placeholder="English Name" class="px-3.5 py-2.5 rounded-xl bg-marine-900 border border-white/15 text-white" />
+              <input type="text" id="sec-fr" required placeholder="Nom Français" class="px-3.5 py-2.5 rounded-xl bg-marine-900 border border-white/15 text-white" />
+              <button type="submit" class="py-2.5 rounded-xl bg-caramel text-marine-950 font-black text-sm">+ إضافة قسم</button>
+            </form>
+            <div id="studio-sections-list" class="space-y-2"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-marine-800 border border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="text-sm font-black text-white">النسخ الاحتياطي والاستعادة (Backup & Restore)</h4>
+              <p class="text-xs text-slate-400 mt-1">صدّر كل منشوراتك وأقسامك في ملف JSON واستعدها في أي وقت.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-xl bg-caramel text-marine-950 text-xs font-black">⬇ تصدير Backup JSON</button>
+              <label class="px-4 py-2.5 rounded-xl bg-marine-900 border border-white/15 text-xs font-bold cursor-pointer">
+                ⬆ استعادة من ملف
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN PUBLIC CONTENT ==================== -->
+  <div id="public-site-wrapper">
+  <main class="max-w-7xl mx-auto px-4 pt-6 pb-16 min-h-[70vh]">
+    <!-- Search Bar -->
+    <div id="search-bar-wrap" class="max-w-xl mx-auto mb-8">
+      <div class="relative">
+        <input type="text" id="search-input" oninput="handleSearch(this.value)"
+               class="w-full ps-11 pe-9 py-3 rounded-2xl bg-white dark:bg-marine-800/80 border border-day-border dark:border-white/10 text-sm text-day-ink dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-caramel transition shadow-sm"
+               placeholder="ابحث في المدارس، تقنيات العلاج، آباء علم النفس، الأبحاث..." />
+        <svg class="w-4 h-4 text-caramel absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <button id="search-clear" onclick="clearSearch()" class="hidden absolute top-1/2 -translate-y-1/2 end-3 text-xs font-bold text-slate-400 hover:text-caramel">✕</button>
+      </div>
+    </div>
+
+    
+    <!-- ==================== LIVE ON-PAGE ADMIN STUDIO BAR (VISIBLE WHEN LOGGED IN) ==================== -->
+    <div id="live-admin-workspace" class="hidden mb-8 rounded-[2rem] bg-marine-950 text-white border-2 border-caramel shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-marine-900 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-sm sm:text-base font-black text-caramel-light">وضع التحكم المباشر في الموقع مفعل</span>
+          <span class="text-xs text-slate-400">(تعديل، إضافة، حذف كل شيء مباشرة)</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openAdminDashboard()" class="px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 text-xs font-black transition">✍ محرّر النشر والرسائل والنسخ</button>
+          <button onclick="openSiteSettingsModal()" class="px-4 py-2 rounded-xl bg-marine-800 hover:bg-marine-700 border border-white/15 text-xs font-extrabold text-white transition">🎨 إعدادات الموقع والمتابعين</button>
+          <button onclick="terminateAllSessions()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-marine-950 border border-amber-500/30 text-xs font-extrabold transition">🔒 إنهاء الجلسات</button>
+          <button onclick="exitAdminMode()" class="px-3.5 py-2 rounded-xl bg-session hover:bg-session-hover text-white text-xs font-extrabold transition">خروج</button>
+        </div>
+      </div>
+
+      <!-- Quick Live Add Cards for EVERY section on the site -->
+      <div class="p-4 sm:p-5 bg-marine-950/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <button onclick="quickAddForSection('articles')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ مقال جديد</button>
+        <button onclick="quickAddForSection('research')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ بحث جديد</button>
+        <button onclick="quickAddForSection('books')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ كتاب / PDF</button>
+        <button onclick="quickAddForSection('schools')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ مدرسة علم نفس</button>
+        <button onclick="quickAddForSection('therapies')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ تقنية علاج</button>
+        <button onclick="quickAddForSection('fathers')" class="p-3 rounded-2xl bg-marine-800 hover:bg-caramel hover:text-marine-950 border border-white/10 text-xs font-black transition text-center">+ عالم (آباء علم النفس)</button>
+      </div>
+    </div>
+
+    <div id="section-content"></div>
+
+    <!-- ==================== PERSISTENT RED SESSION BOOKING BANNER ==================== -->
+    <section id="booking-banner" class="reveal-item mt-20 rounded-[2rem] bg-marine-900 dark:bg-marine-800 border border-day-border dark:border-white/10 p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden group">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80"
+           alt="" aria-hidden="true"
+           class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-1000 pointer-events-none" />
+      <div class="absolute inset-0 bg-gradient-to-br from-marine-950/95 via-marine-900/90 to-marine-800/85 pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-session/25 border border-session/40 text-red-200 text-xs font-extrabold mb-3">
+            <span class="w-2 h-2 rounded-full bg-session-bright animate-pulse"></span>
+            <span data-i18n="bookingBadge">استشارات نفسية بسرية تامة</span>
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black leading-snug mb-3" data-i18n="bookingTitle">
+            هل تبحث عن مساحة آمنة لاستعادة توازنك النفسي؟ احجز جلستك الآن
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="bookingDesc">
+            سواء كنت تواجه ضغوطاً يومية أو تبحث عن مرافقة نفسية منظمة بسرية تامة، يمكنك حجز جلستك مباشرة عبر واتساب.
+          </p>
+        </div>
+        <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
+           class="w-full md:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-session hover:bg-session-hover text-white font-black text-sm sm:text-base shadow-xl shadow-red-900/40 hover:scale-[1.03] transition-all shrink-0">
+          <span data-i18n="bookingCta">احجز عبر واتساب الآن</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== ACADEMIC & COLLABORATION TRIGGER SECTION ==================== -->
+    <section class="reveal-item mt-14 rounded-[2rem] bg-white dark:bg-marine-800/75 border border-day-border dark:border-white/10 p-8 sm:p-10 text-center shadow-sm">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-caramel-soft dark:bg-caramel/15 text-caramel-dark dark:text-caramel-light text-xs font-extrabold mb-3" data-i18n="contactBadge">
+        تواصل أكاديمي ومهني
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white mb-3" data-i18n="contactTitle">
+        هل أنت طالب، باحث، أستاذ، أو تبحث عن تعاون مهني؟
+      </h2>
+      <p class="text-sm sm:text-base text-day-muted dark:text-slate-400 max-w-xl mx-auto mb-6" data-i18n="contactDesc">
+        اضغط أدناه لاختيار صفتك وإرسال رسالتك مباشرة بسرية تامة إلى صندوق الإدارة الخاص.
+      </p>
+      <button onclick="openContactModal()" class="px-8 py-4 rounded-2xl bg-caramel hover:bg-caramel-dark text-white font-black text-sm sm:text-base transition shadow-lg shadow-caramel/25 hover:-translate-y-0.5">
+        <span data-i18n="openContactModalBtn">اختر صفتك وتواصل معي الآن</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER (NO ADMIN EMAIL EXPOSED) ==================== -->
+  <footer class="mt-16 bg-marine-950 text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-6 h-6" fill="none">
+                <path d="M26 71 C36 82, 54 78, 54 64 C54 53, 35 47, 35 34 C35 20, 50 18, 56 29 C63 18, 79 20, 79 34 C79 44, 71 50, 65 55" stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="text-lg font-black"><span class="text-caramel-light">Sam</span> <span class="text-white">psychology</span></span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="footerBio">
+            وجهتك للتوازن النفسي — منصة معرفية واستشارية تُعنى بالصحة النفسية، المدارس النفسية، تقنيات العلاج، آباء علم النفس، والأبحاث الموثقة.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-white mb-3" data-i18n="footerSections">الأقسام</h3>
+          <div id="footer-links" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-extrabold text-white mb-3" data-i18n="liveStatsTitle">إحصائيات مباشرة</h3>
+          <div class="p-4 rounded-2xl bg-marine-800 border border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="relative flex h-2.5 w-2.5 text-emerald-400 live-dot">
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+              </span>
+              <span class="text-xs font-extrabold text-slate-300" data-i18n="liveVisitorsLabel">عدد الزوار المباشر (Live)</span>
+            </div>
+            <span id="live-visitors-count" class="text-xl font-black text-caramel-light tabular-nums">...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div>
+          © <span id="footer-year">2026</span> Sam psychology
+          <button onclick="openAdminLoginModal()" class="mx-1 opacity-30 hover:opacity-100 focus:outline-none cursor-default" aria-label="Admin">·</button>
+          <span data-i18n="rights">جميع الحقوق محفوظة</span>
+        </div>
+        <div class="text-[11px]" data-i18n="privacyShort">حماية الخصوصية · اتصال مشفر HTTPS</div>
+      </div>
+    </div>
+  </footer>
+  </div><!-- /#public-site-wrapper -->
+
+  <!-- ==================== STAGE 1: INTERACTIVE SUMMARY POP-UP MODAL (SCHOOLS / THERAPIES / FATHERS / POSTS) ==================== -->
+  <div id="preview-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('preview-modal')">
+    <div class="modal-panel bg-white dark:bg-marine-800 w-full max-w-2xl max-h-[90vh] rounded-[2rem] shadow-2xl border border-day-border dark:border-white/15 overflow-hidden flex flex-col">
+      <div id="preview-cover-wrap" class="hidden relative h-48 sm:h-56 bg-marine-900 overflow-hidden shrink-0">
+        <img id="preview-cover-img" src="" alt="" class="w-full h-full object-cover pop-image" />
+        <div class="absolute inset-0 bg-gradient-to-t from-marine-950 via-marine-950/40 to-transparent"></div>
+        <button onclick="closeModal('preview-modal')" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-black/55 hover:bg-caramel text-white flex items-center justify-center font-bold transition">✕</button>
+      </div>
+      <div id="preview-header-bar" class="px-6 py-4 border-b border-day-border dark:border-white/10 flex items-center justify-between gap-4 bg-day-surface dark:bg-marine-950/60">
+        <div class="flex items-center gap-2.5">
+          <span id="preview-badge" class="px-3 py-1 rounded-full bg-caramel-soft dark:bg-caramel/20 text-caramel-dark dark:text-caramel-light text-xs font-extrabold"></span>
+          <span id="preview-meta" class="text-xs text-day-muted dark:text-slate-400 font-bold"></span>
+        </div>
+        <button onclick="closeModal('preview-modal')" class="w-9 h-9 rounded-xl bg-day-bg dark:bg-marine-700 hover:bg-caramel hover:text-white flex items-center justify-center font-bold transition">✕</button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+        <h2 id="preview-title" class="text-2xl sm:text-3xl font-black leading-snug text-day-ink dark:text-white"></h2>
+        <p id="preview-summary" class="text-sm sm:text-base text-day-muted dark:text-slate-300 leading-relaxed"></p>
+        <div id="preview-extra-box" class="hidden"></div>
+      </div>
+      <div class="px-6 py-4 bg-day-surface dark:bg-marine-950/60 border-t border-day-border dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span class="text-xs font-semibold text-day-muted dark:text-slate-400" data-i18n="previewHint">اضغط لعرض الشرح والمقال الكامل بالتفصيل</span>
+        <button id="preview-open-full-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-white font-black text-sm transition-all flex items-center justify-center gap-2">
+          <span id="preview-open-full-text">اقرأ الشرح الكامل</span>
+          <span>↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTACT MODAL (STORES PRIVATELY IN FIRESTORE INBOX FOR ADMIN) ==================== -->
+  <div id="contact-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('contact-modal')">
+    <div class="modal-panel bg-white dark:bg-marine-800 w-full max-w-xl max-h-[90vh] rounded-3xl shadow-2xl border border-day-border dark:border-white/15 flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-day-border dark:border-white/10 flex items-center justify-between bg-day-surface dark:bg-marine-950/60">
+        <h3 class="text-lg font-black text-day-ink dark:text-white" data-i18n="contactModalTitle">تواصل أكاديمي ومهني</h3>
+        <button onclick="closeModal('contact-modal')" class="w-8 h-8 rounded-lg bg-day-bg dark:bg-marine-700 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+      <form onsubmit="handleContactSubmit(event)" id="contact-form" class="p-6 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-day-muted dark:text-slate-400 mb-2" data-i18n="contactRoleLabel">اختر صفتك *</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="category" value="طالب / Student" class="peer sr-only" checked required />
+              <div class="p-2.5 rounded-xl border border-day-border dark:border-white/10 bg-day-bg dark:bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleStudent">طالب</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="category" value="باحث / Researcher" class="peer sr-only" required />
+              <div class="p-2.5 rounded-xl border border-day-border dark:border-white/10 bg-day-bg dark:bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleResearcher">باحث</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="category" value="أستاذ / Professor" class="peer sr-only" required />
+              <div class="p-2.5 rounded-xl border border-day-border dark:border-white/10 bg-day-bg dark:bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleProfessor">أستاذ</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="category" value="تعاون / Collaboration" class="peer sr-only" required />
+              <div class="p-2.5 rounded-xl border border-day-border dark:border-white/10 bg-day-bg dark:bg-marine-900 peer-checked:border-caramel peer-checked:bg-caramel/20 text-center font-extrabold text-xs transition" data-i18n="roleCollab">تعاون</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-day-muted dark:text-slate-400 mb-1" data-i18n="contactSubjectLabel">الموضوع *</label>
+            <input type="text" id="contact-subject" required maxlength="120" class="w-full px-4 py-2.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-day-muted dark:text-slate-400 mb-1" data-i18n="contactEmailLabel">وسيلة تواصل للرد (اختياري)</label>
+            <input type="text" id="contact-email" maxlength="100" placeholder="بريد أو حساب للتواصل..." class="w-full px-4 py-2.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-day-muted dark:text-slate-400 mb-1" data-i18n="contactMsgLabel">نص الرسالة *</label>
+          <textarea id="contact-message" rows="4" required maxlength="2000" class="w-full px-4 py-2.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-caramel"></textarea>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-caramel/30 flex items-center justify-between gap-3">
+          <label class="text-xs font-extrabold text-caramel-dark dark:text-caramel-light">
+            <span data-i18n="captchaLabel">التحقق البشري (CAPTCHA): كم يساوي</span> <span id="captcha-question" class="text-day-ink dark:text-white"></span>؟
+          </label>
+          <input type="number" id="captcha-answer" required class="w-20 px-3 py-1.5 rounded-lg bg-white dark:bg-marine-800 border border-day-border dark:border-white/15 text-sm text-center font-bold focus:outline-none focus:ring-2 focus:ring-caramel" />
+        </div>
+
+        <p class="text-[11px] text-day-muted dark:text-slate-400 leading-relaxed" data-i18n="privacyNote">
+          سياسة الخصوصية: رسالتك تُرسل عبر اتصال HTTPS مشفر إلى صندوق الإدارة الخاص ولا تُعرض لأي زائر آخر.
+        </p>
+
+        <button type="submit" id="contact-submit-btn" class="w-full py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-white font-black text-sm transition" data-i18n="contactSendBtn">
+          إرسال الرسالة
+        </button>
+        <div id="contact-status" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL (HIDDEN EMAIL - NO PREFILLED VALUE, NO SIGNUP) ==================== -->
+  <div id="admin-login-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('admin-login-modal')">
+    <div class="modal-panel bg-white dark:bg-marine-800 w-full max-w-[calc(100vw-2rem)] sm:max-w-sm rounded-3xl shadow-2xl border border-day-border dark:border-white/15 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black text-day-ink dark:text-white" data-i18n="adminLoginTitle">دخول الإدارة الموثّق</h3>
+        <button onclick="closeModal('admin-login-modal')" class="w-8 h-8 rounded-lg bg-day-bg dark:bg-marine-700 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+
+      <button type="button" onclick="handleGoogleAdminLogin()" class="w-full py-3 mb-4 rounded-xl bg-day-bg dark:bg-white hover:bg-slate-200 dark:hover:bg-slate-100 text-slate-900 border border-day-border font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+        <span>G</span>
+        <span data-i18n="googleLoginBtn">الدخول بحساب Google</span>
+      </button>
+
+      <div class="text-center text-[11px] text-day-muted dark:text-slate-400 font-bold mb-4">— أو أدخل بياناتك الإدارية —</div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3.5" autocomplete="off">
+        <input type="email" id="admin-email-input" required placeholder="البريد الإلكتروني الإداري"
+               class="w-full px-4 py-2.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
+        <input type="password" id="admin-pass-input" required autocomplete="current-password" placeholder="كلمة المرور"
+               class="w-full px-4 py-2.5 rounded-xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
+        <p id="admin-login-error" class="hidden text-xs text-red-500 font-bold"></p>
+        <button type="submit" id="admin-login-btn" class="w-full py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-white font-black text-sm transition" data-i18n="adminLoginBtn">
+          تسجيل الدخول
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SITE-WIDE LIVE SETTINGS MODAL (ADMIN) ==================== -->
+  <div id="site-settings-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('site-settings-modal')">
+    <div class="modal-panel bg-marine-900 text-white w-full max-w-xl max-h-[90vh] rounded-3xl shadow-2xl border border-caramel/30 flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-marine-950 border-b border-white/10 flex items-center justify-between">
+        <h3 class="text-lg font-black text-caramel-light">🎨 تعديل نصوص وإحصائيات الموقع بالكامل</h3>
+        <button onclick="closeModal('site-settings-modal')" class="w-8 h-8 rounded-lg bg-marine-800 flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+      <form onsubmit="handleSaveSiteSettings(event)" class="p-6 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1">العنوان الرئيسي في الواجهة</label>
+          <input type="text" id="set-hero-headline" class="w-full px-4 py-2.5 rounded-xl bg-marine-800 border border-white/10 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1">النص التعريفي في الواجهة</label>
+          <textarea id="set-hero-intro" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-marine-800 border border-white/10 text-sm text-white"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">رقم إجمالي المتابعين المعروض</label>
+            <input type="text" id="set-followers-display" placeholder="1,000,000 (مليون)" class="w-full px-4 py-2.5 rounded-xl bg-marine-800 border border-white/10 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-400 mb-1">رابط حجز الجلسات (واتساب)</label>
+            <input type="url" id="set-booking-url" class="w-full px-4 py-2.5 rounded-xl bg-marine-800 border border-white/10 text-sm text-white" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-caramel hover:bg-caramel-dark text-marine-950 font-black text-sm transition">
+          حفظ تغييرات الموقع سحابياً
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-20 start-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-caramel text-white text-sm font-black shadow-2xl"></div>
+
+  <!-- ==================== APPLICATION LOGIC + FIREBASE AUTH & FIRESTORE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, addDoc, onSnapshot, query, orderBy, arrayUnion, increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCk6sB0gVoWTl7CGJYdQSpHQFHjFEFSHqw",
+      authDomain: "sam-psychology.firebaseapp.com",
+      projectId: "sam-psychology",
+      storageBucket: "sam-psychology.firebasestorage.app",
+      messagingSenderId: "146877204402",
+      appId: "1:146877204402:web:76af83097d76bc3c1806ab",
+      measurementId: "G-88MHBXJYF8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Native scrolling for rock-solid iOS/Android touch & textarea cursor behavior
+    const lenis = null;
+
+    window.addEventListener("scroll", () => {
+      const bar = document.getElementById("reading-progress");
+      if (!activeArticleObj || bar.classList.contains("hidden")) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0) + "%";
+    });
+
+    let revealObserver = null;
+    function initScrollReveals() {
+      if (revealObserver) revealObserver.disconnect();
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: "0px 0px -20px 0px" });
+
+      document.querySelectorAll(".reveal-item").forEach((el, idx) => {
+        el.style.transitionDelay = `${Math.min(idx % 5, 4) * 60}ms`;
+        revealObserver.observe(el);
+      });
+    }
+
+    // ==================== SECURITY, YOUTUBE & IMAGE HELPERS ====================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isSafeUrl(url) {
+      if (!url) return false;
+      if (url.startsWith("data:")) return true;
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch { return false; }
+    }
+
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return "";
+      try {
+        const u = new URL(url);
+        let id = "";
+        if (u.hostname.includes("youtu.be")) id = u.pathname.slice(1).split("/")[0];
+        else if (u.pathname.includes("/shorts/")) id = u.pathname.split("/shorts/")[1].split("/")[0];
+        else if (u.pathname.includes("/embed/")) id = u.pathname.split("/embed/")[1].split("/")[0];
+        else id = u.searchParams.get("v") || "";
+        return id ? `https://www.youtube.com/embed/${encodeURIComponent(id)}` : "";
+      } catch { return ""; }
+    }
+
+    function base64ToBlobUrl(dataUrl) {
+      try {
+        const parts = dataUrl.split(",");
+        if (parts.length < 2) return dataUrl;
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : "application/pdf";
+        const byteString = atob(parts[1]);
+        const ab = new ArrayBuffer(byteString.length);
+        const ia = new Uint8Array(ab);
+        for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+        return URL.createObjectURL(new Blob([ab], { type: mime }));
+      } catch { return dataUrl; }
+    }
+
+    window.handleImgFallback = function (imgEl, initials) {
+      imgEl.onerror = null;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#112240"/><stop offset="100%" stop-color="#1E3A5F"/></linearGradient></defs><rect width="120" height="120" fill="url(#g)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#D4A373" font-family="sans-serif" font-weight="800" font-size="36">${encodeURIComponent(initials || "SP")}</text></svg>`;
+      imgEl.src = "data:image/svg+xml;charset=utf-8," + svg;
+    };
+
+    // ==================== 1. TRANSLATIONS (AR / EN / FR) ====================
+    const I18N = {
+      ar: {
+        roleBadge: "مختص في الصحة النفسية",
+        slogan: "وجهتك للتوازن النفسي",
+        heroHeadline: "اكتشف عمق النفس البشرية واستعد توازنك بوعي علمي",
+        heroIntro: "منصة نفسية رقمية مستقلة تجمع مدارس علم النفس، تقنيات العلاج الحديثة، آباء علم النفس، الأبحاث العلمية الموثقة، الكتب، والاستشارات الفردية بسرية تامة.",
+        browseResearch: "تصفح المدارس النفسية",
+        bookNavBtn: "احجز جلسة",
+        bookFloating: "احجز جلستك الآن",
+        openStudioBtn: "لوحة التحكم الكاملة",
+        searchPlaceholder: "ابحث في المدارس، تقنيات العلاج، آباء علم النفس، الأبحاث...",
+        searchResultsTitle: "نتائج البحث",
+        socialTitle: "تواصل معي على منصاتي",
+        totalFollowersLabel: "إجمالي المتابعين",
+        researchCountLabel: "محتوى علمي",
+        liveVisitorsLabel: "عدد الزوار المباشر (Live)",
+        liveStatsTitle: "إحصائيات مباشرة",
+        aboutPlatformTitle: "نبذة عن المنصة ومشواري",
+        aboutPlatformText: "أطلقت منصة Sam psychology لتكون أرشيفاً علمياً ومساحة آمنة لتبسيط علم النفس وكسر الوصمة، من خلال أبحاث أكاديمية، شروحات تفاعلية، كتب، ومرافقة نفسية فردية.",
+        latestPreviewTitle: "أحدث المنشورات والأبحاث",
+        schoolsTitle: "مدارس علم النفس",
+        schoolsSubtitle: "اسحب البطاقة بنعومة يميناً أو يساراً للتنقل، واضغط على الصورة لقراءة الشرح الشامل والمفصل",
+        swipeHint: "← اسحب البطاقة بنعومة أو اضغط عليها للشرح الكامل →",
+        founderLabel: "المؤسس الرئيسي",
+        contributorsLabel: "أبرز المساهمين",
+        therapyTitle: "تقنيات العلاج النفسي",
+        therapySubtitle: "اضغط على أي تقنية علاجية لعرض الملخص ثم المقال الكامل بالتفصيل",
+        fathersTitle: "آباء علم النفس",
+        fathersSubtitle: "سير ذاتية وبيوغرافيا مفصلة لأبرز العلماء الذين أسسوا علم النفس الحديث",
+        exploreMore: "اقرأ الشرح الكامل بالتفصيل",
+        readFull: "معاينة سريعة",
+        previewHint: "اضغط للانتقال إلى المقال الكامل بالتفصيل",
+        backToSection: "العودة إلى القسم",
+        attachedFileBadge: "📎 ملف مرفق",
+        downloadFileBtn: "⬇ تحميل / فتح الملف",
+        sourcesHeading: "المصادر والمراجع",
+        bookingBadge: "استشارات نفسية بسرية تامة",
+        bookingTitle: "هل تبحث عن مساحة آمنة لاستعادة توازنك النفسي؟ احجز جلستك الآن",
+        bookingDesc: "سواء كنت تواجه ضغوطاً يومية أو تبحث عن مرافقة نفسية منظمة بسرية تامة، يمكنك حجز جلستك مباشرة عبر واتساب.",
+        bookingCta: "احجز عبر واتساب الآن",
+        contactBadge: "تواصل أكاديمي ومهني",
+        contactTitle: "هل أنت طالب، باحث، أستاذ، أو تبحث عن تعاون مهني؟",
+        contactDesc: "اضغط أدناه لاختيار صفتك وإرسال رسالتك مباشرة بسرية تامة إلى صندوق الإدارة الخاص.",
+        openContactModalBtn: "اختر صفتك وتواصل معي الآن",
+        contactModalTitle: "تواصل أكاديمي ومهني",
+        contactRoleLabel: "اختر صفتك *",
+        roleStudent: "طالب",
+        roleResearcher: "باحث",
+        roleProfessor: "أستاذ",
+        roleCollab: "تعاون",
+        contactSubjectLabel: "الموضوع *",
+        contactEmailLabel: "وسيلة تواصل للرد (اختياري)",
+        contactMsgLabel: "نص الرسالة *",
+        captchaLabel: "التحقق البشري (CAPTCHA): كم يساوي",
+        privacyNote: "سياسة الخصوصية: رسالتك تُرسل عبر اتصال HTTPS مشفر إلى صندوق الإدارة الخاص ولا تُعرض لأي زائر آخر.",
+        contactSendBtn: "إرسال الرسالة",
+        footerBio: "وجهتك للتوازن النفسي — منصة معرفية واستشارية تُعنى بالصحة النفسية، المدارس النفسية، تقنيات العلاج، آباء علم النفس، والأبحاث الموثقة.",
+        footerSections: "الأقسام",
+        rights: "جميع الحقوق محفوظة",
+        privacyShort: "حماية الخصوصية · اتصال مشفر HTTPS",
+        adminLoginTitle: "دخول الإدارة الموثّق",
+        googleLoginBtn: "الدخول بحساب Google",
+        adminLoginBtn: "تسجيل الدخول",
+        emptySection: "لا يوجد محتوى منشور في هذا القسم حالياً.",
+        contactSuccess: "تم إرسال رسالتك بنجاح إلى صندوق الإدارة الخاص! شكراً لتواصلك.",
+        contactError: "تعذر إرسال الرسالة حالياً. حاول مرة أخرى."
+      },
+      en: {
+        roleBadge: "Mental Health Specialist",
+        slogan: "Your Destination for Psychological Balance",
+        heroHeadline: "Explore Human Psychology & Restore Balance with Science",
+        heroIntro: "An independent digital psychology platform uniting schools of psychology, modern therapy techniques, fathers of psychology, documented research, and confidential 1-on-1 sessions.",
+        browseResearch: "Explore Schools",
+        bookNavBtn: "Book Session",
+        bookFloating: "Book Your Session",
+        openStudioBtn: "Full Admin Studio",
+        searchPlaceholder: "Search schools, therapies, fathers of psychology, research...",
+        searchResultsTitle: "Search Results",
+        socialTitle: "Connect With Me",
+        totalFollowersLabel: "Total Followers",
+        researchCountLabel: "Scientific Content",
+        liveVisitorsLabel: "Live Visitors",
+        liveStatsTitle: "Live Statistics",
+        aboutPlatformTitle: "About the Platform",
+        aboutPlatformText: "Sam psychology is an independent archive and safe space dedicated to evidence-based psychology, breaking stigma through research, interactive guides, books, and sessions.",
+        latestPreviewTitle: "Latest Publications & Research",
+        schoolsTitle: "Schools of Psychology",
+        schoolsSubtitle: "Soft-swipe left or right to switch, and tap any card for its comprehensive detailed guide",
+        swipeHint: "← Soft-swipe card or tap for full article →",
+        founderLabel: "Founder",
+        contributorsLabel: "Key Contributors",
+        therapyTitle: "Psychotherapy Techniques",
+        therapySubtitle: "Tap any therapy approach for its summary, then open its complete detailed breakdown",
+        fathersTitle: "Fathers of Psychology",
+        fathersSubtitle: "Detailed biographies of the pioneering minds who founded modern psychology",
+        exploreMore: "Read Full Detailed Guide",
+        readFull: "Quick Preview",
+        previewHint: "Click to read the complete detailed article",
+        backToSection: "Back to Section",
+        attachedFileBadge: "📎 Attached File",
+        downloadFileBtn: "⬇ Download / Open File",
+        sourcesHeading: "References & Sources",
+        bookingBadge: "Confidential Mental Health Support",
+        bookingTitle: "Looking for a safe space to restore your balance? Book now",
+        bookingDesc: "Whether you face daily stress or seek structured confidential guidance, book directly via WhatsApp.",
+        bookingCta: "Book via WhatsApp Now",
+        contactBadge: "Academic & Professional Inquiries",
+        contactTitle: "Student, Researcher, Professor, or Collaboration?",
+        contactDesc: "Click below to choose your role and send your message privately to the Admin Inbox.",
+        openContactModalBtn: "Choose Role & Contact Me",
+        contactModalTitle: "Academic & Professional Contact",
+        contactRoleLabel: "Select Your Role *",
+        roleStudent: "Student",
+        roleResearcher: "Researcher",
+        roleProfessor: "Professor",
+        roleCollab: "Collaboration",
+        contactSubjectLabel: "Subject *",
+        contactEmailLabel: "Contact for reply (optional)",
+        contactMsgLabel: "Message *",
+        captchaLabel: "Human Verification (CAPTCHA): What is",
+        privacyNote: "Privacy Policy: Your message is sent securely via HTTPS to the private Admin Inbox and never shown publicly.",
+        contactSendBtn: "Send Message",
+        footerBio: "Your destination for psychological balance — mental health, schools of psychology, therapies, biographies, and documented research.",
+        footerSections: "Sections",
+        rights: "All rights reserved",
+        privacyShort: "Privacy Protected · HTTPS Encrypted",
+        adminLoginTitle: "Verified Admin Login",
+        googleLoginBtn: "Sign in with Google",
+        adminLoginBtn: "Sign In",
+        emptySection: "No publications in this section yet.",
+        contactSuccess: "Message sent securely to the Admin Inbox! Thank you.",
+        contactError: "Could not send message. Please try again."
+      },
+      fr: {
+        roleBadge: "Spécialiste en santé mentale",
+        slogan: "Votre destination pour l'équilibre psychologique",
+        heroHeadline: "Explorez la psychologie humaine avec rigueur et sérénité",
+        heroIntro: "Une plateforme psychologique indépendante réunissant écoles de psychologie, thérapies modernes, pères de la psychologie, recherches et séances confidentielles.",
+        browseResearch: "Explorer les écoles",
+        bookNavBtn: "Réserver",
+        bookFloating: "Réserver une séance",
+        openStudioBtn: "Tableau Admin Complet",
+        searchPlaceholder: "Rechercher écoles, thérapies, biographies, études...",
+        searchResultsTitle: "Résultats de recherche",
+        socialTitle: "Rejoignez-moi sur mes réseaux",
+        totalFollowersLabel: "Total d'abonnés",
+        researchCountLabel: "Contenu scientifique",
+        liveVisitorsLabel: "Visiteurs en direct (Live)",
+        liveStatsTitle: "Statistiques en direct",
+        aboutPlatformTitle: "À propos de la plateforme",
+        aboutPlatformText: "Sam psychology est une archive scientifique indépendante dédiée à la sensibilisation fondée sur les preuves et à l'accompagnement psychologique confidentiel.",
+        latestPreviewTitle: "Dernières publications et recherches",
+        schoolsTitle: "Écoles de Psychologie",
+        schoolsSubtitle: "Glissez doucement à gauche ou à droite, puis cliquez sur une carte pour son article complet",
+        swipeHint: "← Glissez doucement ou cliquez pour l'article complet →",
+        founderLabel: "Fondateur",
+        contributorsLabel: "Contributeurs majeurs",
+        therapyTitle: "Techniques de Psychothérapie",
+        therapySubtitle: "Cliquez sur une approche pour son résumé, puis ouvrez son guide complet détaillé",
+        fathersTitle: "Pères de la Psychologie",
+        fathersSubtitle: "Biographies détaillées des pionniers qui ont fondé la psychologie moderne",
+        exploreMore: "Lire l'article complet détaillé",
+        readFull: "Aperçu rapide",
+        previewHint: "Cliquez pour ouvrir l'article complet",
+        backToSection: "Retour à la section",
+        attachedFileBadge: "📎 Fichier joint",
+        downloadFileBtn: "⬇ Télécharger / Ouvrir",
+        sourcesHeading: "Références et sources",
+        bookingBadge: "Soutien psychologique confidentiel",
+        bookingTitle: "Vous cherchez un espace sûr pour retrouver votre équilibre ?",
+        bookingDesc: "Réservez directement votre séance confidentielle via WhatsApp.",
+        bookingCta: "Réserver sur WhatsApp",
+        contactBadge: "Contact Académique & Professionnel",
+        contactTitle: "Étudiant, Chercheur, Professeur ou Collaboration ?",
+        contactDesc: "Cliquez ci-dessous pour choisir votre profil et envoyer votre message en toute confidentialité.",
+        openContactModalBtn: "Choisir votre profil et contacter",
+        contactModalTitle: "Contact Académique & Professionnel",
+        contactRoleLabel: "Choisissez votre profil *",
+        roleStudent: "Étudiant",
+        roleResearcher: "Chercheur",
+        roleProfessor: "Professeur",
+        roleCollab: "Collaboration",
+        contactSubjectLabel: "Sujet *",
+        contactEmailLabel: "Contact pour réponse (optionnel)",
+        contactMsgLabel: "Message *",
+        captchaLabel: "Vérification humaine (CAPTCHA) : Combien font",
+        privacyNote: "Confidentialité : Votre message est transmis via HTTPS vers la boîte privée de l'administrateur.",
+        contactSendBtn: "Envoyer le message",
+        footerBio: "Votre destination pour l'équilibre psychologique — santé mentale, écoles, thérapies, biographies et recherche.",
+        footerSections: "Sections",
+        rights: "Tous droits réservés",
+        privacyShort: "Confidentialité · Connexion HTTPS",
+        adminLoginTitle: "Connexion Admin Vérifiée",
+        googleLoginBtn: "Connexion avec Google",
+        adminLoginBtn: "Se connecter",
+        emptySection: "Aucun contenu publié dans cette section.",
+        contactSuccess: "Message envoyé dans la boîte privée ! Merci.",
+        contactError: "Échec de l'envoi. Veuillez réessayer."
+      }
+    };
+
+    // ==================== 2. CORE SECTIONS (INCLUDING FATHERS OF PSYCHOLOGY) ====================
+    const CORE_SECTIONS = [
+      { id: "home", ar: "الرئيسية", en: "Home", fr: "Accueil" },
+      { id: "schools", ar: "مدارس علم النفس", en: "Schools of Psychology", fr: "Écoles de Psychologie" },
+      { id: "therapies", ar: "تقنيات العلاج", en: "Therapy Techniques", fr: "Techniques de Thérapie" },
+      { id: "fathers", ar: "آباء علم النفس", en: "Fathers of Psychology", fr: "Pères de la Psychologie" },
+      { id: "research", ar: "الأبحاث", en: "Research", fr: "Recherches" },
+      { id: "articles", ar: "المقالات", en: "Articles", fr: "Articles" },
+      { id: "books", ar: "كتب", en: "Books", fr: "Livres" },
+      { id: "news", ar: "آخر الأخبار", en: "News", fr: "Actualités" }
+    ];
+
+    // ==================== 3. RICH SCHOOLS OF PSYCHOLOGY (WITH FULL DETAILED ARTICLES) ====================
+    const SEED_SCHOOLS = [
+      {
+        id: "school-psychoanalysis",
+        year: "1896",
+        bgImage: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "سيغموند فرويد", en: "Sigmund Freud", fr: "Sigmund Freud" },
+          initials: "SF",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Sigmund_Freud%2C_by_Max_Halberstadt_%28cropped%29.jpg/440px-Sigmund_Freud%2C_by_Max_Halberstadt_%28cropped%29.jpg"
+        },
+        contributors: [
+          { name: { ar: "كارل يونغ", en: "Carl Jung", fr: "Carl Jung" }, initials: "CJ", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/CGJung.jpg/330px-CGJung.jpg" },
+          { name: { ar: "ألفرد أدلر", en: "Alfred Adler", fr: "Alfred Adler" }, initials: "AA", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Alfred_Adler.jpg/330px-Alfred_Adler.jpg" },
+          { name: { ar: "آنا فرويد", en: "Anna Freud", fr: "Anna Freud" }, initials: "AF", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Anna_Freud_1957.jpg/330px-Anna_Freud_1957.jpg" }
+        ],
+        i18n: {
+          ar: {
+            title: "مدرسة التحليل النفسي",
+            summary: "تركز على اللاشعور، الصراعات النفسية الداخلية، وتجارب الطفولة المبكرة في تشكيل الشخصية والسلوك الإنساني.",
+            concepts: ["اللاشعور", "الهو والأنا والأنا الأعلى", "آليات الدفاع", "تفسير الأحلام"],
+            fullHtml: `
+              <h3>1. النشأة والسياق التاريخي</h3>
+              <p>نشأت مدرسة التحليل النفسي في فيينا أواخر القرن التاسع عشر على يد طبيب الأعصاب النمساوي <strong>سيغموند فرويد</strong>، بعد دراسته لحالات الهستيريا بالتعاون مع جوزيف بروير. مثّلت هذه المدرسة ثورة معرفية حين نقلت بؤرة الاهتمام من الوعي السطحي إلى أعماق <strong>اللاشعور</strong>.</p>
+              <h3>2. البنية الثلاثية للشخصية</h3>
+              <ul>
+                <li><strong>الهو (Id):</strong> مستودع الغرائز والدوافع الفطرية، يعمل وفق مبدأ اللذة والإشباع الفوري.</li>
+                <li><strong>الأنا (Ego):</strong> الجانب العقلاني الواعي الذي يوازن بين رغبات الهو ومتطلبات الواقع (مبدأ الواقع).</li>
+                <li><strong>الأنا الأعلى (Superego):</strong> الضمير الأخلاقي والقيم المكتسبة من الأسرة والمجتمع.</li>
+              </ul>
+              <h3>3. التقنيات العلاجية وآليات الدفاع</h3>
+              <p>استخدم التحليل النفسي تقنيات مثل <strong>التداعي الحر</strong>، <strong>تفسير الأحلام</strong>، وتحليل <strong>التحويل (Transference)</strong>، كما صاغ مفهوم آليات الدفاع النفسي (الكبت، الإسقاط، الإنكار، التسامي) التي طورتها لاحقاً آنا فرويد.</p>
+              <h3>4. تطور المدرسة والمساهمون</h3>
+              <p>تفرعت عن المدرسة تيارات كبرى مثل علم النفس التحليلي لدى <strong>كارل يونغ</strong> (اللاشعور الجمعي والظل)، وعلم النفس الفردي لدى <strong>ألفرد أدلر</strong> (عقدة النقص والسعي للتفوق).</p>
+            `
+          },
+          en: {
+            title: "Psychoanalytic School",
+            summary: "Explores the unconscious mind, early childhood dynamics, and conflicts between the Id, Ego, and Superego.",
+            concepts: ["Unconscious", "Id / Ego / Superego", "Defense Mechanisms", "Dreams"],
+            fullHtml: `<h3>1. Historical Origins</h3><p>Founded in Vienna by <strong>Sigmund Freud</strong> in the 1890s, psychoanalysis revolutionized psychology by demonstrating how unconscious motives and early childhood experiences shape adult personality.</p><h3>2. Structural Model</h3><ul><li><strong>Id:</strong> Instinctual drives operating on the pleasure principle.</li><li><strong>Ego:</strong> Reality-oriented mediator.</li><li><strong>Superego:</strong> Internalized moral standards.</li></ul><h3>3. Key Contributors</h3><p>Expanded by <strong>Carl Jung</strong> (Collective Unconscious), <strong>Alfred Adler</strong> (Individual Psychology), and <strong>Anna Freud</strong> (Defense Mechanisms).</p>`
+          },
+          fr: {
+            title: "École Psychanalytique",
+            summary: "Explore l'inconscient, la petite enfance et les conflits psychiques entre le Ça, le Moi et le Surmoi.",
+            concepts: ["Inconscient", "Ça / Moi / Surmoi", "Défenses", "Rêves"],
+            fullHtml: `<h3>1. Origines</h3><p>Fondée par <strong>Sigmund Freud</strong> à Vienne, la psychanalyse place l'inconscient et l'enfance au cœur de la compréhension humaine.</p><h3>2. Contributeurs</h3><p>Enrichie par <strong>Carl Jung</strong>, <strong>Alfred Adler</strong> et <strong>Anna Freud</strong>.</p>`
+          }
+        }
+      },
+      {
+        id: "school-behaviorism",
+        year: "1913",
+        bgImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "جون واطسون", en: "John B. Watson", fr: "John B. Watson" },
+          initials: "JW",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/John_Broadus_Watson.JPG/440px-John_Broadus_Watson.JPG"
+        },
+        contributors: [
+          { name: { ar: "ب. ف. سكينر", en: "B. F. Skinner", fr: "B. F. Skinner" }, initials: "BS", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/B.F._Skinner_at_Harvard_circa_1950.jpg/330px-B.F._Skinner_at_Harvard_circa_1950.jpg" },
+          { name: { ar: "إيفان بافلوف", en: "Ivan Pavlov", fr: "Ivan Pavlov" }, initials: "IP", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Ivan_Pavlov_NLM3.jpg/330px-Ivan_Pavlov_NLM3.jpg" },
+          { name: { ar: "ألبرت باندورا", en: "Albert Bandura", fr: "Albert Bandura" }, initials: "AB", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Albert_Bandura_Psychologist.jpg/330px-Albert_Bandura_Psychologist.jpg" }
+        ],
+        i18n: {
+          ar: {
+            title: "المدرسة السلوكية",
+            summary: "تركز على دراسة السلوك الظاهر القابل للقياس والملاحظة، وكيف تشكّله البيئة عبر التعلّم والإشراط والتعزيز.",
+            concepts: ["المثير والاستجابة", "الإشراط الكلاسيكي", "الإشراط الإجرائي", "التعزيز"],
+            fullHtml: `
+              <h3>1. النشأة والبيان السلوكي (1913)</h3>
+              <p>أطلق <strong>جون واطسون</strong> المدرسة السلوكية عام 1913 مطالباً بتحويل علم النفس إلى علم طبيعي موضوعي يدرس السلوك الظاهر فقط بعيداً عن الاستبطان الذاتي.</p>
+              <h3>2. ركائز التعلّم السلوكي</h3>
+              <ul>
+                <li><strong>الإشراط الكلاسيكي (إيفان بافلوف):</strong> ربط مثير محايد بمثير طبيعي لإنتاج استجابة شرطية.</li>
+                <li><strong>الإشراط الإجرائي (ب. ف. سكينر):</strong> تشكيل السلوك وتعديله عبر التعزيز الإيجابي والسلبي والعقاب.</li>
+                <li><strong>التعلّم الاجتماعي (ألبرت باندورا):</strong> اكتساب السلوك عبر الملاحظة والنمذجة.</li>
+              </ul>
+              <h3>3. التطبيقات العيادية</h3>
+              <p>أثمرت المدرسة السلوكية عن تقنيات فعّالة جداً مثل التعرض التدريجي لعلاج الرهاب، وتعديل السلوك لدى الأطفال، وبرامج إدارة العادات.</p>
+            `
+          },
+          en: {
+            title: "Behaviorism",
+            summary: "Studies observable, measurable behavior shaped by environmental conditioning and reinforcement.",
+            concepts: ["Stimulus-Response", "Classical Conditioning", "Operant Conditioning", "Reinforcement"],
+            fullHtml: `<h3>1. Origins (1913)</h3><p>Launched by <strong>John B. Watson</strong> to establish psychology as an objective experimental science focused on observable behavior.</p><h3>2. Core Mechanisms</h3><ul><li><strong>Ivan Pavlov:</strong> Classical conditioning.</li><li><strong>B. F. Skinner:</strong> Operant conditioning & reinforcement schedules.</li><li><strong>Albert Bandura:</strong> Social learning & modeling.</li></ul>`
+          },
+          fr: {
+            title: "Béhaviorisme",
+            summary: "Étudie exclusivement les comportements observables façonnés par le conditionnement et le renforcement.",
+            concepts: ["Stimulus-Réponse", "Conditionnement", "Renforcement", "Observation"],
+            fullHtml: `<h3>1. Origines</h3><p>Lancé par <strong>John B. Watson</strong> en 1913, puis enrichi par <strong>Pavlov</strong>, <strong>Skinner</strong> et <strong>Bandura</strong>.</p>`
+          }
+        }
+      },
+      {
+        id: "school-cognitive",
+        year: "1956",
+        bgImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "أولريك نايسر", en: "Ulric Neisser", fr: "Ulric Neisser" },
+          initials: "UN",
+          photo: "https://upload.wikimedia.org/wikipedia/en/2/23/Ulric_Neisser.jpg"
+        },
+        contributors: [
+          { name: { ar: "جان بياجيه", en: "Jean Piaget", fr: "Jean Piaget" }, initials: "JP", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Jean_Piaget_in_Ann_Arbor.png/330px-Jean_Piaget_in_Ann_Arbor.png" },
+          { name: { ar: "آرون بيك", en: "Aaron T. Beck", fr: "Aaron T. Beck" }, initials: "AB", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Aaron_T._Beck.jpg/330px-Aaron_T._Beck.jpg" },
+          { name: { ar: "ليف فيغوتسكي", en: "Lev Vygotsky", fr: "Lev Vygotski" }, initials: "LV", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Lev-Semyonovich-Vygotsky-1896-1934.jpg/330px-Lev-Semyonovich-Vygotsky-1896-1934.jpg" }
+        ],
+        i18n: {
+          ar: {
+            title: "المدرسة المعرفية",
+            summary: "تدرس العمليات العقلية الداخلية كالانتباه، الإدراك، الذاكرة، التفكير، وتأثير الأفكار في توليد المشاعر.",
+            concepts: ["معالجة المعلومات", "المخططات المعرفية", "التشوهات الفكرية", "الذاكرة"],
+            fullHtml: `
+              <h3>1. الثورة المعرفية (خمسينيات القرن العشرين)</h3>
+              <p>ظهرت المدرسة المعرفية كرد فعل على اختزال السلوكية للإنسان في «صندوق أسود». وصاغ <strong>أولريك نايسر</strong> كتابه المرجعي «علم النفس المعرفي» عام 1967 ليضع العقل والعمليات الذهنية في قلب البحث العلمي.</p>
+              <h3>2. كيف يفسّر المعرفيون الاضطراب النفسي؟</h3>
+              <p>بيّن <strong>آرون بيك</strong> أن الأفكار التلقائية السلبية والتشوهات المعرفية (مثل التعميم المفرط أو التفكير الكارثي) هي المحرك الأساسي للاكتئاب والقلق، مما مهّد لولادة العلاج المعرفي السلوكي (CBT).</p>
+              <h3>3. النمو المعرفي</h3>
+              <p>قدّم <strong>جان بياجيه</strong> مراحل النمو المعرفي لدى الطفل، بينما ركّز <strong>فيغوتسكي</strong> على الدور الاجتماعي والثقافي في بناء المعرفة.</p>
+            `
+          },
+          en: {
+            title: "Cognitive Psychology",
+            summary: "Examines internal mental processes including attention, memory, perception, and how thoughts shape emotions.",
+            concepts: ["Information Processing", "Schemas", "Cognitive Distortions", "Memory"],
+            fullHtml: `<h3>1. The Cognitive Revolution</h3><p>Pioneered by <strong>Ulric Neisser</strong>, cognitive psychology opened the 'black box' of the mind to study perception, memory, language, and reasoning.</p><h3>2. Clinical Impact</h3><p><strong>Aaron T. Beck</strong> translated cognitive principles into CBT, transforming modern psychotherapy.</p>`
+          },
+          fr: {
+            title: "Psychologie Cognitive",
+            summary: "Étudie les processus mentaux internes tels que l'attention, la mémoire, la perception et le raisonnement.",
+            concepts: ["Traitement de l'info", "Schémas", "Biais cognitifs", "Mémoire"],
+            fullHtml: `<h3>1. La révolution cognitive</h3><p>Structurée par <strong>Ulric Neisser</strong>, <strong>Jean Piaget</strong> et <strong>Aaron T. Beck</strong>.</p>`
+          }
+        }
+      },
+      {
+        id: "school-humanistic",
+        year: "1954",
+        bgImage: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "أبراهام ماسلو", en: "Abraham Maslow", fr: "Abraham Maslow" },
+          initials: "AM",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Abraham_Maslow.jpg/440px-Abraham_Maslow.jpg"
+        },
+        contributors: [
+          { name: { ar: "كارل روجرز", en: "Carl Rogers", fr: "Carl Rogers" }, initials: "CR", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Carl_Ransom_Rogers.jpg/330px-Carl_Ransom_Rogers.jpg" },
+          { name: { ar: "فيكتور فرانكل", en: "Viktor Frankl", fr: "Viktor Frankl" }, initials: "VF", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Viktor_Frankl2.jpg/330px-Viktor_Frankl2.jpg" }
+        ],
+        i18n: {
+          ar: {
+            title: "المدرسة الإنسانية",
+            summary: "القوة الثالثة في علم النفس؛ تؤمن بالإرادة الحرة، القيمة الفطرية للإنسان، وقدرته على النمو وتحقيق الذات.",
+            concepts: ["هرم الحاجات", "تحقيق الذات", "التقبل غير المشروط", "المعنى"],
+            fullHtml: `
+              <h3>1. القوة الثالثة في علم النفس</h3>
+              <p>نشأت المدرسة الإنسانية في خمسينيات القرن العشرين على يد <strong>أبراهام ماسلو</strong> و<strong>كارل روجرز</strong> لتتجاوز الحتمية الغريزية في التحليل النفسي والحتمية البيئية في السلوكية.</p>
+              <h3>2. المبادئ الأساسية</h3>
+              <ul>
+                <li><strong>هرم ماسلو للحاجات:</strong> يتدرج الإنسان من الحاجات الفسيولوجية والأمان والانتماء والتقدير وصولاً إلى <strong>تحقيق الذات</strong>.</li>
+                <li><strong>العلاج المتمركز حول العميل (كارل روجرز):</strong> يقوم على التعاطف العميق، الصدق، والتقبل الإيجابي غير المشروط.</li>
+                <li><strong>العلاج بالمعنى (فيكتور فرانكل):</strong> البحث عن المعنى هو الدافع الأسمى للصمود النفسي.</li>
+              </ul>
+            `
+          },
+          en: {
+            title: "Humanistic Psychology",
+            summary: "The Third Force emphasizing free will, human dignity, personal growth, and self-actualization.",
+            concepts: ["Hierarchy of Needs", "Self-Actualization", "Empathy", "Meaning"],
+            fullHtml: `<h3>1. The Third Force</h3><p>Championed by <strong>Abraham Maslow</strong> and <strong>Carl Rogers</strong>, emphasizing innate human potential, unconditional positive regard, and self-actualization.</p>`
+          },
+          fr: {
+            title: "Psychologie Humaniste",
+            summary: "Centrée sur le libre arbitre, la croissance personnelle et l'accomplissement de soi.",
+            concepts: ["Pyramide des besoins", "Accomplissement", "Empathie", "Sens"],
+            fullHtml: `<h3>1. La troisième force</h3><p>Portée par <strong>Abraham Maslow</strong>, <strong>Carl Rogers</strong> et <strong>Viktor Frankl</strong>.</p>`
+          }
+        }
+      },
+      {
+        id: "school-gestalt",
+        year: "1912",
+        bgImage: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80",
+        founder: {
+          name: { ar: "ماكس فيرتهايمر", en: "Max Wertheimer", fr: "Max Wertheimer" },
+          initials: "MW",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Max_Wertheimer.jpg/440px-Max_Wertheimer.jpg"
+        },
+        contributors: [
+          { name: { ar: "فولفغانغ كوهلر", en: "Wolfgang Köhler", fr: "Wolfgang Köhler" }, initials: "WK", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Wolfgang_K%C3%B6hler.jpg/330px-Wolfgang_K%C3%B6hler.jpg" },
+          { name: { ar: "كورت كوفكا", en: "Kurt Koffka", fr: "Kurt Koffka" }, initials: "KK", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Kurt_Koffka.jpg/330px-Kurt_Koffka.jpg" }
+        ],
+        i18n: {
+          ar: {
+            title: "مدرسة الجشطالت",
+            summary: "تقوم على مبدأ أن «الكل أكبر من مجموع أجزائه»؛ فالعقل يدرك الخبرات كأنماط كلية مترابطة.",
+            concepts: ["الإدراك الكلي", "الاستبصار", "الشكل والأرضية", "هنا والآن"],
+            fullHtml: `<h3>1. المبدأ الجوهري</h3><p>تأسست في ألمانيا عام 1912 على يد <strong>ماكس فيرتهايمر</strong> وزميليه <strong>كوهلر</strong> و<strong>كوفكا</strong>. أثبتت أن الإدراك البشري ينظّم المثيرات في صيغ كلية ذات معنى (قوانين التقارب، التشابه، الإغلاق، والاستمرار).</p><h3>2. التعلّم بالاستبصار</h3><p>أظهر كوهلر أن حل المشكلات يحدث عبر إعادة تنظيم مفاجئة للمجال الإدراكي تُسمى <strong>الاستبصار (Insight)</strong>.</p>`
+          },
+          en: {
+            title: "Gestalt Psychology",
+            summary: "Grounded in 'the whole is greater than the sum of its parts,' studying holistic perception and insight.",
+            concepts: ["Holistic Perception", "Insight", "Figure-Ground", "Here & Now"],
+            fullHtml: `<h3>1. Core Principle</h3><p>Founded in 1912 by <strong>Max Wertheimer</strong>, <strong>Wolfgang Köhler</strong>, and <strong>Kurt Koffka</strong>, explaining how the brain organizes perception into unified wholes.</p>`
+          },
+          fr: {
+            title: "Psychologie de la Gestalt",
+            summary: "Le tout est supérieur à la somme de ses parties : étude de la perception globale.",
+            concepts: ["Perception globale", "Insight", "Figure-Fond", "Ici et maintenant"],
+            fullHtml: `<h3>1. Principe</h3><p>Fondée en 1912 par <strong>Max Wertheimer</strong>, <strong>Köhler</strong> et <strong>Koffka</strong>.</p>`
+          }
+        }
+      }
+    ];
+
+    // ==================== 4. EXPANDED THERAPY TECHNIQUES (8 FULL APPROACHES) ====================
+    const SEED_THERAPIES = [
+      {
+        id: "therapy-cbt", code: "CBT",
+        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80",
+        founder: "Aaron T. Beck (1960s)",
+        i18n: {
+          ar: {
+            title: "العلاج المعرفي السلوكي (CBT)",
+            short: "يركز على العلاقة بين الأفكار والمشاعر والسلوك لإعادة صياغة الأفكار السلبية التلقائية.",
+            fullHtml: `<h3>1. النشأة والتعريف</h3><p>طوّره الطبيب النفسي <strong>آرون بيك</strong> في الستينيات، وهو أكثر العلاجات النفسية المدعومة بالأدلة العلمية.</p><h3>2. كيف يعمل؟</h3><p>يساعد العميل على رصد الأفكار التلقائية والتشوهات المعرفية، اختبارها منطقياً، وتطبيق تجارب سلوكية عملية لتغيير أنماط التجنب.</p><h3>3. أبرز الاستخدامات</h3><ul><li>الاكتئاب واضطرابات القلق العام</li><li>الرهاب ونوبات الهلع والوسواس القهري</li><li>الأرق وإدارة الضغوط اليومية</li></ul>`
+          },
+          en: { title: "Cognitive Behavioral Therapy (CBT)", short: "Reshapes maladaptive thoughts and behaviors through structured evidence-based exercises.", fullHtml: `<h3>Overview</h3><p>Developed by <strong>Aaron T. Beck</strong>, CBT targets cognitive distortions and avoidance patterns to treat depression, anxiety, OCD, and panic.</p>` },
+          fr: { title: "Thérapie Cognitivo-Comportementale (CBT)", short: "Restructure les pensées automatiques et comportements dysfonctionnels.", fullHtml: `<h3>Présentation</h3><p>Développée par <strong>Aaron T. Beck</strong> pour traiter la dépression, l'anxiété et les phobies.</p>` }
+        }
+      },
+      {
+        id: "therapy-dbt", code: "DBT",
+        image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+        founder: "Marsha Linehan (1980s)",
+        i18n: {
+          ar: {
+            title: "العلاج الجدلي السلوكي (DBT)",
+            short: "يوازن بين التقبل والتغيير عبر 4 وحدات مهارية لتنظيم الانفعالات الحادة وتحمل الضيق.",
+            fullHtml: `<h3>1. النشأة</h3><p>طورته <strong>مارشا لينهان</strong> خصيصاً للأشخاص ذوي الحساسية الانفعالية العالية.</p><h3>2. الوحدات الأربع</h3><ul><li><strong>اليقظة الذهنية (Mindfulness)</strong></li><li><strong>تحمل الضيق (Distress Tolerance)</strong></li><li><strong>تنظيم الانفعالات (Emotion Regulation)</strong></li><li><strong>الفعالية في العلاقات (Interpersonal Effectiveness)</strong></li></ul>`
+          },
+          en: { title: "Dialectical Behavior Therapy (DBT)", short: "Balances acceptance and change via 4 skill modules for intense emotions.", fullHtml: `<h3>Overview</h3><p>Created by <strong>Marsha Linehan</strong>, teaching Mindfulness, Distress Tolerance, Emotion Regulation, and Interpersonal Effectiveness.</p>` },
+          fr: { title: "Thérapie Comportementale Dialectique (DBT)", short: "Équilibre acceptation et changement pour réguler les émotions intenses.", fullHtml: `<h3>Présentation</h3><p>Créée par <strong>Marsha Linehan</strong> autour de 4 modules pratiques.</p>` }
+        }
+      },
+      {
+        id: "therapy-emdr", code: "EMDR",
+        image: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1000&q=80",
+        founder: "Francine Shapiro (1987)",
+        i18n: {
+          ar: {
+            title: "إزالة التحسس وإعادة المعالجة بحركة العين (EMDR)",
+            short: "تقنية عصبية متخصصة لمعالجة الذكريات الصادمة العالقة عبر التحفيز الثنائي للدماغ.",
+            fullHtml: `<h3>1. النشأة</h3><p>اكتشفته <strong>فرانسين شابيرو</strong> عام 1987 ويُعد من العلاجات الأولى الموصى بها عالمياً لاضطراب ما بعد الصدمة (WHO, APA).</p><h3>2. آلية العمل</h3><p>يُطبّق عبر بروتوكول من 8 مراحل يجمع بين استحضار الذاكرة الصادمة وحركات عين ثنائية منظمة لتخفيف شحنتها الانفعالية وإعادة تخزينها بشكل تكيفي.</p>`
+          },
+          en: { title: "EMDR Therapy", short: "Uses bilateral stimulation to reprocess stuck traumatic memories.", fullHtml: `<h3>Overview</h3><p>Discovered by <strong>Francine Shapiro</strong> in 1987, EMDR is an 8-phase trauma-focused therapy recommended globally for PTSD.</p>` },
+          fr: { title: "Thérapie EMDR", short: "Stimulation bilatérale pour retraiter les souvenirs traumatiques.", fullHtml: `<h3>Présentation</h3><p>Développée par <strong>Francine Shapiro</strong> en 1987 pour le TSPT.</p>` }
+        }
+      },
+      {
+        id: "therapy-act", code: "ACT",
+        image: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=80",
+        founder: "Steven C. Hayes (1982)",
+        i18n: {
+          ar: {
+            title: "العلاج بالقبول والالتزام (ACT)",
+            short: "يبني المرونة النفسية عبر تقبّل المشاعر الصعبة وفك الالتحام مع الأفكار والتصرف وفق القيم.",
+            fullHtml: `<h3>1. الفلسفة</h3><p>طوّره <strong>ستيفن هايز</strong> ضمن الموجة الثالثة من العلاج المعرفي السلوكي. لا يهدف لمحاربة الألم النفسي بالقوة بل لتوسيع المساحة الداخلية والتصرف وفق ما يهمك فعلاً.</p><h3>2. العمليات الست</h3><ul><li>القبول النفسي</li><li>فك الاندماج المعرفي</li><li>الحضور في اللحظة الراهنة</li><li>الذات كسياق</li><li>تحديد القيم</li><li>الفعل الملتزم</li></ul>`
+          },
+          en: { title: "Acceptance & Commitment Therapy (ACT)", short: "Builds psychological flexibility by accepting inner experiences and acting on values.", fullHtml: `<h3>Overview</h3><p>Developed by <strong>Steven C. Hayes</strong> around 6 core processes for psychological flexibility.</p>` },
+          fr: { title: "Thérapie d'Acceptation et d'Engagement (ACT)", short: "Développe la flexibilité psychologique guidée par les valeurs.", fullHtml: `<h3>Présentation</h3><p>Développée par <strong>Steven C. Hayes</strong>.</p>` }
+        }
+      },
+      {
+        id: "therapy-psychodynamic", code: "PDT",
+        image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80",
+        founder: "Sigmund Freud & Neo-Freudians",
+        i18n: {
+          ar: {
+            title: "العلاج الديناميكي النفسي",
+            short: "يستكشف الأنماط اللاشعورية المتكررة وجذور العلاقات المبكرة لفهم الصراعات الحالية.",
+            fullHtml: `<h3>1. التعريف</h3><p>امتداد معاصر للتحليل النفسي يركز على فهم الدوافع اللاشعورية، أنماط التعلق، وتكرار العلاقات المؤلمة، مما يمنح الفرد استبصاراً عميقاً وتحرراً تدريجياً من الأنماط القديمة.</p>`
+          },
+          en: { title: "Psychodynamic Therapy", short: "Uncovers unconscious patterns and early relational roots driving current distress.", fullHtml: `<h3>Overview</h3><p>Modern evolution of psychoanalysis focused on insight, attachment patterns, and emotional depth.</p>` },
+          fr: { title: "Thérapie Psychodynamique", short: "Explore les schémas inconscients et les racines relationnelles.", fullHtml: `<h3>Présentation</h3><p>Approche centrée sur l'insight et les dynamiques relationnelles.</p>` }
+        }
+      },
+      {
+        id: "therapy-gestalt", code: "Gestalt",
+        image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80",
+        founder: "Fritz Perls (1940s)",
+        i18n: {
+          ar: {
+            title: "العلاج الجشطالتي",
+            short: "يركز على الوعي باللحظة الراهنة «هنا والآن» وإغلاق الملفات العاطفية غير المكتملة.",
+            fullHtml: `<h3>1. النشأة والتقنيات</h3><p>أسسه <strong>فريتز بيرلز</strong>، ويعتمد على التجربة الحية والوعي الجسدي والانفعالي في اللحظة الحالية، ومن أشهر تقنياته <strong>تقنية الكرسي الفارغ</strong> للتعبير عن المشاعر المكبوتة.</p>`
+          },
+          en: { title: "Gestalt Therapy", short: "Focuses on present-moment awareness ('here and now') and resolving unfinished business.", fullHtml: `<h3>Overview</h3><p>Founded by <strong>Fritz Perls</strong>, famous for experiential awareness and the Empty Chair technique.</p>` },
+          fr: { title: "Gestalt-Thérapie", short: "Centrée sur l'ici et maintenant et la résolution des situations inachevées.", fullHtml: `<h3>Présentation</h3><p>Fondée par <strong>Fritz Perls</strong>.</p>` }
+        }
+      },
+      {
+        id: "therapy-existential", code: "Existential",
+        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80",
+        founder: "Viktor Frankl / Irvin Yalom",
+        i18n: {
+          ar: {
+            title: "العلاج الوجودي والعلاج بالمعنى",
+            short: "يساعد الإنسان على مواجهة القلق الوجودي وبناء معنى شخصي ومسؤولية حرة في الحياة.",
+            fullHtml: `<h3>1. الفكرة الجوهرية</h3><p>ارتبط بأسماء بارزة مثل <strong>فيكتور فرانكل</strong> و<strong>إرفين يالوم</strong>؛ يتناول القضايا الكبرى كالحرية، المسؤولية، العزلة، وإيجاد المعنى حتى وسط الأزمات.</p>`
+          },
+          en: { title: "Existential & Logotherapy", short: "Addresses freedom, responsibility, existential anxiety, and discovering personal meaning.", fullHtml: `<h3>Overview</h3><p>Shaped by <strong>Viktor Frankl</strong> and <strong>Irvin Yalom</strong>, helping clients build authentic meaning.</p>` },
+          fr: { title: "Thérapie Existentielle", short: "Aide à affronter l'angoisse existentielle et à trouver un sens personnel.", fullHtml: `<h3>Présentation</h3><p>Inspirée par <strong>Viktor Frankl</strong> et <strong>Irvin Yalom</strong>.</p>` }
+        }
+      },
+      {
+        id: "therapy-schema", code: "Schema",
+        image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1000&q=80",
+        founder: "Jeffrey Young (1990s)",
+        i18n: {
+          ar: {
+            title: "العلاج بالمخططات المعرفية (Schema Therapy)",
+            short: "يعالج المخططات العاطفية العميقة المتشكلة منذ الطفولة نتيجة عدم إشباع الحاجات الأساسية.",
+            fullHtml: `<h3>1. التعريف والاستخدام</h3><p>طوّره <strong>جيفري يونغ</strong> بدمج CBT مع نظرية التعلّق والجشطالت، وهو فعّال جداً في اضطرابات الشخصية والأنماط العاطفية المزمنة.</p>`
+          },
+          en: { title: "Schema Therapy", short: "Heals deep-rooted childhood emotional schemas by integrating CBT, attachment, and experiential work.", fullHtml: `<h3>Overview</h3><p>Developed by <strong>Jeffrey Young</strong> for chronic relational and personality patterns.</p>` },
+          fr: { title: "Thérapie des Schémas", short: "Transforme les schémas précoces inadaptés formés durant l'enfance.", fullHtml: `<h3>Présentation</h3><p>Développée par <strong>Jeffrey Young</strong>.</p>` }
+        }
+      }
+    ];
+
+    // ==================== 5. NEW SECTION: FATHERS OF PSYCHOLOGY (BIOGRAPHIES) ====================
+    const SEED_FATHERS = [
+      {
+        id: "father-wundt",
+        era: "1832 – 1920",
+        photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Wilhelm_Wundt.jpg/440px-Wilhelm_Wundt.jpg",
+        initials: "WW",
+        i18n: {
+          ar: {
+            title: "فيلهلم فونت (Wilhelm Wundt)",
+            role: "أبو علم النفس التجريبي",
+            summary: "أسس أول مختبر رسمي لعلم النفس في جامعة لايبزيغ بألمانيا عام 1879، معلناً استقلال علم النفس عن الفلسفة.",
+            fullHtml: `<h3>البيوغرافيا</h3><p>وُلد <strong>فيلهلم فونت</strong> في ألمانيا عام 1832، ودرس الطب والفسيولوجيا قبل أن يكرّس حياته لدراسة الوعي الإنساني بطريقة علمية تجريبية.</p><h3>إنجازه التاريخي</h3><p>في عام 1879 افتتح أول مختبر لعلم النفس التجريبي في التاريخ، ودرّب أجيالاً من الباحثين الذين نشروا علم النفس في أوروبا وأمريكا.</p>`
+          },
+          en: { title: "Wilhelm Wundt", role: "Father of Experimental Psychology", summary: "Founded the first psychology laboratory in Leipzig in 1879.", fullHtml: `<h3>Biography</h3><p><strong>Wilhelm Wundt</strong> established psychology as an independent experimental discipline in 1879.</p>` },
+          fr: { title: "Wilhelm Wundt", role: "Père de la psychologie expérimentale", summary: "Fondateur du premier laboratoire de psychologie en 1879.", fullHtml: `<h3>Biographie</h3><p><strong>Wilhelm Wundt</strong> a fondé la psychologie scientifique moderne en 1879.</p>` }
+        }
+      },
+      {
+        id: "father-freud",
+        era: "1856 – 1939",
+        photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Sigmund_Freud%2C_by_Max_Halberstadt_%28cropped%29.jpg/440px-Sigmund_Freud%2C_by_Max_Halberstadt_%28cropped%29.jpg",
+        initials: "SF",
+        i18n: {
+          ar: {
+            title: "سيغموند فرويد (Sigmund Freud)",
+            role: "مؤسس التحليل النفسي",
+            summary: "طبيب أعصاب نمساوي كشف أثر اللاشعور، الأحلام، وتجارب الطفولة في تشكيل النفس البشرية.",
+            fullHtml: `<h3>البيوغرافيا</h3><p>وُلد <strong>سيغموند فرويد</strong> عام 1856 وعاش معظم حياته في فيينا. أحدثت مؤلفاته مثل «تفسير الأحلام» (1899) تحولاً جذرياً في فهم العقل والعلاج بالكلام.</p>`
+          },
+          en: { title: "Sigmund Freud", role: "Founder of Psychoanalysis", summary: "Austrian neurologist who pioneered talk therapy and unconscious dynamics.", fullHtml: `<h3>Biography</h3><p><strong>Sigmund Freud</strong> transformed modern thought through psychoanalysis and dream interpretation.</p>` },
+          fr: { title: "Sigmund Freud", role: "Fondateur de la psychanalyse", summary: "Neurologue autrichien pionnier de l'inconscient et de la cure par la parole.", fullHtml: `<h3>Biographie</h3><p><strong>Sigmund Freud</strong> a révolutionné la psychologie clinique.</p>` }
+        }
+      },
+      {
+        id: "father-jung",
+        era: "1875 – 1961",
+        photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/CGJung.jpg/330px-CGJung.jpg",
+        initials: "CJ",
+        i18n: {
+          ar: {
+            title: "كارل غوستاف يونغ (Carl Jung)",
+            role: "مؤسس علم النفس التحليلي",
+            summary: "طبيب نفسي سويسري قدّم مفاهيم الظل، اللاشعور الجمعي، الأنماط الأولية، والانطواء والانبساط.",
+            fullHtml: `<h3>البيوغرافيا</h3><p>وُلد <strong>كارل يونغ</strong> في سويسرا عام 1875. وسّع آفاق علم النفس العميق بدراسة الرموز، الأساطير، ومفهوم <strong>الظل (The Shadow)</strong> والتفرّد النفسي.</p>`
+          },
+          en: { title: "Carl Gustav Jung", role: "Founder of Analytical Psychology", summary: "Swiss psychiatrist who introduced the Shadow, Archetypes, and Collective Unconscious.", fullHtml: `<h3>Biography</h3><p><strong>Carl Jung</strong> pioneered analytical psychology, introversion/extraversion, and individuation.</p>` },
+          fr: { title: "Carl Gustav Jung", role: "Fondateur de la psychologie analytique", summary: "Psychiatre suisse ayant introduit l'Ombre et l'inconscient collectif.", fullHtml: `<h3>Biographie</h3><p><strong>Carl Jung</strong> a profondément marqué la psychologie des profondeurs.</p>` }
+        }
+      },
+      {
+        id: "father-beck",
+        era: "1921 – 2021",
+        photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Aaron_T._Beck.jpg/330px-Aaron_T._Beck.jpg",
+        initials: "AB",
+        i18n: {
+          ar: {
+            title: "آرون بيك (Aaron T. Beck)",
+            role: "أبو العلاج المعرفي السلوكي",
+            summary: "طبيب نفسي أمريكي طوّر العلاج المعرفي ومقياس بيك للاكتئاب، مغيرّاً وجه العلاج النفسي الحديث.",
+            fullHtml: `<h3>البيوغرافيا</h3><p>عاش <strong>آرون بيك</strong> قرناً كاملاً من العطاء العلمي (1921–2021)، وأسس العلاج المعرفي الذي أصبح المعيار الذهبي في العلاج النفسي المبني على الدليل.</p>`
+          },
+          en: { title: "Aaron T. Beck", role: "Father of Cognitive Therapy", summary: "American psychiatrist who developed CBT and the Beck Depression Inventory.", fullHtml: `<h3>Biography</h3><p><strong>Aaron T. Beck</strong> revolutionized evidence-based psychotherapy worldwide.</p>` },
+          fr: { title: "Aaron T. Beck", role: "Père de la thérapie cognitive", summary: "Psychiatre américain fondateur des TCC.", fullHtml: `<h3>Biographie</h3><p><strong>Aaron T. Beck</strong> a transformé la psychothérapie moderne.</p>` }
+        }
+      }
+    ];
+
+    // ==================== 6. SEED POSTS ====================
+    const SEED_POSTS = [
+      {
+        id: "seed-research-bipolar",
+        sectionId: "research",
+        status: "published",
+        date: "2026",
+        i18n: {
+          ar: {
+            title: "اضطراب ثنائي القطب: دراسة شاملة للأعراض، الأسباب، التشخيص الفارقي والتدخلات العلاجية",
+            summary: "دراسة علمية شاملة تتناول اضطراب ثنائي القطب وفق إحصائيات منظمة الصحة العالمية (WHO, 2021) ومعايير DSM-5-TR.",
+            readTime: "12 دقيقة",
+            contentHtml: `<h3>المقدمة</h3><p>يُعد <strong>اضطراب ثنائي القطب</strong> من أعقد الاضطرابات الوجدانية، حيث يصيب نحو 35 إلى 40 مليون شخص عالمياً (WHO, 2021).</p><h3>المراجع</h3><ul><li>APA (2022). DSM-5-TR.</li><li>WHO (2021). Bipolar Disorder Fact Sheet.</li></ul>`
+          },
+          en: { title: "Bipolar Disorder: Comprehensive Clinical Study", summary: "Clinical review via WHO (2021) data and DSM-5-TR criteria.", readTime: "12 min", contentHtml: `<h3>Introduction</h3><p><strong>Bipolar disorder</strong> affects 35–40 million people globally (WHO, 2021).</p>` },
+          fr: { title: "Le trouble bipolaire : Étude clinique complète", summary: "Étude basée sur l'OMS (2021) et le DSM-5-TR.", readTime: "12 min", contentHtml: `<h3>Introduction</h3><p>Le <strong>trouble bipolaire</strong> touche 35 à 40 millions de personnes (OMS, 2021).</p>` }
+        }
+      },
+      {
+        id: "seed-book-1",
+        sectionId: "books",
+        status: "published",
+        date: "2026",
+        i18n: {
+          ar: {
+            title: "تعويذة التعلّق",
+            summary: "قراءة معمقة في أنماط التعلّق العاطفي وخطوات عملية نحو التعلّق الآمن والاستقلال العاطفي.",
+            readTime: "كتاب",
+            contentHtml: `<h3>عن الكتاب</h3><p>يتناول كتاب <strong>تعويذة التعلّق</strong> الجذور النفسية للتعلّق القلق والمتجنب وكيفية بناء علاقات آمنة.</p>`
+          },
+          en: { title: "The Spell of Attachment", summary: "Deep exploration of emotional attachment patterns toward earned security.", readTime: "Book", contentHtml: `<h3>About</h3><p>Explores anxious and avoidant attachment patterns.</p>` },
+          fr: { title: "Le Sortilège de l'Attachement", summary: "Exploration approfondie des schémas d'attachement affectif.", readTime: "Livre", contentHtml: `<h3>À propos</h3><p>Analyse des racines de l'attachement anxieux et évitant.</p>` }
+        }
+      }
+    ];
+
+    function getPostText(post, field) {
+      if (post.i18n && post.i18n[currentLang] && post.i18n[currentLang][field]) return post.i18n[currentLang][field];
+      if (post.i18n && post.i18n.ar && post.i18n.ar[field]) return post.i18n.ar[field];
+      return post[field] || "";
+    }
+
+    // ==================== 7. STATE, THEME & FIREBASE AUTH ====================
+    let currentLang = localStorage.getItem("sam_lang_v7") || "ar";
+    let isDarkMode = localStorage.getItem("sam_theme_v7") === "dark";
+    let activeSection = "home";
+    let activeArticleObj = null;
+    let searchQuery = "";
+    let currentUser = null;
+    let sessionLoginTime = Number(sessionStorage.getItem("sam_login_ts") || "0");
+    let brandClickCount = 0;
+    let brandClickTimer = null;
+    let activeSchoolIdx = 0;
+
+    let cloudPosts = [];
+    let cloudSections = [];
+    let cloudMessages = [];
+    let deletedSeedIds = new Set();
+    let liveVisitors = 0;
+    let captchaExpected = 0;
+    let contactSubmissions = 0;
+    let unsubMessages = null;
+
+    function isVerifiedAdmin() {
+      return Boolean(currentUser && currentUser.email);
+    }
+
+    window.toggleTheme = function () {
+      isDarkMode = !isDarkMode;
+      document.documentElement.classList.toggle("dark", isDarkMode);
+      localStorage.setItem("sam_theme_v7", isDarkMode ? "dark" : "light");
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const verified = isVerifiedAdmin();
+      document.getElementById("admin-studio-trigger").classList.toggle("hidden", !verified);
+      const liveBar = document.getElementById("live-admin-workspace");
+      if (liveBar) liveBar.classList.toggle("hidden", !verified);
+      renderCurrentView();
+      if (verified) {
+        if (!sessionLoginTime) {
+          sessionLoginTime = Date.now();
+          sessionStorage.setItem("sam_login_ts", String(sessionLoginTime));
+        }
+        subscribeAdminMessages();
+        renderAdminManageList();
+        renderAdminTrashList();
+      } else {
+        if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+        cloudMessages = [];
+      }
+    });
+
+    function subscribeAdminMessages() {
+      if (unsubMessages) unsubMessages();
+      unsubMessages = onSnapshot(query(collection(db, "messages"), orderBy("createdAt", "desc")), (snap) => {
+        cloudMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const unread = cloudMessages.filter((m) => !m.read).length;
+        document.getElementById("inbox-count-tab").textContent = cloudMessages.length;
+        const badge = document.getElementById("unread-badge-trigger");
+        badge.textContent = unread;
+        badge.classList.toggle("hidden", unread === 0);
+        renderAdminInbox();
+      }, () => {});
+    }
+
+    function initFirestore() {
+      onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
+        cloudPosts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (!checkDeepLinkFromUrl()) {
+          renderCurrentView();
+        }
+        if (isVerifiedAdmin()) { renderAdminManageList(); renderAdminTrashList(); }
+      });
+
+      onSnapshot(collection(db, "sections"), (snap) => {
+        cloudSections = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderSectionsBar();
+        renderFooterLinks();
+        if (isVerifiedAdmin()) renderAdminSectionsList();
+      });
+
+      onSnapshot(doc(db, "config", "deletedSeeds"), (snap) => {
+        if (snap.exists() && Array.isArray(snap.data().ids)) {
+          deletedSeedIds = new Set(snap.data().ids);
+          renderCurrentView();
+        }
+      });
+
+      // Custom Site Settings (Hero, Followers, Booking Link)
+      onSnapshot(doc(db, "config", "siteSettings"), (snap) => {
+        if (snap.exists()) {
+          window.customSiteSettings = snap.data();
+          applyCustomSiteSettings();
+          renderCurrentView();
+        }
+      });
+
+      // Global session invalidation listener
+      onSnapshot(doc(db, "config", "security"), (snap) => {
+        if (snap.exists() && snap.data().invalidatedAt && isVerifiedAdmin()) {
+          if (sessionLoginTime && snap.data().invalidatedAt > sessionLoginTime) {
+            signOut(auth);
+            closeAdminWorkspace();
+            showToast("تم إنهاء هذه الجلسة لأسباب أمنية.");
+          }
+        }
+      });
+
+      // Live Visitors
+      const statsRef = doc(db, "analytics", "visitors");
+      if (!sessionStorage.getItem("sam_visited_session")) {
+        sessionStorage.setItem("sam_visited_session", "1");
+        setDoc(statsRef, { count: increment(1) }, { merge: true }).catch(() => {});
+      }
+      onSnapshot(statsRef, (snap) => {
+        if (snap.exists() && typeof snap.data().count === "number") {
+          liveVisitors = snap.data().count;
+          const el = document.getElementById("live-visitors-count");
+          if (el) el.textContent = liveVisitors.toLocaleString();
+          const heroEl = document.getElementById("hero-live-visitors");
+          if (heroEl) heroEl.textContent = liveVisitors.toLocaleString();
+        }
+      });
+    }
+
+    function getAllSections() { return [...CORE_SECTIONS, ...cloudSections]; }
+    function getPublishedPosts() {
+      const activeCloud = cloudPosts.filter((p) => !p.deleted && p.status !== "draft");
+      const activeSeeds = SEED_POSTS.filter((p) => !deletedSeedIds.has(p.id));
+      return [...activeCloud, ...activeSeeds];
+    }
+    function getAllSchools() {
+      const custom = cloudPosts
+        .filter((p) => !p.deleted && p.status !== "draft" && p.sectionId === "schools")
+        .map((p) => ({
+          id: p.id,
+          year: p.readTime || p.date || "2026",
+          bgImage: p.coverUrl || "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80",
+          founder: { name: { ar: p.title, en: p.title, fr: p.title }, initials: "SP", photo: p.coverUrl || "" },
+          contributors: (p.smallPhotos || []).map((sp) => ({ name: { ar: sp.name, en: sp.name, fr: sp.name }, initials: "C", photo: sp.url })),
+          youtubeUrl: p.youtubeUrl || "",
+          fileUrl: p.fileUrl || "",
+          fileName: p.fileName || "",
+          i18n: { ar: { title: p.title, summary: p.summary, concepts: [], fullHtml: formatPlainToHtml(p.content, p.sources) } }
+        }));
+      return [...custom, ...SEED_SCHOOLS.filter((s) => !deletedSeedIds.has(s.id))];
+    }
+    function getAllTherapies() {
+      const custom = cloudPosts
+        .filter((p) => !p.deleted && p.status !== "draft" && p.sectionId === "therapies")
+        .map((p) => ({
+          id: p.id,
+          code: p.readTime || "NEW",
+          image: p.coverUrl || "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80",
+          founder: p.date || "2026",
+          youtubeUrl: p.youtubeUrl || "",
+          smallPhotos: p.smallPhotos || [],
+          fileUrl: p.fileUrl || "",
+          fileName: p.fileName || "",
+          i18n: { ar: { title: p.title, short: p.summary, fullHtml: formatPlainToHtml(p.content, p.sources) } }
+        }));
+      return [...custom, ...SEED_THERAPIES.filter((t) => !deletedSeedIds.has(t.id))];
+    }
+    function getAllFathers() {
+      const custom = cloudPosts
+        .filter((p) => !p.deleted && p.status !== "draft" && p.sectionId === "fathers")
+        .map((p) => ({
+          id: p.id,
+          era: p.readTime || p.date || "",
+          photo: p.coverUrl || "",
+          initials: "SP",
+          youtubeUrl: p.youtubeUrl || "",
+          smallPhotos: p.smallPhotos || [],
+          fileUrl: p.fileUrl || "",
+          fileName: p.fileName || "",
+          i18n: { ar: { title: p.title, role: "عالم نفس", summary: p.summary, fullHtml: formatPlainToHtml(p.content, p.sources) } }
+        }));
+      return [...custom, ...SEED_FATHERS.filter((f) => !deletedSeedIds.has(f.id))];
+    }
+
+    function formatPlainToHtml(text, sources) {
+      const body = String(text || "").split("\n").filter((l) => l.trim()).map((l) => `<p>${escapeHtml(l)}</p>`).join("");
+      const src = sources ? `<h3>${I18N[currentLang].sourcesHeading}</h3><p>${escapeHtml(sources)}</p>` : "";
+      return body + src;
+    }
+
+    function getSectionLabel(id) {
+      const s = getAllSections().find((x) => x.id === id);
+      return s ? escapeHtml(s[currentLang] || s.ar) : escapeHtml(id);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function scrollToTopSmooth() {
+      if (lenis) lenis.scrollTo(0, { duration: 1.0 });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== 8. LANGUAGE & NAVIGATION ====================
+    window.setLanguage = function (lang) {
+      currentLang = lang;
+      localStorage.setItem("sam_lang_v7", lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      ["ar", "en", "fr"].forEach((code) => {
+        document.querySelectorAll(`.lang-btn-${code}`).forEach((btn) => {
+          btn.className = code === lang
+            ? `lang-btn-${code} px-2 py-0.5 rounded-full font-extrabold transition bg-caramel text-white`
+            : `lang-btn-${code} px-2 py-0.5 rounded-full font-bold transition text-day-muted dark:text-slate-400 hover:text-day-ink dark:hover:text-white`;
+        });
+      });
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      const si = document.getElementById("search-input");
+      if (si) si.placeholder = dict.searchPlaceholder;
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+      renderSectionsBar();
+      renderFooterLinks();
+      renderCurrentView();
+    };
+
+    function renderSectionsBar() {
+      const bar = document.getElementById("sections-bar");
+      if (!bar) return;
+      bar.innerHTML = getAllSections().map((sec) => {
+        const active = activeSection === sec.id && !activeArticleObj;
+        return `<button onclick="switchSection('${escapeHtml(sec.id)}')" class="shrink-0 px-4 py-1.5 rounded-full text-xs font-extrabold transition-all ${
+          active
+            ? "bg-caramel text-white shadow-md shadow-caramel/25"
+            : "bg-day-bg dark:bg-marine-800 text-day-muted dark:text-slate-300 border border-day-border dark:border-white/10 hover:border-caramel hover:text-day-ink dark:hover:text-white"
+        }">${escapeHtml(sec[currentLang] || sec.ar)}</button>`;
+      }).join("");
+    }
+
+    function renderFooterLinks() {
+      document.getElementById("footer-links").innerHTML = getAllSections().map((sec) =>
+        `<button onclick="switchSection('${escapeHtml(sec.id)}')" class="px-3 py-1.5 rounded-xl bg-marine-800 hover:bg-caramel hover:text-white text-xs font-bold transition">${escapeHtml(sec[currentLang] || sec.ar)}</button>`
+      ).join("");
+    }
+
+    window.switchSection = function (secId) {
+      closeAdminWorkspace();
+      activeSection = secId;
+      activeArticleObj = null;
+      setUrlPostParam(null);
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.getElementById("search-clear").classList.add("hidden");
+      document.getElementById("reading-progress").classList.add("hidden");
+      renderSectionsBar();
+      renderCurrentView();
+      scrollToTopSmooth();
+    };
+
+    window.handleSearch = function (val) {
+      activeArticleObj = null;
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById("search-clear").classList.toggle("hidden", !searchQuery);
+      renderCurrentView();
+    };
+
+    window.clearSearch = function () {
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.getElementById("search-clear").classList.add("hidden");
+      renderCurrentView();
+    };
+
+    // ==================== 9. SOFT INTERACTIVE SWIPE DECK (SHRINKING FRONT + GROWING BACK) ====================
+    function renderSchoolsDeckMarkup() {
+      const dict = I18N[currentLang];
+      const schools = getAllSchools();
+      const total = schools.length;
+      if (activeSchoolIdx >= total) activeSchoolIdx = 0;
+
+      const cardsHtml = [2, 1, 0].map((offset) => {
+        const idx = (activeSchoolIdx + offset) % total;
+        const school = schools[idx];
+        const info = school.i18n[currentLang] || school.i18n.ar;
+        const founderName = school.founder.name[currentLang] || school.founder.name.ar;
+
+        const isFront = offset === 0;
+        const translateY = offset * -16;
+        const scale = 1 - offset * 0.065;
+        const opacity = offset === 0 ? 1 : offset === 1 ? 0.78 : 0.45;
+        const zIndex = 30 - offset * 10;
+
+        return `
+          <div class="deck-card ${isFront ? "cursor-grab" : "pointer-events-none"}"
+               data-deck-offset="${offset}"
+               style="z-index:${zIndex}; opacity:${opacity}; transform: translate3d(0, ${translateY}px, 0) scale(${scale});">
+            <div class="h-full rounded-[2rem] bg-white dark:bg-marine-800 border border-day-border dark:border-white/15 shadow-2xl overflow-hidden flex flex-col">
+              <!-- Clickable Visual Banner -> Opens Summary Modal -->
+              <div onclick="openSchoolSummary('${escapeHtml(school.id)}')" class="relative h-56 sm:h-64 bg-marine-900 overflow-hidden shrink-0 cursor-pointer group">
+                <img src="${school.bgImage}" alt="" class="w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-marine-950 via-marine-950/60 to-marine-900/30"></div>
+
+                <div class="absolute top-4 inset-x-5 flex items-center justify-between">
+                  <span class="px-3.5 py-1 rounded-full bg-caramel text-white text-xs font-black shadow">${escapeHtml(school.year)}</span>
+                  <span class="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-white/90 text-xs font-bold">${idx + 1} / ${total}</span>
+                </div>
+
+                <div class="absolute bottom-4 inset-x-5 flex items-end gap-4">
+                  <div class="relative shrink-0">
+                    <img src="${school.founder.photo}" alt="${escapeHtml(founderName)}"
+                         onerror="handleImgFallback(this, '${school.founder.initials}')"
+                         class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-4 border-caramel-light shadow-2xl bg-marine-800" />
+                    <span class="absolute -bottom-2 inset-x-1 text-center px-1.5 py-0.5 rounded-full bg-caramel text-white text-[9px] font-black shadow truncate">${dict.founderLabel}</span>
+                  </div>
+                  <div class="pb-1 text-white min-w-0">
+                    <h3 class="text-xl sm:text-3xl font-black leading-tight truncate">${escapeHtml(info.title)}</h3>
+                    <div class="text-sm sm:text-base font-extrabold text-caramel-light mt-1">${escapeHtml(founderName)}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="p-5 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <p class="text-sm sm:text-base text-day-muted dark:text-slate-300 leading-relaxed mb-4">${escapeHtml(info.summary)}</p>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openSchoolSummary('${escapeHtml(school.id)}')" class="px-5 py-2.5 rounded-full bg-caramel hover:bg-caramel-dark text-white text-xs font-black transition shadow-md">
+                      ${dict.exploreMore} ↗
+                    </button>
+                    <button type="button" onclick="shareItemById('${escapeHtml(school.id)}', 'school')" class="px-4 py-2.5 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-xs font-black transition">
+                      ↗ مشاركة
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Contributors Row (Small Portraits) -->
+                ${school.contributors && school.contributors.length ? `
+                  <div class="pt-4 border-t border-day-border dark:border-white/10">
+                    <div class="text-[11px] font-extrabold text-day-muted dark:text-slate-400 mb-2">${dict.contributorsLabel}:</div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      ${school.contributors.map((c) => {
+                        const cName = c.name[currentLang] || c.name.ar;
+                        return `
+                          <div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10">
+                            <img src="${c.photo}" alt="${escapeHtml(cName)}"
+                                 onerror="handleImgFallback(this, '${c.initials || 'C'}')"
+                                 class="w-8 h-8 rounded-full object-cover border-2 border-caramel/70 bg-marine-800 shrink-0" />
+                            <span class="text-xs font-extrabold text-day-ink dark:text-slate-200">${escapeHtml(cName)}</span>
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center mb-6">
+            <span class="text-xs font-extrabold text-caramel-dark dark:text-caramel-light">${dict.swipeHint}</span>
+          </div>
+          <div id="schools-deck-stage" class="deck-stage">${cardsHtml}</div>
+          <div class="mt-8 flex items-center justify-center gap-4">
+            <button onclick="shiftSchoolCard(-1)" class="w-12 h-12 rounded-full bg-white dark:bg-marine-800 border border-day-border dark:border-white/15 hover:bg-caramel hover:text-white font-black text-lg shadow-md transition flex items-center justify-center">${currentLang === "ar" ? "→" : "←"}</button>
+            <div class="flex items-center gap-2">
+              ${schools.map((s, i) => `
+                <button onclick="jumpToSchool(${i})" class="h-2.5 rounded-full transition-all ${i === activeSchoolIdx ? "w-8 bg-caramel" : "w-2.5 bg-day-border dark:bg-white/20 hover:bg-caramel/60"}"></button>
+              `).join("")}
+            </div>
+            <button onclick="shiftSchoolCard(1)" class="w-12 h-12 rounded-full bg-white dark:bg-marine-800 border border-day-border dark:border-white/15 hover:bg-caramel hover:text-white font-black text-lg shadow-md transition flex items-center justify-center">${currentLang === "ar" ? "←" : "→"}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindSchoolDeckSwipe() {
+      const stage = document.getElementById("schools-deck-stage");
+      if (!stage) return;
+      const frontCard = stage.querySelector('[data-deck-offset="0"]');
+      const nextCard = stage.querySelector('[data-deck-offset="1"]');
+      if (!frontCard) return;
+
+      let startX = 0;
+      let currentX = 0;
+      let dragging = false;
+
+      const onDown = (e) => {
+        if (e.target.closest("button")) return;
+        dragging = true;
+        startX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+        currentX = 0;
+        frontCard.classList.add("is-dragging");
+        if (nextCard) nextCard.classList.add("is-dragging");
+      };
+
+      const onMove = (e) => {
+        if (!dragging) return;
+        const x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+        currentX = x - startX;
+        const progress = Math.min(1, Math.abs(currentX) / 220);
+
+        // SOFT EFFECT: front card shrinks smoothly & fades slightly as you drag
+        const frontScale = 1 - progress * 0.18;
+        const frontOpacity = 1 - progress * 0.45;
+        frontCard.style.transform = `translate3d(${currentX}px, ${progress * 10}px, 0) scale(${frontScale}) rotate(${currentX * 0.025}deg)`;
+        frontCard.style.opacity = String(frontOpacity);
+
+        // Next card behind grows smoothly toward 1.0 and pops forward!
+        if (nextCard) {
+          const nextScale = 0.935 + progress * 0.065;
+          const nextY = -16 + progress * 16;
+          const nextOpacity = 0.78 + progress * 0.22;
+          nextCard.style.transform = `translate3d(0, ${nextY}px, 0) scale(${nextScale})`;
+          nextCard.style.opacity = String(nextOpacity);
+        }
+      };
+
+      const onUp = () => {
+        if (!dragging) return;
+        dragging = false;
+        frontCard.classList.remove("is-dragging");
+        if (nextCard) nextCard.classList.remove("is-dragging");
+
+        if (Math.abs(currentX) > 70) {
+          const dir = currentX > 0 ? 1 : -1;
+          frontCard.style.transform = `translate3d(${dir * 260}px, 20px, 0) scale(0.72)`;
+          frontCard.style.opacity = "0";
+          if (nextCard) {
+            nextCard.style.transform = `translate3d(0, 0, 0) scale(1)`;
+            nextCard.style.opacity = "1";
+          }
+          setTimeout(() => {
+            const total = getAllSchools().length;
+            activeSchoolIdx = (activeSchoolIdx + 1) % total;
+            refreshSchoolDeckOnly();
+          }, 260);
+        } else {
+          frontCard.style.transform = "translate3d(0, 0, 0) scale(1)";
+          frontCard.style.opacity = "1";
+          if (nextCard) {
+            nextCard.style.transform = "translate3d(0, -16px, 0) scale(0.935)";
+            nextCard.style.opacity = "0.78";
+          }
+        }
+      };
+
+      frontCard.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        if (frontCard.setPointerCapture) { try { frontCard.setPointerCapture(e.pointerId); } catch {} }
+        onDown(e);
+      });
+      frontCard.addEventListener("pointermove", onMove);
+      frontCard.addEventListener("pointerup", onUp);
+      frontCard.addEventListener("pointercancel", onUp);
+    }
+
+    function refreshSchoolDeckOnly() {
+      const wrapper = document.getElementById("schools-deck-wrapper");
+      if (wrapper) {
+        wrapper.innerHTML = renderSchoolsDeckMarkup();
+        bindSchoolDeckSwipe();
+      }
+    }
+
+    window.shiftSchoolCard = function (delta) {
+      const total = getAllSchools().length;
+      activeSchoolIdx = (activeSchoolIdx + delta + total) % total;
+      refreshSchoolDeckOnly();
+    };
+    window.jumpToSchool = function (index) { activeSchoolIdx = index; refreshSchoolDeckOnly(); };
+
+    // ==================== 10. TWO-STAGE POPUP -> FULL PAGE (SCHOOLS, THERAPIES, FATHERS, POSTS) ====================
+    window.openSchoolSummary = function (id) {
+      const s = getAllSchools().find((x) => x.id === id);
+      if (!s) return;
+      const info = s.i18n[currentLang] || s.i18n.ar;
+      const founderName = s.founder.name[currentLang] || s.founder.name.ar;
+      openUnifiedPreview({
+        id: s.id,
+        badge: getSectionLabel("schools"),
+        meta: s.year,
+        title: info.title,
+        summary: info.summary,
+        coverUrl: s.bgImage,
+        fullHtml: info.fullHtml,
+        youtubeUrl: s.youtubeUrl || "",
+        smallPhotos: (s.contributors || []).map((c) => ({ name: c.name[currentLang] || c.name.ar, url: c.photo, initials: c.initials })),
+        fileUrl: s.fileUrl || "",
+        fileName: s.fileName || "",
+        sectionId: "schools",
+        subtitle: founderName
+      });
+    };
+
+    window.openTherapySummary = function (id) {
+      const t = getAllTherapies().find((x) => x.id === id);
+      if (!t) return;
+      const info = t.i18n[currentLang] || t.i18n.ar;
+      openUnifiedPreview({
+        id: t.id,
+        badge: t.code,
+        meta: t.founder,
+        title: info.title,
+        summary: info.short,
+        coverUrl: t.image,
+        fullHtml: info.fullHtml,
+        youtubeUrl: t.youtubeUrl || "",
+        smallPhotos: t.smallPhotos || [],
+        fileUrl: t.fileUrl || "",
+        fileName: t.fileName || "",
+        sectionId: "therapies"
+      });
+    };
+
+    window.openFatherSummary = function (id) {
+      const f = getAllFathers().find((x) => x.id === id);
+      if (!f) return;
+      const info = f.i18n[currentLang] || f.i18n.ar;
+      openUnifiedPreview({
+        id: f.id,
+        badge: info.role || getSectionLabel("fathers"),
+        meta: f.era,
+        title: info.title,
+        summary: info.summary,
+        coverUrl: f.photo,
+        fullHtml: info.fullHtml,
+        youtubeUrl: f.youtubeUrl || "",
+        smallPhotos: f.smallPhotos || [],
+        fileUrl: f.fileUrl || "",
+        fileName: f.fileName || "",
+        sectionId: "fathers"
+      });
+    };
+
+    window.openPostSummary = function (postId) {
+      const post = getPublishedPosts().find((p) => p.id === postId);
+      if (!post) return;
+      const title = getPostText(post, "title");
+      const summary = getPostText(post, "summary");
+      const contentHtml = getPostText(post, "contentHtml") || formatPlainToHtml(getPostText(post, "content"), post.sources);
+      openUnifiedPreview({
+        id: post.id,
+        badge: getSectionLabel(post.sectionId),
+        meta: getPostText(post, "readTime"),
+        title,
+        summary,
+        coverUrl: post.coverUrl || "",
+        fullHtml: contentHtml,
+        youtubeUrl: post.youtubeUrl || "",
+        smallPhotos: post.smallPhotos || [],
+        fileUrl: post.fileUrl || "",
+        fileName: post.fileName || "",
+        sectionId: post.sectionId
+      });
+    };
+
+    function openUnifiedPreview(obj) {
+      const coverWrap = document.getElementById("preview-cover-wrap");
+      const coverImg = document.getElementById("preview-cover-img");
+      if (obj.coverUrl && isSafeUrl(obj.coverUrl)) {
+        coverImg.src = obj.coverUrl;
+        coverWrap.classList.remove("hidden");
+      } else {
+        coverWrap.classList.add("hidden");
+      }
+
+      document.getElementById("preview-badge").textContent = obj.badge || "";
+      document.getElementById("preview-meta").textContent = obj.meta || "";
+      document.getElementById("preview-title").textContent = obj.title || "";
+      document.getElementById("preview-summary").textContent = obj.summary || "";
+      document.getElementById("preview-open-full-text").textContent = I18N[currentLang].exploreMore;
+
+      document.getElementById("preview-open-full-btn").onclick = () => {
+        closeModal("preview-modal");
+        openDirectArticleObj(obj);
+      };
+      openModal("preview-modal");
+    }
+
+    // ==================== 11. MAIN VIEWS ROUTER ====================
+    function renderCurrentView() {
+      const container = document.getElementById("section-content");
+      const allPosts = getPublishedPosts();
+      const dict = I18N[currentLang];
+
+      if (activeArticleObj) {
+        renderFullArticleView(container, activeArticleObj);
+        initScrollReveals();
+        return;
+      }
+
+      document.getElementById("reading-progress").classList.add("hidden");
+
+      if (searchQuery) {
+        const matches = allPosts.filter((p) =>
+          getPostText(p, "title").toLowerCase().includes(searchQuery) ||
+          getPostText(p, "summary").toLowerCase().includes(searchQuery)
+        );
+        container.innerHTML = `<div class="reveal-item mb-6"><h1 class="text-2xl font-black">${dict.searchResultsTitle} (${matches.length})</h1></div>${renderPostGrid(matches)}`;
+        initScrollReveals();
+        return;
+      }
+
+      if (activeSection === "home") {
+        renderHomeView(container, allPosts);
+        bindSchoolDeckSwipe();
+      } else if (activeSection === "schools") {
+        container.innerHTML = `
+          <div class="reveal-item text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">SAM PSYCHOLOGY</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-day-ink dark:text-white mt-1 mb-2">${dict.schoolsTitle}</h1>
+            <p class="text-sm sm:text-base text-day-muted dark:text-slate-400">${dict.schoolsSubtitle}</p>
+          </div>
+          <div id="schools-deck-wrapper" class="reveal-item">${renderSchoolsDeckMarkup()}</div>
+        `;
+        bindSchoolDeckSwipe();
+      } else if (activeSection === "therapies") {
+        container.innerHTML = `
+          <div class="reveal-item text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">EVIDENCE-BASED THERAPIES</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-day-ink dark:text-white mt-1 mb-2">${dict.therapyTitle}</h1>
+            <p class="text-sm sm:text-base text-day-muted dark:text-slate-400">${dict.therapySubtitle}</p>
+          </div>
+          ${renderTherapiesGrid()}
+        `;
+      } else if (activeSection === "fathers") {
+        container.innerHTML = `
+          <div class="reveal-item text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">BIOGRAPHIES</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-day-ink dark:text-white mt-1 mb-2">${dict.fathersTitle}</h1>
+            <p class="text-sm sm:text-base text-day-muted dark:text-slate-400">${dict.fathersSubtitle}</p>
+          </div>
+          ${renderFathersGrid()}
+        `;
+      } else {
+        const filtered = allPosts.filter((p) => p.sectionId === activeSection);
+        container.innerHTML = `
+          <div class="reveal-item mb-8 border-b border-day-border dark:border-white/10 pb-5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">Sam psychology</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-day-ink dark:text-white mt-1">${getSectionLabel(activeSection)}</h1>
+          </div>
+          ${renderPostGrid(filtered)}
+        `;
+      }
+      initScrollReveals();
+    }
+
+    function renderTherapiesGrid() {
+      const dict = I18N[currentLang];
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          ${getAllTherapies().map((t) => {
+            const info = t.i18n[currentLang] || t.i18n.ar;
+            return `
+              <article onclick="openTherapySummary('${escapeHtml(t.id)}')"
+                       class="reveal-item cursor-pointer group rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 hover:border-caramel/60 transition-all flex flex-col">
+                <div class="relative h-44 overflow-hidden bg-marine-900">
+                  <img src="${t.image}" alt="${escapeHtml(info.title)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-marine-950/90 via-marine-950/35 to-transparent"></div>
+                  <span class="absolute top-3 start-3 px-3 py-1 rounded-full bg-caramel text-white text-[11px] font-black shadow">${escapeHtml(t.code)}</span>
+                  <div class="absolute bottom-3 inset-x-4 text-white">
+                    <h3 class="text-base font-black leading-snug group-hover:text-caramel-light transition-colors">${escapeHtml(info.title)}</h3>
+                  </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <p class="text-xs sm:text-sm text-day-muted dark:text-slate-300 leading-relaxed">${escapeHtml(info.short)}</p>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="w-full flex items-center justify-between gap-2 pt-1">
+                  <span class="text-xs font-black text-caramel-dark dark:text-caramel-light">${dict.exploreMore} ↗</span>
+                  <button type="button" onclick="event.stopPropagation(); shareItemById('${escapeHtml(f.id)}', 'father')" class="px-3 py-1 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-[11px] font-extrabold transition">↗ مشاركة</button>
+                </div>
+                    <button type="button" onclick="event.stopPropagation(); shareItemById('${escapeHtml(t.id)}', 'therapy')" class="px-3 py-1 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-[11px] font-extrabold transition">↗ مشاركة</button>
+                  </div>
+                  ${renderAdminCardControls(t.id, cloudPosts.some(x => x.id === t.id) ? "startEditPost(\x27" + escapeHtml(t.id) + "\x27)" : "")}
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderFathersGrid() {
+      const dict = I18N[currentLang];
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          ${getAllFathers().map((f) => {
+            const info = f.i18n[currentLang] || f.i18n.ar;
+            return `
+              <article onclick="openFatherSummary('${escapeHtml(f.id)}')"
+                       class="reveal-item cursor-pointer group rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 p-6 text-center shadow-md hover:shadow-2xl hover:-translate-y-2 hover:border-caramel/60 transition-all flex flex-col items-center justify-between gap-4">
+                <div class="flex flex-col items-center">
+                  <img src="${f.photo}" alt="${escapeHtml(info.title)}"
+                       onerror="handleImgFallback(this, '${f.initials || 'SP'}')"
+                       class="w-28 h-28 rounded-full object-cover border-4 border-caramel/80 shadow-lg mb-4 group-hover:scale-105 transition-transform bg-marine-900" />
+                  <span class="px-3 py-0.5 rounded-full bg-caramel-soft dark:bg-caramel/15 text-caramel-dark dark:text-caramel-light text-[11px] font-extrabold mb-2">${escapeHtml(f.era)}</span>
+                  <h3 class="text-lg font-black text-day-ink dark:text-white leading-snug">${escapeHtml(info.title)}</h3>
+                  <div class="text-xs font-bold text-caramel mt-1 mb-2">${escapeHtml(info.role || "")}</div>
+                  <p class="text-xs text-day-muted dark:text-slate-400 leading-relaxed">${escapeHtml(info.summary)}</p>
+                </div>
+                <span class="text-xs font-black text-caramel-dark dark:text-caramel-light">${dict.exploreMore} ↗</span>
+                ${renderAdminCardControls(f.id, cloudPosts.some(x => x.id === f.id) ? "startEditPost(\x27" + escapeHtml(f.id) + "\x27)" : "")}
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderHomeView(container, allPosts) {
+      const dict = I18N[currentLang];
+      container.innerHTML = `
+        <!-- 1. HERO SECTION -->
+        <section class="reveal-item rounded-[2.2rem] bg-gradient-to-br from-white via-[#F3F8FD] to-[#E3EFFA] dark:from-marine-950 dark:via-marine-900 dark:to-marine-800 border border-day-border dark:border-white/10 p-7 sm:p-12 md:p-16 mb-14 shadow-xl relative overflow-hidden group">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80" alt="" aria-hidden="true"
+               class="absolute inset-0 w-full h-full object-cover opacity-[0.07] dark:opacity-20 pointer-events-none" />
+          <div class="relative z-10 max-w-4xl">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-caramel-soft dark:bg-caramel/15 border border-caramel/30 text-caramel-dark dark:text-caramel-light text-xs font-extrabold mb-6">
+              <span class="w-2 h-2 rounded-full bg-caramel"></span>
+              <span>${dict.roleBadge}</span>
+            </span>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.18] text-day-ink dark:text-white mb-5">${escapeHtml((window.customSiteSettings && window.customSiteSettings.heroHeadline) || dict.heroHeadline)}</h1>
+            <p class="text-base sm:text-xl text-day-muted dark:text-slate-300 leading-relaxed mb-9 max-w-2xl">${escapeHtml((window.customSiteSettings && window.customSiteSettings.heroIntro) || dict.heroIntro)}</p>
+            <div class="flex flex-wrap items-center gap-4">
+              <button onclick="switchSection('schools')" class="px-8 py-4 rounded-full bg-caramel hover:bg-caramel-dark text-white font-black text-sm transition-all hover:-translate-y-0.5 shadow-lg shadow-caramel/25">${dict.browseResearch}</button>
+              <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-session hover:bg-session-hover text-white font-black text-sm transition-all hover:-translate-y-0.5 shadow-xl shadow-red-600/30">
+                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                <span>${dict.bookFloating}</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SOFT SWIPE SCHOOLS DECK -->
+        <section class="reveal-item mb-16">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">INTERACTIVE DECK</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white mt-1 mb-2">${dict.schoolsTitle}</h2>
+            <p class="text-sm text-day-muted dark:text-slate-400">${dict.schoolsSubtitle}</p>
+          </div>
+          <div id="schools-deck-wrapper">${renderSchoolsDeckMarkup()}</div>
+        </section>
+
+        <!-- 3. THERAPY TECHNIQUES (ALL 8) -->
+        <section class="reveal-item mb-16">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">CBT · DBT · EMDR · ACT · SCHEMA · GESTALT</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white mt-1">${dict.therapyTitle}</h2>
+            </div>
+            <button onclick="switchSection('therapies')" class="text-xs font-black text-caramel-dark dark:text-caramel-light hover:underline">${dict.exploreMore} →</button>
+          </div>
+          ${renderTherapiesGrid()}
+        </section>
+
+        <!-- 4. FATHERS OF PSYCHOLOGY PREVIEW -->
+        <section class="reveal-item mb-16">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">BIOGRAPHIES</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white mt-1">${dict.fathersTitle}</h2>
+            </div>
+            <button onclick="switchSection('fathers')" class="text-xs font-black text-caramel-dark dark:text-caramel-light hover:underline">${dict.exploreMore} →</button>
+          </div>
+          ${renderFathersGrid()}
+        </section>
+
+        <!-- 5. SOCIAL MEDIA + 1,000,000 (مليون) FOLLOWERS -->
+        <section class="reveal-item mb-16">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-caramel-dark dark:text-caramel-light">COMMUNITY</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white mt-1">${dict.socialTitle}</h2>
+            </div>
+            <div class="px-6 py-3 rounded-2xl bg-white dark:bg-marine-800 border-2 border-caramel/40 flex items-center gap-3 shadow-md">
+              <span class="text-xs font-bold text-day-muted dark:text-slate-400">${dict.totalFollowersLabel}:</span>
+              <span class="text-2xl sm:text-3xl font-black text-caramel-dark dark:text-caramel-light" dir="ltr">${escapeHtml((window.customSiteSettings && window.customSiteSettings.followersDisplay) || "1,000,000 (مليون)")}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="https://www.instagram.com/sam_raouff?knvt=MTQ4cnFkaW15cmxuag%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer"
+               class="group p-6 rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 hover:border-caramel hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-sm hover:shadow-xl">
+              <div class="w-16 h-16 rounded-2xl bg-day-bg dark:bg-marine-900 flex items-center justify-center text-caramel group-hover:scale-110 transition-transform">
+                <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </div>
+              <div class="text-base font-black text-day-ink dark:text-white">Instagram</div>
+              <div class="text-xs text-day-muted dark:text-slate-400">@sam_raouff</div>
+            </a>
+
+            <a href="https://www.tiktok.com/@sam_raouf?_r=1&_t=ZS-9C5ORCCOWt2" target="_blank" rel="noopener noreferrer"
+               class="group p-6 rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 hover:border-caramel hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-sm hover:shadow-xl">
+              <div class="w-16 h-16 rounded-2xl bg-day-bg dark:bg-marine-900 flex items-center justify-center text-caramel group-hover:scale-110 transition-transform">
+                <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+              </div>
+              <div class="text-base font-black text-day-ink dark:text-white">TikTok</div>
+              <div class="text-xs text-day-muted dark:text-slate-400">@sam_raouf</div>
+            </a>
+
+            <a href="https://www.facebook.com/share/1BHMzTGP7n/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+               class="group p-6 rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 hover:border-caramel hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-sm hover:shadow-xl">
+              <div class="w-16 h-16 rounded-2xl bg-day-bg dark:bg-marine-900 flex items-center justify-center text-caramel group-hover:scale-110 transition-transform">
+                <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </div>
+              <div class="text-base font-black text-day-ink dark:text-white">Facebook</div>
+              <div class="text-xs text-day-muted dark:text-slate-400">Sam psychology</div>
+            </a>
+
+            <a href="https://wa.me/message/SE2VQXNQF63DC1" target="_blank" rel="noopener noreferrer"
+               class="group p-6 rounded-3xl bg-white dark:bg-marine-800 border border-session/35 hover:border-session hover:-translate-y-1.5 transition-all flex flex-col items-center text-center gap-3 shadow-sm hover:shadow-xl">
+              <div class="w-16 h-16 rounded-2xl bg-session/10 flex items-center justify-center text-session group-hover:scale-110 transition-transform">
+                <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.765.461 3.488 1.337 5.006L2 22l5.107-1.339a9.974 9.974 0 004.924 1.298h.004c5.524 0 10.02-4.496 10.02-10.02C22.055 6.495 17.556 2 12.031 2z"/></svg>
+              </div>
+              <div class="text-base font-black text-day-ink dark:text-white">WhatsApp</div>
+              <div class="text-xs text-session font-bold">${dict.bookNavBtn}</div>
+            </a>
+          </div>
+        </section>
+
+        <!-- 6. LATEST PUBLICATIONS (CLEAN VISITOR CARDS - NO DELETE BUTTONS) -->
+        <section>
+          <div class="reveal-item flex items-center justify-between mb-6">
+            <h2 class="text-2xl sm:text-3xl font-black text-day-ink dark:text-white">${dict.latestPreviewTitle}</h2>
+          </div>
+          ${renderPostGrid(allPosts.filter((p) => !["schools","therapies","fathers"].includes(p.sectionId)).slice(0, 6))}
+        </section>
+      `;
+    }
+
+    // CLEAN VISITOR POST GRID: NEVER RENDERS DELETE OR EDIT BUTTONS PUBLICLY
+    function renderPostGrid(posts) {
+      const dict = I18N[currentLang];
+      if (!posts.length) {
+        return `<div class="rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 p-12 text-center text-day-muted dark:text-slate-400 font-bold">${dict.emptySection}</div>`;
+      }
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${posts.map((post) => `
+            <article onclick="openPostSummary('${escapeHtml(post.id)}')" class="reveal-item cursor-pointer group rounded-3xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5 hover:border-caramel/60 transition-all flex flex-col justify-between">
+              ${post.coverUrl && isSafeUrl(post.coverUrl) ? `<img src="${post.coverUrl}" alt="" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-700" />` : ""}
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-caramel-soft dark:bg-caramel/15 text-caramel-dark dark:text-caramel-light text-[11px] font-extrabold">
+                      ${post.youtubeUrl ? "▶ فيديو" : post.fileUrl ? dict.attachedFileBadge : getSectionLabel(post.sectionId)}
+                    </span>
+                    <span class="text-[11px] text-day-muted dark:text-slate-400 font-bold">${escapeHtml(getPostText(post, "readTime"))}</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-day-ink dark:text-white leading-snug mb-2.5 group-hover:text-caramel dark:group-hover:text-caramel-light transition-colors">${escapeHtml(getPostText(post, "title"))}</h3>
+                  <p class="text-xs sm:text-sm text-day-muted dark:text-slate-400 leading-relaxed">${escapeHtml(getPostText(post, "summary"))}</p>
+                </div>
+                <div class="pt-4 mt-5 border-t border-day-border dark:border-white/10 flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-caramel-dark dark:text-caramel-light">${dict.readFull} →</span>
+                  <button type="button" onclick="event.stopPropagation(); shareItemById('${escapeHtml(post.id)}', 'post')" class="px-3 py-1 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-[11px] font-extrabold transition">↗ مشاركة</button>
+                </div>
+                ${renderAdminCardControls(post.id, cloudPosts.some(x => x.id === post.id) ? "startEditPost(\x27" + escapeHtml(post.id) + "\x27)" : "")}
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderFullArticleView(container, obj) {
+      const dict = I18N[currentLang];
+      document.getElementById("reading-progress").classList.remove("hidden");
+
+      const ytEmbed = getYouTubeEmbedUrl(obj.youtubeUrl);
+      const videoHtml = ytEmbed ? `
+        <div class="my-6 rounded-2xl overflow-hidden shadow-xl border border-day-border dark:border-white/10 aspect-video bg-black">
+          <iframe src="${ytEmbed}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      ` : "";
+
+      const smallPhotosHtml = (obj.smallPhotos && obj.smallPhotos.length) ? `
+        <div class="my-6 p-5 rounded-2xl bg-day-bg dark:bg-marine-900 border border-day-border dark:border-white/10">
+          <div class="text-xs font-black text-caramel-dark dark:text-caramel-light mb-3">${dict.contributorsLabel} / صور تفاعلية:</div>
+          <div class="flex flex-wrap gap-3">
+            ${obj.smallPhotos.map((sp) => `
+              <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 shadow-sm">
+                <img src="${sp.url || ''}" alt="${escapeHtml(sp.name)}" onerror="handleImgFallback(this, '${sp.initials || 'SP'}')" class="w-10 h-10 rounded-full object-cover border-2 border-caramel" />
+                <span class="text-xs font-extrabold">${escapeHtml(sp.name)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      let fileHtml = "";
+      if (obj.fileUrl && isSafeUrl(obj.fileUrl)) {
+        const resolvedUrl = obj.fileUrl.startsWith("data:") ? base64ToBlobUrl(obj.fileUrl) : obj.fileUrl;
+        fileHtml = `
+          <div class="my-6 p-5 rounded-2xl bg-day-bg dark:bg-marine-900 border border-caramel/30 flex flex-wrap items-center justify-between gap-4">
+            <div class="font-extrabold text-sm">📄 ${escapeHtml(obj.fileName || obj.title)}</div>
+            <a href="${resolvedUrl}" download="${escapeHtml(obj.fileName || 'document.pdf')}" target="_blank" rel="noopener noreferrer"
+               class="px-5 py-2.5 rounded-xl bg-caramel hover:bg-caramel-dark text-white text-xs sm:text-sm font-black transition">${dict.downloadFileBtn}</a>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <article class="reveal-item max-w-4xl mx-auto">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="exitFullArticle()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 hover:bg-caramel hover:text-white text-xs sm:text-sm font-extrabold transition shadow-sm">
+              <span>${currentLang === "ar" ? "→" : "←"}</span>
+              <span>${dict.backToSection}</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="shareCurrentArticle()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-dark text-white text-xs sm:text-sm font-black transition shadow-sm">
+                <span>🔗</span>
+                <span>نسخ رابط المنشور المباشر</span>
+              </button>
+              <span class="px-3.5 py-1.5 rounded-full bg-caramel-soft dark:bg-caramel/15 text-caramel-dark dark:text-caramel-light text-xs font-extrabold">${escapeHtml(obj.badge || "")}</span>
+            </div>
+          </div>
+
+          <div class="rounded-[2rem] bg-white dark:bg-marine-800 border border-day-border dark:border-white/10 overflow-hidden shadow-xl">
+            ${obj.coverUrl && isSafeUrl(obj.coverUrl) ? `<img src="${obj.coverUrl}" alt="" class="w-full max-h-80 object-cover pop-image" />` : ""}
+            <div class="p-7 sm:p-12 border-b border-day-border dark:border-white/10 bg-day-surface dark:bg-marine-950/60">
+              <h1 class="text-2xl sm:text-4xl font-black text-day-ink dark:text-white leading-snug mb-4">${escapeHtml(obj.title)}</h1>
+              <p class="text-base sm:text-lg text-day-muted dark:text-slate-300 leading-relaxed">${escapeHtml(obj.summary)}</p>
+            </div>
+            <div class="p-7 sm:p-12">
+              ${videoHtml}
+              ${smallPhotosHtml}
+              ${fileHtml}
+              <div class="reader-prose text-day-ink/90 dark:text-slate-200">${obj.fullHtml}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function setUrlPostParam(postId) {
+      try {
+        const url = new URL(window.location.href);
+        // Clean tracking junk like fbclid/utm_* so shared URLs stay short and clean
+        ["fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((k) => url.searchParams.delete(k));
+        if (postId) {
+          url.searchParams.set("post", postId);
+        } else {
+          url.searchParams.delete("post");
+        }
+        window.history.replaceState({}, "", url.toString());
+      } catch {}
+    }
+
+    function openDirectArticleObj(obj) {
+      activeArticleObj = obj;
+      if (obj && obj.id) setUrlPostParam(obj.id);
+      renderSectionsBar();
+      renderCurrentView();
+      scrollToTopSmooth();
+    }
+
+
+    function buildSharePayload(id, kind) {
+      const base = window.location.origin + window.location.pathname;
+      const url = id ? `${base}?post=${encodeURIComponent(id)}` : base;
+
+      if (kind === "school") {
+        const s = getAllSchools().find((x) => x.id === id);
+        if (s) {
+          const info = s.i18n[currentLang] || s.i18n.ar;
+          return { title: info.title, text: `${info.title} — ${info.summary}`, url };
+        }
+      } else if (kind === "therapy") {
+        const t = getAllTherapies().find((x) => x.id === id);
+        if (t) {
+          const info = t.i18n[currentLang] || t.i18n.ar;
+          return { title: info.title, text: `${info.title} — ${info.short}`, url };
+        }
+      } else if (kind === "father") {
+        const f = getAllFathers().find((x) => x.id === id);
+        if (f) {
+          const info = f.i18n[currentLang] || f.i18n.ar;
+          return { title: info.title, text: `${info.title} — ${info.summary}`, url };
+        }
+      } else {
+        const p = getPublishedPosts().find((x) => x.id === id);
+        if (p) {
+          const title = getPostText(p, "title");
+          const summary = getPostText(p, "summary");
+          return { title, text: `${title} — ${summary}`, url };
+        }
+      }
+      return { title: document.title, text: document.title, url };
+    }
+
+    window.shareItemById = async function (id, kind = "post") {
+      const payload = buildSharePayload(id, kind);
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: payload.title, text: payload.text, url: payload.url });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+      try {
+        await navigator.clipboard.writeText(payload.url);
+        showToast("تم نسخ رابط المشاركة!");
+      } catch {
+        prompt("انسخ رابط المشاركة:", payload.url);
+      }
+    };
+
+    window.shareCurrentArticle = async function () {
+      if (!activeArticleObj) return;
+      const base = window.location.origin + window.location.pathname;
+      const shareUrl = activeArticleObj.id ? `${base}?post=${encodeURIComponent(activeArticleObj.id)}` : base;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: activeArticleObj.title, text: activeArticleObj.summary, url: shareUrl });
+          return;
+        }
+      } catch {}
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("تم نسخ رابط هذا المنشور المباشر!");
+      } catch {
+        prompt("انسخ رابط المنشور المباشر:", shareUrl);
+      }
+    };
+
+    function checkDeepLinkFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const hashParams = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+        const targetId = params.get("post") || hashParams.get("post");
+        if (!targetId) return false;
+        if (activeArticleObj && activeArticleObj.id === targetId) return true;
+
+        // 1. Check published posts (cloud + seed)
+        const post = getPublishedPosts().find((p) => p.id === targetId);
+        if (post) {
+          const title = getPostText(post, "title");
+          const summary = getPostText(post, "summary");
+          const contentHtml = getPostText(post, "contentHtml") || formatPlainToHtml(getPostText(post, "content"), post.sources);
+          activeSection = post.sectionId || "home";
+          openDirectArticleObj({
+            id: post.id,
+            badge: getSectionLabel(post.sectionId),
+            meta: getPostText(post, "readTime"),
+            title,
+            summary,
+            coverUrl: post.coverUrl || "",
+            fullHtml: contentHtml,
+            youtubeUrl: post.youtubeUrl || "",
+            smallPhotos: post.smallPhotos || [],
+            fileUrl: post.fileUrl || "",
+            fileName: post.fileName || "",
+            sectionId: post.sectionId
+          });
+          return true;
+        }
+
+        // 2. Check schools
+        const school = getAllSchools().find((s) => s.id === targetId);
+        if (school) {
+          const info = school.i18n[currentLang] || school.i18n.ar;
+          activeSection = "schools";
+          openDirectArticleObj({
+            id: school.id,
+            badge: getSectionLabel("schools"),
+            meta: school.year,
+            title: info.title,
+            summary: info.summary,
+            coverUrl: school.bgImage,
+            fullHtml: info.fullHtml,
+            youtubeUrl: school.youtubeUrl || "",
+            smallPhotos: (school.contributors || []).map((c) => ({ name: c.name[currentLang] || c.name.ar, url: c.photo, initials: c.initials })),
+            fileUrl: school.fileUrl || "",
+            fileName: school.fileName || "",
+            sectionId: "schools"
+          });
+          return true;
+        }
+
+        // 3. Check therapies
+        const therapy = getAllTherapies().find((t) => t.id === targetId);
+        if (therapy) {
+          const info = therapy.i18n[currentLang] || therapy.i18n.ar;
+          activeSection = "therapies";
+          openDirectArticleObj({
+            id: therapy.id,
+            badge: therapy.code,
+            meta: therapy.founder,
+            title: info.title,
+            summary: info.short,
+            coverUrl: therapy.image,
+            fullHtml: info.fullHtml,
+            youtubeUrl: therapy.youtubeUrl || "",
+            smallPhotos: therapy.smallPhotos || [],
+            fileUrl: therapy.fileUrl || "",
+            fileName: therapy.fileName || "",
+            sectionId: "therapies"
+          });
+          return true;
+        }
+
+        // 4. Check fathers
+        const father = getAllFathers().find((f) => f.id === targetId);
+        if (father) {
+          const info = father.i18n[currentLang] || father.i18n.ar;
+          activeSection = "fathers";
+          openDirectArticleObj({
+            id: father.id,
+            badge: info.role || getSectionLabel("fathers"),
+            meta: father.era,
+            title: info.title,
+            summary: info.summary,
+            coverUrl: father.photo,
+            fullHtml: info.fullHtml,
+            youtubeUrl: father.youtubeUrl || "",
+            smallPhotos: father.smallPhotos || [],
+            fileUrl: father.fileUrl || "",
+            fileName: father.fileName || "",
+            sectionId: "fathers"
+          });
+          return true;
+        }
+      } catch {}
+      return false;
+    }
+
+    window.exitFullArticle = function () {
+      activeArticleObj = null;
+      setUrlPostParam(null);
+      document.getElementById("reading-progress").classList.add("hidden");
+      renderSectionsBar();
+      renderCurrentView();
+      scrollToTopSmooth();
+    };
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollTop = 0;
+      el.classList.add("is-open");
+    }
+    window.closeModal = function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("is-open");
+    };
+
+    // ==================== 12. ADMIN ACCESS & FULL-SCREEN STUDIO ====================
+    window.handleBrandClick = function () {
+      brandClickCount++;
+      clearTimeout(brandClickTimer);
+      if (brandClickCount >= 5) {
+        brandClickCount = 0;
+        if (isVerifiedAdmin()) openAdminDashboard();
+        else openAdminLoginModal();
+      } else {
+        brandClickTimer = setTimeout(() => { brandClickCount = 0; }, 1800);
+      }
+    };
+
+    window.openAdminLoginModal = function () {
+      if (isVerifiedAdmin()) { openAdminDashboard(); return; }
+      document.getElementById("admin-email-input").value = "";
+      document.getElementById("admin-pass-input").value = "";
+      document.getElementById("admin-login-error").classList.add("hidden");
+      openModal("admin-login-modal");
+    };
+
+    window.handleGoogleAdminLogin = async function () {
+      const err = document.getElementById("admin-login-error");
+      err.classList.add("hidden");
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+        sessionLoginTime = Date.now();
+        sessionStorage.setItem("sam_login_ts", String(sessionLoginTime));
+        closeModal("admin-login-modal");
+        openAdminDashboard();
+        showToast("مرحباً بك في لوحة التحكم الكاملة!");
+      } catch {
+        err.textContent = "تعذر تسجيل الدخول عبر Google.";
+        err.classList.remove("hidden");
+      }
+    };
+
+    window.handleAdminLogin = async function (e) {
+      e.preventDefault();
+      const err = document.getElementById("admin-login-error");
+      const email = document.getElementById("admin-email-input").value.trim();
+      const pass = document.getElementById("admin-pass-input").value;
+      err.classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        sessionLoginTime = Date.now();
+        sessionStorage.setItem("sam_login_ts", String(sessionLoginTime));
+        closeModal("admin-login-modal");
+        openAdminDashboard();
+        showToast("مرحباً بك في لوحة التحكم الكاملة!");
+      } catch {
+        err.textContent = "بيانات الدخول غير صحيحة.";
+        err.classList.remove("hidden");
+      }
+    };
+
+    window.exitAdminMode = async function () {
+      await signOut(auth);
+      sessionStorage.removeItem("sam_login_ts");
+      closeAdminWorkspace();
+      showToast("تم تسجيل الخروج بنجاح");
+    };
+
+    window.terminateAllSessions = async function () {
+      if (!confirm("هل تريد إنهاء جميع جلسات الإدارة المفتوحة على كل الأجهزة؟")) return;
+      try {
+        await setDoc(doc(db, "config", "security"), { invalidatedAt: Date.now() }, { merge: true });
+        await signOut(auth);
+        closeAdminWorkspace();
+        showToast("تم إنهاء جميع الجلسات بنجاح.");
+      } catch {
+        showToast("تعذر تنفيذ العملية.");
+      }
+    };
+
+    window.openAdminDashboard = function () {
+      if (!isVerifiedAdmin()) { openAdminLoginModal(); return; }
+      populateSectionSelect();
+      renderAdminManageList();
+      renderAdminInbox();
+      renderAdminTrashList();
+      renderAdminSectionsList();
+      // Unlock any overflow just in case
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      const pub = document.getElementById("public-site-wrapper");
+      const ws = document.getElementById("admin-dashboard-workspace");
+      if (pub) pub.classList.add("hidden");
+      if (ws) ws.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.closeAdminWorkspace = function () {
+      const pub = document.getElementById("public-site-wrapper");
+      const ws = document.getElementById("admin-dashboard-workspace");
+      if (ws) ws.classList.add("hidden");
+      if (pub) pub.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.showSelectedFileName = function (inputId, labelId) {
+      const inp = document.getElementById(inputId);
+      const lbl = document.getElementById(labelId);
+      if (!inp || !lbl) return;
+      if (inp.files && inp.files[0]) {
+        lbl.textContent = "✅ تم اختيار الملف: " + inp.files[0].name;
+        lbl.classList.remove("hidden");
+      } else {
+        lbl.classList.add("hidden");
+      }
+    };
+
+    window.updateYoutubeLivePreview = function (url) {
+      const box = document.getElementById("yt-live-preview");
+      if (!box) return;
+      const embed = getYouTubeEmbedUrl(url.trim());
+      if (embed) {
+        box.innerHTML = `<iframe src="${embed}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>`;
+        box.classList.remove("hidden");
+      } else {
+        box.innerHTML = "";
+        box.classList.add("hidden");
+      }
+    };
+
+    window.triggerFormPublish = function () {
+      const form = document.getElementById("studio-tab-editor");
+      if (!form) return;
+      switchAdminTab("editor");
+      if (typeof form.requestSubmit === "function") form.requestSubmit();
+      else handlePublishOrUpdate(new Event("submit"), "published");
+    };
+
+    window.switchAdminTab = function (tab) {
+      ["editor", "manage", "inbox", "trash", "sections"].forEach((t) => {
+        document.getElementById(`studio-tab-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tab-btn-${t}`).className = t === tab
+          ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-caramel text-marine-950"
+          : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-marine-800 text-slate-300";
+      });
+    };
+
+    function populateSectionSelect() {
+      const sel = document.getElementById("pub-section");
+      const ordered = getAllSections().filter((s) => s.id !== "home");
+      sel.innerHTML = ordered
+        .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s[currentLang] || s.ar)}</option>`)
+        .join("");
+      if (ordered.some((s) => s.id === "articles")) sel.value = "articles";
+    }
+
+    window.addSmallPhotoRow = function (nameVal = "", urlVal = "") {
+      const c = document.getElementById("small-photos-container");
+      const row = document.createElement("div");
+      row.className = "small-photo-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center";
+      row.innerHTML = `
+        <input type="text" placeholder="الاسم (مثلاً: كارل يونغ)" value="${escapeHtml(nameVal)}" class="sp-name sm:col-span-4 px-3 py-2 rounded-xl bg-marine-900 border border-white/10 text-xs text-white" />
+        <input type="url" placeholder="رابط الصورة https://..." value="${escapeHtml(urlVal)}" class="sp-url sm:col-span-7 px-3 py-2 rounded-xl bg-marine-900 border border-white/10 text-xs text-white" />
+        <button type="button" onclick="this.parentElement.remove()" class="sm:col-span-1 py-2 rounded-xl bg-red-600/20 text-red-400 text-xs font-bold">✕</button>
+      `;
+      c.appendChild(row);
+    };
+
+    window.resetEditorForm = function () {
+      document.getElementById("edit-post-id").value = "";
+      document.getElementById("editing-banner").classList.add("hidden");
+      ["pub-title","pub-summary","pub-content","pub-sources","pub-cover-url","pub-youtube-url","pub-file-url"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("pub-cover-file").value = "";
+      document.getElementById("pub-file-input").value = "";
+      document.getElementById("small-photos-container").innerHTML = "";
+      ["selected-file-label", "selected-cover-label", "yt-live-preview"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) { el.innerHTML = ""; el.classList.add("hidden"); }
+      });
+    };
+
+    window.startEditPost = function (postId) {
+      const post = cloudPosts.find((p) => p.id === postId);
+      if (!post) return;
+      openAdminDashboard();
+      switchAdminTab("editor");
+      document.getElementById("edit-post-id").value = post.id;
+      document.getElementById("editing-banner").classList.remove("hidden");
+      document.getElementById("pub-section").value = post.sectionId || "articles";
+      document.getElementById("pub-readtime").value = post.readTime || "6 دقائق";
+      document.getElementById("pub-title").value = post.title || "";
+      document.getElementById("pub-summary").value = post.summary || "";
+      document.getElementById("pub-content").value = post.content || "";
+      document.getElementById("pub-sources").value = post.sources || "";
+      document.getElementById("pub-cover-url").value = (post.coverUrl && !post.coverUrl.startsWith("data:")) ? post.coverUrl : "";
+      document.getElementById("pub-youtube-url").value = post.youtubeUrl || "";
+      document.getElementById("pub-file-url").value = (post.fileUrl && !post.fileUrl.startsWith("data:")) ? post.fileUrl : "";
+      document.getElementById("small-photos-container").innerHTML = "";
+      (post.smallPhotos || []).forEach((sp) => addSmallPhotoRow(sp.name, sp.url));
+    };
+
+    async function readFileAsDataUrl(file, maxKB = 500) {
+      if (file.size > maxKB * 1024) throw new Error("SIZE_EXCEEDED");
+      return new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
+    }
+
+    window.handlePublishOrUpdate = async function (e, status = "published") {
+      if (e) e.preventDefault();
+      if (!isVerifiedAdmin()) return;
+
+      const title = document.getElementById("pub-title").value.trim();
+      const summary = document.getElementById("pub-summary").value.trim();
+      const content = document.getElementById("pub-content").value.trim();
+      if (!title || !summary || !content) {
+        showToast("يرجى ملء العنوان والملخص والمحتوى الكامل.");
+        return;
+      }
+
+      const btn = document.getElementById("pub-submit-btn");
+      const topBtn = document.getElementById("pub-submit-top-btn");
+      if (btn) btn.disabled = true;
+      if (topBtn) topBtn.disabled = true;
+
+      try {
+        const editId = document.getElementById("edit-post-id").value.trim();
+        const id = editId || ("post-" + Date.now());
+
+        let coverUrl = document.getElementById("pub-cover-url").value.trim();
+        const coverFile = document.getElementById("pub-cover-file").files[0];
+        if (coverFile) coverUrl = await readFileAsDataUrl(coverFile, 450);
+
+        let fileUrl = document.getElementById("pub-file-url").value.trim();
+        let fileName = title;
+        const pdfFile = document.getElementById("pub-file-input").files[0];
+        if (pdfFile) {
+          fileName = pdfFile.name;
+          fileUrl = await readFileAsDataUrl(pdfFile, 700);
+        }
+
+        const smallPhotos = Array.from(document.querySelectorAll(".small-photo-row"))
+          .map((row) => ({
+            name: row.querySelector(".sp-name").value.trim(),
+            url: row.querySelector(".sp-url").value.trim()
+          }))
+          .filter((sp) => sp.name);
+
+        const existing = editId ? cloudPosts.find((p) => p.id === editId) : null;
+        const history = existing && Array.isArray(existing.history) ? [...existing.history] : [];
+        if (existing) {
+          history.unshift({ editedAt: new Date().toLocaleString("ar-DZ"), prevTitle: existing.title });
+        }
+
+        const payload = {
+          sectionId: document.getElementById("pub-section").value,
+          title,
+          summary,
+          readTime: document.getElementById("pub-readtime").value.trim() || "6 دقائق",
+          content,
+          sources: document.getElementById("pub-sources").value.trim(),
+          youtubeUrl: document.getElementById("pub-youtube-url").value.trim(),
+          smallPhotos,
+          status,
+          deleted: false,
+          history: history.slice(0, 10),
+          date: new Date().getFullYear().toString(),
+          updatedAt: Date.now()
+        };
+        if (!editId) payload.createdAt = Date.now();
+        if (coverUrl) payload.coverUrl = coverUrl;
+        if (fileUrl) { payload.fileUrl = fileUrl; payload.fileName = fileName; }
+
+        await setDoc(doc(db, "posts", id), payload, { merge: true });
+        resetEditorForm();
+        showToast(status === "draft" ? "تم الحفظ كمسودة بنجاح!" : (editId ? "تم تحديث المنشور بنجاح!" : "تم النشر بنجاح للجميع!"));
+      } catch (err) {
+        console.error(err);
+        showToast(err.message === "SIZE_EXCEEDED" ? "حجم الملف كبير — استخدم رابط مباشر." : "خطأ في الحفظ. تأكد من قواعد Firestore.");
+      } finally {
+        if (btn) btn.disabled = false;
+        if (topBtn) topBtn.disabled = false;
+      }
+    };
+
+    window.previewDraft = function () {
+      openUnifiedPreview({
+        badge: getSectionLabel(document.getElementById("pub-section").value),
+        meta: document.getElementById("pub-readtime").value,
+        title: document.getElementById("pub-title").value || "عنوان تجريبي",
+        summary: document.getElementById("pub-summary").value || "ملخص تجريبي...",
+        coverUrl: document.getElementById("pub-cover-url").value.trim(),
+        fullHtml: formatPlainToHtml(document.getElementById("pub-content").value, document.getElementById("pub-sources").value),
+        youtubeUrl: document.getElementById("pub-youtube-url").value.trim()
+      });
+    };
+
+    function renderAdminManageList() {
+      const box = document.getElementById("studio-tab-manage");
+      if (!box) return;
+      const activeList = cloudPosts.filter((p) => !p.deleted);
+      if (!activeList.length) {
+        box.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm font-bold">لا توجد منشورات سحابية بعد. ابدأ النشر من تبويب المحرّر الشامل.</div>`;
+        return;
+      }
+      box.innerHTML = activeList.map((p) => `
+        <div class="p-4 rounded-2xl bg-marine-800 border border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${p.status === 'draft' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${p.status === 'draft' ? 'مسودة' : 'منشور'}</span>
+              <span class="text-xs text-slate-400">${getSectionLabel(p.sectionId)}</span>
+              ${p.history && p.history.length ? `<span class="text-[10px] text-caramel-light">(${p.history.length} تعديل)</span>` : ""}
+            </div>
+            <div class="text-sm font-extrabold text-white">${escapeHtml(p.title)}</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="startEditPost('${escapeHtml(p.id)}')" class="px-3.5 py-1.5 rounded-lg bg-caramel text-marine-950 text-xs font-extrabold">تعديل</button>
+            <button onclick="softDeletePost('${escapeHtml(p.id)}')" class="px-3.5 py-1.5 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white text-xs font-extrabold transition">نقل للسلة</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.softDeletePost = async function (postId) {
+      if (!isVerifiedAdmin()) return;
+      if (!confirm("هل أنت متأكد من نقل هذا المنشور إلى سلة المحذوفات؟")) return;
+      await setDoc(doc(db, "posts", postId), { deleted: true, deletedAt: Date.now() }, { merge: true });
+      showToast("تم النقل إلى سلة المحذوفات (يمكنك استعادته لاحقاً).");
+    };
+
+    function renderAdminTrashList() {
+      const box = document.getElementById("studio-tab-trash");
+      if (!box) return;
+      const trashed = cloudPosts.filter((p) => p.deleted);
+      if (!trashed.length) {
+        box.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm font-bold">سلة المحذوفات فارغة.</div>`;
+        return;
+      }
+      box.innerHTML = trashed.map((p) => `
+        <div class="p-4 rounded-2xl bg-marine-800 border border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm font-extrabold text-slate-300">${escapeHtml(p.title)}</div>
+          <div class="flex gap-2">
+            <button onclick="restorePost('${escapeHtml(p.id)}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 text-marine-950 text-xs font-extrabold">♻ استعادة</button>
+            <button onclick="permanentDeletePost('${escapeHtml(p.id)}')" class="px-3.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-extrabold">حذف نهائي</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.restorePost = async function (postId) {
+      await setDoc(doc(db, "posts", postId), { deleted: false }, { merge: true });
+      showToast("تمت استعادة المنشور بنجاح!");
+    };
+
+    window.permanentDeletePost = async function (postId) {
+      if (!confirm("حذف نهائي لا يمكن التراجع عنه؟")) return;
+      await deleteDoc(doc(db, "posts", postId));
+      showToast("تم الحذف النهائي.");
+    };
+
+    // ==================== 13. ADMIN PRIVATE INBOX ====================
+    function renderAdminInbox() {
+      const box = document.getElementById("studio-tab-inbox");
+      if (!box) return;
+      if (!cloudMessages.length) {
+        box.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm font-bold">لا توجد رسائل واردة بعد.</div>`;
+        return;
+      }
+      box.innerHTML = cloudMessages.map((m) => `
+        <div class="p-5 rounded-2xl bg-marine-800 border ${m.read ? 'border-white/10' : 'border-caramel'} space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-0.5 rounded-full bg-caramel/20 text-caramel-light text-xs font-extrabold">${escapeHtml(m.category)}</span>
+              <span class="text-sm font-black text-white">${escapeHtml(m.subject)}</span>
+            </div>
+            <div class="flex gap-2">
+              ${!m.read ? `<button onclick="markMessageRead('${escapeHtml(m.id)}')" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">تمت القراءة</button>` : ""}
+              <button onclick="deleteMessage('${escapeHtml(m.id)}')" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold">حذف</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(m.message)}</p>
+          <div class="text-[11px] text-slate-400 flex flex-wrap gap-4 pt-2 border-t border-white/10">
+            <span>وسيلة الرد: <strong class="text-slate-200">${escapeHtml(m.contact || "غير محددة")}</strong></span>
+            <span>التاريخ: ${m.createdAt ? new Date(m.createdAt).toLocaleString("ar-DZ") : ""}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.markMessageRead = async function (id) {
+      await setDoc(doc(db, "messages", id), { read: true }, { merge: true });
+    };
+    window.deleteMessage = async function (id) {
+      if (!confirm("حذف هذه الرسالة؟")) return;
+      await deleteDoc(doc(db, "messages", id));
+      showToast("تم حذف الرسالة.");
+    };
+
+    // ==================== 14. SECTIONS & BACKUP ====================
+    function renderAdminSectionsList() {
+      const box = document.getElementById("studio-sections-list");
+      if (!box) return;
+      box.innerHTML = cloudSections.map((s) => `
+        <div class="p-3 rounded-xl bg-marine-900 border border-white/10 flex items-center justify-between text-xs font-bold">
+          <span>${escapeHtml(s.ar)} / ${escapeHtml(s.en)} / ${escapeHtml(s.fr)}</span>
+          <button onclick="deleteSection('${escapeHtml(s.id)}')" class="text-red-400 hover:underline">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    window.handleAddSectionSubmit = async function (e) {
+      e.preventDefault();
+      if (!isVerifiedAdmin()) return;
+      await setDoc(doc(db, "sections", "sec-" + Date.now()), {
+        ar: document.getElementById("sec-ar").value.trim(),
+        en: document.getElementById("sec-en").value.trim(),
+        fr: document.getElementById("sec-fr").value.trim()
+      });
+      document.getElementById("sec-ar").value = "";
+      document.getElementById("sec-en").value = "";
+      document.getElementById("sec-fr").value = "";
+      showToast("تمت إضافة القسم!");
+    };
+    window.deleteSection = async function (id) {
+      if (!confirm("حذف هذا القسم؟")) return;
+      await deleteDoc(doc(db, "sections", id));
+      showToast("تم حذف القسم.");
+    };
+
+    window.exportBackupJSON = function () {
+      const data = { exportedAt: new Date().toISOString(), posts: cloudPosts, sections: cloudSections };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sam-psychology-backup-${Date.now()}.json`;
+      a.click();
+      showToast("تم تصدير النسخة الاحتياطية!");
+    };
+
+    window.importBackupJSON = async function (e) {
+      const file = e.target.files[0];
+      if (!file || !isVerifiedAdmin()) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (Array.isArray(parsed.posts)) {
+          for (const p of parsed.posts) if (p.id) await setDoc(doc(db, "posts", p.id), p, { merge: true });
+        }
+        if (Array.isArray(parsed.sections)) {
+          for (const s of parsed.sections) if (s.id) await setDoc(doc(db, "sections", s.id), s, { merge: true });
+        }
+        showToast("تمت استعادة النسخة الاحتياطية!");
+      } catch { showToast("ملف غير صالح."); }
+    };
+
+    // ==================== 15. PRIVATE CONTACT SUBMISSION TO FIRESTORE INBOX ====================
+    window.openContactModal = function () {
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 8) + 2;
+      captchaExpected = a + b;
+      document.getElementById("captcha-question").textContent = `${a} + ${b}`;
+      document.getElementById("captcha-answer").value = "";
+      document.getElementById("contact-status").classList.add("hidden");
+      openModal("contact-modal");
+    };
+
+    window.handleContactSubmit = async function (e) {
+      e.preventDefault();
+      const statusBox = document.getElementById("contact-status");
+      if (contactSubmissions >= 3) {
+        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-red-500/20 text-red-500";
+        statusBox.textContent = "تم تجاوز الحد المسموح للرسائل في هذه الجلسة.";
+        return;
+      }
+      if (parseInt(document.getElementById("captcha-answer").value, 10) !== captchaExpected) {
+        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-red-500/20 text-red-500";
+        statusBox.textContent = "إجابة التحقق البشري (CAPTCHA) غير صحيحة.";
+        return;
+      }
+
+      const btn = document.getElementById("contact-submit-btn");
+      btn.disabled = true;
+      try {
+        const category = document.querySelector('input[name="category"]:checked')?.value || "عام";
+        await addDoc(collection(db, "messages"), {
+          category,
+          subject: document.getElementById("contact-subject").value.trim(),
+          contact: document.getElementById("contact-email").value.trim(),
+          message: document.getElementById("contact-message").value.trim(),
+          read: false,
+          createdAt: Date.now()
+        });
+        contactSubmissions++;
+        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300";
+        statusBox.textContent = I18N[currentLang].contactSuccess;
+        document.getElementById("contact-form").reset();
+      } catch {
+        statusBox.className = "p-3 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300";
+        statusBox.textContent = I18N[currentLang].contactError;
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    
+    window.customSiteSettings = {};
+
+    function applyCustomSiteSettings() {
+      const s = window.customSiteSettings || {};
+      if (s.bookingUrl && isSafeUrl(s.bookingUrl)) {
+        document.querySelectorAll('a[href*="wa.me/message/"]').forEach((a) => {
+          a.setAttribute("href", s.bookingUrl);
+        });
+      }
+    }
+
+    window.openSiteSettingsModal = function () {
+      if (!isVerifiedAdmin()) return;
+      const s = window.customSiteSettings || {};
+      const dict = I18N[currentLang];
+      document.getElementById("set-hero-headline").value = s.heroHeadline || dict.heroHeadline;
+      document.getElementById("set-hero-intro").value = s.heroIntro || dict.heroIntro;
+      document.getElementById("set-followers-display").value = s.followersDisplay || "1,000,000 (مليون)";
+      document.getElementById("set-booking-url").value = s.bookingUrl || "https://wa.me/message/SE2VQXNQF63DC1";
+      openModal("site-settings-modal");
+    };
+
+    window.handleSaveSiteSettings = async function (e) {
+      e.preventDefault();
+      if (!isVerifiedAdmin()) return;
+      await setDoc(doc(db, "config", "siteSettings"), {
+        heroHeadline: document.getElementById("set-hero-headline").value.trim(),
+        heroIntro: document.getElementById("set-hero-intro").value.trim(),
+        followersDisplay: document.getElementById("set-followers-display").value.trim() || "1,000,000 (مليون)",
+        bookingUrl: document.getElementById("set-booking-url").value.trim(),
+        updatedAt: Date.now()
+      }, { merge: true });
+      closeModal("site-settings-modal");
+      showToast("تم حفظ إعدادات الموقع بالكامل!");
+    };
+
+    window.quickAddForSection = function (secId) {
+      openAdminDashboard();
+      switchAdminTab("editor");
+      resetEditorForm();
+      document.getElementById("pub-section").value = secId;
+    };
+
+    window.deleteAnyItem = async function (type, id) {
+      if (!isVerifiedAdmin()) return;
+      if (!confirm("هل تريد حذف هذا العنصر من الموقع؟")) return;
+      if (cloudPosts.some((p) => p.id === id)) {
+        await setDoc(doc(db, "posts", id), { deleted: true, deletedAt: Date.now() }, { merge: true });
+      } else {
+        await setDoc(doc(db, "config", "deletedSeeds"), { ids: arrayUnion(id) }, { merge: true });
+      }
+      showToast("تم الحذف بنجاح (يمكنك استعادته من سلة المحذوفات).");
+    };
+
+    function renderAdminCardControls(id, editFnStr) {
+      if (!isVerifiedAdmin()) return "";
+      return `
+        <div onclick="event.stopPropagation();" class="mt-3 pt-3 border-t border-day-border dark:border-white/10 flex items-center justify-end gap-2">
+          ${editFnStr ? `<button type="button" onclick="${editFnStr}" class="px-3 py-1 rounded-lg bg-caramel/20 hover:bg-caramel text-caramel-dark dark:text-caramel-light hover:text-marine-950 text-xs font-black transition">✏ تعديل</button>` : ""}
+          <button type="button" onclick="deleteAnyItem('item', '${escapeHtml(id)}')" class="px-3 py-1 rounded-lg bg-red-600/15 hover:bg-red-600 text-red-600 dark:text-red-400 hover:text-white text-xs font-black transition">🗑 حذف</button>
+        </div>
+      `;
+    }
+
+    // ==================== 16. INIT ====================
+    document.documentElement.classList.toggle("dark", isDarkMode);
+    setLanguage(currentLang);
+    checkDeepLinkFromUrl();
+    initFirestore();
+  </script>
+</body>
+</html>
