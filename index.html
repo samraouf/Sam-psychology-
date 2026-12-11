@@ -2282,10 +2282,7 @@
                 <div class="p-5 flex-1 flex flex-col justify-between gap-3">
                   <p class="text-xs sm:text-sm text-day-muted dark:text-slate-300 leading-relaxed">${escapeHtml(info.short)}</p>
                   <div class="flex items-center justify-between gap-2">
-                    <div class="w-full flex items-center justify-between gap-2 pt-1">
-                  <span class="text-xs font-black text-caramel-dark dark:text-caramel-light">${dict.exploreMore} ↗</span>
-                  <button type="button" onclick="event.stopPropagation(); shareItemById('${escapeHtml(f.id)}', 'father')" class="px-3 py-1 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-[11px] font-extrabold transition">↗ مشاركة</button>
-                </div>
+                    <span class="text-xs font-black text-caramel-dark dark:text-caramel-light">${dict.exploreMore} ↗</span>
                     <button type="button" onclick="event.stopPropagation(); shareItemById('${escapeHtml(t.id)}', 'therapy')" class="px-3 py-1 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-[11px] font-extrabold transition">↗ مشاركة</button>
                   </div>
                   ${renderAdminCardControls(t.id, cloudPosts.some(x => x.id === t.id) ? "startEditPost(\x27" + escapeHtml(t.id) + "\x27)" : "")}
@@ -2315,7 +2312,10 @@
                   <div class="text-xs font-bold text-caramel mt-1 mb-2">${escapeHtml(info.role || "")}</div>
                   <p class="text-xs text-day-muted dark:text-slate-400 leading-relaxed">${escapeHtml(info.summary)}</p>
                 </div>
-                <span class="text-xs font-black text-caramel-dark dark:text-caramel-light">${dict.exploreMore} ↗</span>
+                <div class="w-full flex items-center justify-between gap-2 pt-1">
+                  <span class="text-xs font-black text-caramel-dark dark:text-caramel-light">${dict.exploreMore} ↗</span>
+                  <button type="button" onclick="event.stopPropagation(); shareItemById('${escapeHtml(f.id)}', 'father')" class="px-3 py-1 rounded-full bg-day-bg dark:bg-marine-900 hover:bg-caramel hover:text-white border border-day-border dark:border-white/10 text-[11px] font-extrabold transition">↗ مشاركة</button>
+                </div>
                 ${renderAdminCardControls(f.id, cloudPosts.some(x => x.id === f.id) ? "startEditPost(\x27" + escapeHtml(f.id) + "\x27)" : "")}
               </article>
             `;
@@ -3332,10 +3332,14 @@
     }
 
     // ==================== 16. INIT ====================
-    document.documentElement.classList.toggle("dark", isDarkMode);
-    setLanguage(currentLang);
-    checkDeepLinkFromUrl();
-    initFirestore();
+    try {
+      document.documentElement.classList.toggle("dark", isDarkMode);
+      setLanguage(currentLang);
+      checkDeepLinkFromUrl();
+      initFirestore();
+    } catch (e) {
+      console.error("Init error:", e);
+    }
   </script>
 </body>
 </html>
